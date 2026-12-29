@@ -58,25 +58,32 @@
     box-shadow: 0 4px 8px rgba(26, 52, 9, 0.1);
   }
 
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
   .back-btn {
-    background: var(--wood-brown);
-    color: white;
+    background: transparent;
+    color: var(--leaf-green);
     border: none;
-    padding: 8px 16px;
-    border-radius: 6px;
-    font-family: 'Arial Black', 'Arial', sans-serif;
-    font-size: 0.85em;
-    font-weight: 900;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.35em;
+    font-weight: normal;
     cursor: pointer;
     text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.2s;
+    border-bottom: 1px dotted var(--leaf-green);
+    line-height: 1;
+    letter-spacing: 0.2px;
+    transition: color 0.2s;
   }
   .back-btn:hover {
-    background: var(--forest-dark);
-    transform: translateX(-3px);
+    color: var(--wood-brown);
+    border-bottom-color: var(--wood-brown);
   }
 
   .top-logo {
@@ -362,13 +369,11 @@
     box-shadow: 0 2px 6px rgba(76, 175, 80, 0.3);
   }
   
-  /* Yellow glow for words used in current suggestion */
   .syn-tag.in-use {
     box-shadow: 0 0 0 3px #fbbf24, 0 2px 8px rgba(251, 191, 36, 0.5);
     transform: scale(1.05);
   }
   
-  /* Purple glow for manually selected words */
   .syn-tag.manual-glow {
     box-shadow: 0 0 0 3px var(--manual-glow), 0 2px 8px rgba(139, 92, 246, 0.5);
     transform: scale(1.08);
@@ -376,7 +381,6 @@
     border-color: var(--manual-glow);
   }
   
-  /* Combined glow when both are active */
   .syn-tag.in-use.manual-glow {
     box-shadow: 0 0 0 3px #fbbf24, 0 0 0 6px var(--manual-glow), 0 2px 10px rgba(139, 92, 246, 0.6);
     transform: scale(1.1);
@@ -502,18 +506,20 @@
 <body>
 
 <h1>
-  <a href="../" class="back-btn" title="Back to Landing Page">← Back</a>
-  <svg class="union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
-    <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
-    <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
-    <g clip-path="url(#s)">
-      <path d="M0,0 v30 h60 v-30 z" fill="#1a3409"/>
-      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#faf8f3" stroke-width="6"/>
-      <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#c17817" stroke-width="4"/>
-      <path d="M30,0 v30 M0,15 h60" stroke="#faf8f3" stroke-width="10"/>
-      <path d="M30,0 v30 M0,15 h60" stroke="#c17817" stroke-width="6"/>
-    </g>
-  </svg>
+  <div class="header-left">
+    <svg class="union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+      <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+      <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+      <g clip-path="url(#s)">
+        <path d="M0,0 v30 h60 v-30 z" fill="#1a3409"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#faf8f3" stroke-width="6"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#c17817" stroke-width="4"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#faf8f3" stroke-width="10"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#c17817" stroke-width="6"/>
+      </g>
+    </svg>
+    <a href="../" class="back-btn" title="Back to Landing Page">← back</a>
+  </div>
   <div class="title-text">IELTS Speaking: Paraphrasing 1 — Synonyms</div>
   <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob D" alt="Teacher Avatar" class="top-logo">
 </h1>
@@ -568,9 +574,9 @@
   </div>
 </div>
 
-<!-- Section 4: Practice -->
+<!-- Section 2: Practice -->
 <div class="data-block">
-  <h2>Section 4: Practice</h2>
+  <h2>Section 2: Practice</h2>
   <div class="section-note">Note: The questions in this exercise are exclusively from IELTS Speaking Part 1 and Part 2.</div>
   
   <div class="game-box" onclick="randomizeQuestion()">
@@ -598,135 +604,135 @@
   </div>
 </div>
 
-<!-- Section 5: The Synonym Bank -->
+<!-- Section 3: The Synonym Bank -->
 <div class="data-block">
-  <h2>Section 5: The Synonym Bank</h2>
+  <h2>Section 3: The Synonym Bank</h2>
   
   <div class="context-warning">
     <strong>⚠️ Context Matters:</strong> Vocabulary usage depends heavily on context. Synonyms must only be used when you are certain they are correct in that specific situation.
   </div>
 
-  <p><strong>Click any synonym to make it glow purple.</strong> Words with a yellow glow are currently being used in the suggestion above. Click a glowing synonym again to remove the glow.</p>
+  <p><strong>Click any synonym to highlight its whole family in purple.</strong> Words with a yellow glow are currently being used in the suggestion above. Click a glowing word again to remove the glow.</p>
   
   <div class="legend">
     <div class="legend-item"><span class="syn-tag base">brown</span> = common word to replace</div>
     <div class="legend-item"><span class="syn-tag adv">green</span> = advanced synonym (clickable)</div>
     <div class="legend-item"><span class="syn-tag adv in-use">yellow glow</span> = used in suggestion</div>
-    <div class="legend-item"><span class="syn-tag adv manual-glow">purple glow</span> = manually selected</div>
+    <div class="legend-item"><span class="syn-tag adv manual-glow">purple glow</span> = family selected</div>
   </div>
   
   <div class="syn-grid">
     <div class="syn-card">
       <h4>Common Verbs</h4>
       <div class="syn-list">
-        <span class="syn-tag base" data-word="like">like</span><span class="syn-tag adv" data-word="be fond of">be fond of</span><span class="syn-tag adv" data-word="be keen on">be keen on</span><span class="syn-tag adv" data-word="relish">relish</span><span class="syn-tag adv" data-word="appreciate">appreciate</span><span class="syn-tag adv" data-word="adore">adore</span><span class="syn-tag adv" data-word="cherish">cherish</span>
-        <span class="syn-tag base" data-word="want">want</span><span class="syn-tag adv" data-word="desire">desire</span><span class="syn-tag adv" data-word="wish for">wish for</span><span class="syn-tag adv" data-word="aspire to">aspire to</span><span class="syn-tag adv" data-word="yearn for">yearn for</span>
-        <span class="syn-tag base" data-word="think">think</span><span class="syn-tag adv" data-word="reckon">reckon</span><span class="syn-tag adv" data-word="suppose">suppose</span><span class="syn-tag adv" data-word="presume">presume</span><span class="syn-tag adv" data-word="contend">contend</span>
-        <span class="syn-tag base" data-word="say">say</span><span class="syn-tag adv" data-word="state">state</span><span class="syn-tag adv" data-word="mention">mention</span><span class="syn-tag adv" data-word="remark">remark</span><span class="syn-tag adv" data-word="assert">assert</span>
-        <span class="syn-tag base" data-word="go">go</span><span class="syn-tag adv" data-word="proceed">proceed</span><span class="syn-tag adv" data-word="venture">venture</span><span class="syn-tag adv" data-word="commute">commute</span>
-        <span class="syn-tag base" data-word="make">make</span><span class="syn-tag adv" data-word="create">create</span><span class="syn-tag adv" data-word="construct">construct</span><span class="syn-tag adv" data-word="craft">craft</span>
-        <span class="syn-tag base" data-word="get">get</span><span class="syn-tag adv" data-word="acquire">acquire</span><span class="syn-tag adv" data-word="obtain">obtain</span><span class="syn-tag adv" data-word="receive">receive</span>
-        <span class="syn-tag base" data-word="use">use</span><span class="syn-tag adv" data-word="utilize">utilize</span><span class="syn-tag adv" data-word="employ">employ</span><span class="syn-tag adv" data-word="leverage">leverage</span>
-        <span class="syn-tag base" data-word="help">help</span><span class="syn-tag adv" data-word="assist">assist</span><span class="syn-tag adv" data-word="aid">aid</span><span class="syn-tag adv" data-word="facilitate">facilitate</span>
-        <span class="syn-tag base" data-word="give">give</span><span class="syn-tag adv" data-word="provide">provide</span><span class="syn-tag adv" data-word="offer">offer</span><span class="syn-tag adv" data-word="bestow">bestow</span>
-        <span class="syn-tag base" data-word="find">find</span><span class="syn-tag adv" data-word="discover">discover</span><span class="syn-tag adv" data-word="locate">locate</span><span class="syn-tag adv" data-word="uncover">uncover</span>
-        <span class="syn-tag base" data-word="know">know</span><span class="syn-tag adv" data-word="recognize">recognize</span><span class="syn-tag adv" data-word="comprehend">comprehend</span><span class="syn-tag adv" data-word="grasp">grasp</span>
-        <span class="syn-tag base" data-word="see">see</span><span class="syn-tag adv" data-word="observe">observe</span><span class="syn-tag adv" data-word="notice">notice</span><span class="syn-tag adv" data-word="witness">witness</span>
-        <span class="syn-tag base" data-word="start">start</span><span class="syn-tag adv" data-word="commence">commence</span><span class="syn-tag adv" data-word="initiate">initiate</span><span class="syn-tag adv" data-word="launch">launch</span>
-        <span class="syn-tag base" data-word="stop">stop</span><span class="syn-tag adv" data-word="cease">cease</span><span class="syn-tag adv" data-word="halt">halt</span><span class="syn-tag adv" data-word="terminate">terminate</span>
-        <span class="syn-tag base" data-word="change">change</span><span class="syn-tag adv" data-word="alter">alter</span><span class="syn-tag adv" data-word="modify">modify</span><span class="syn-tag adv" data-word="transform">transform</span>
-        <span class="syn-tag base" data-word="try">try</span><span class="syn-tag adv" data-word="attempt">attempt</span><span class="syn-tag adv" data-word="endeavor">endeavor</span><span class="syn-tag adv" data-word="strive">strive</span>
-        <span class="syn-tag base" data-word="live">live</span><span class="syn-tag adv" data-word="reside">reside</span><span class="syn-tag adv" data-word="dwell">dwell</span><span class="syn-tag adv" data-word="inhabit">inhabit</span>
-        <span class="syn-tag base" data-word="study">study</span><span class="syn-tag adv" data-word="examine">examine</span><span class="syn-tag adv" data-word="investigate">investigate</span><span class="syn-tag adv" data-word="explore">explore</span>
-        <span class="syn-tag base" data-word="learn">learn</span><span class="syn-tag adv" data-word="master">master</span><span class="syn-tag adv" data-word="absorb">absorb</span>
-        <span class="syn-tag base" data-word="buy">buy</span><span class="syn-tag adv" data-word="purchase">purchase</span><span class="syn-tag adv" data-word="acquire">acquire</span>
-        <span class="syn-tag base" data-word="improve">improve</span><span class="syn-tag adv" data-word="enhance">enhance</span><span class="syn-tag adv" data-word="refine">refine</span>
+        <span class="syn-tag base" data-group="like">like</span><span class="syn-tag adv" data-group="like">be fond of</span><span class="syn-tag adv" data-group="like">be keen on</span><span class="syn-tag adv" data-group="like">relish</span><span class="syn-tag adv" data-group="like">appreciate</span><span class="syn-tag adv" data-group="like">adore</span><span class="syn-tag adv" data-group="like">cherish</span>
+        <span class="syn-tag base" data-group="want">want</span><span class="syn-tag adv" data-group="want">desire</span><span class="syn-tag adv" data-group="want">wish for</span><span class="syn-tag adv" data-group="want">aspire to</span><span class="syn-tag adv" data-group="want">yearn for</span>
+        <span class="syn-tag base" data-group="think">think</span><span class="syn-tag adv" data-group="think">reckon</span><span class="syn-tag adv" data-group="think">suppose</span><span class="syn-tag adv" data-group="think">presume</span><span class="syn-tag adv" data-group="think">contend</span>
+        <span class="syn-tag base" data-group="say">say</span><span class="syn-tag adv" data-group="say">state</span><span class="syn-tag adv" data-group="say">mention</span><span class="syn-tag adv" data-group="say">remark</span><span class="syn-tag adv" data-group="say">assert</span>
+        <span class="syn-tag base" data-group="go">go</span><span class="syn-tag adv" data-group="go">proceed</span><span class="syn-tag adv" data-group="go">venture</span><span class="syn-tag adv" data-group="go">commute</span>
+        <span class="syn-tag base" data-group="make">make</span><span class="syn-tag adv" data-group="make">create</span><span class="syn-tag adv" data-group="make">construct</span><span class="syn-tag adv" data-group="make">craft</span>
+        <span class="syn-tag base" data-group="get">get</span><span class="syn-tag adv" data-group="get">acquire</span><span class="syn-tag adv" data-group="get">obtain</span><span class="syn-tag adv" data-group="get">receive</span>
+        <span class="syn-tag base" data-group="use">use</span><span class="syn-tag adv" data-group="use">utilize</span><span class="syn-tag adv" data-group="use">employ</span><span class="syn-tag adv" data-group="use">leverage</span>
+        <span class="syn-tag base" data-group="help">help</span><span class="syn-tag adv" data-group="help">assist</span><span class="syn-tag adv" data-group="help">aid</span><span class="syn-tag adv" data-group="help">facilitate</span>
+        <span class="syn-tag base" data-group="give">give</span><span class="syn-tag adv" data-group="give">provide</span><span class="syn-tag adv" data-group="give">offer</span><span class="syn-tag adv" data-group="give">bestow</span>
+        <span class="syn-tag base" data-group="find">find</span><span class="syn-tag adv" data-group="find">discover</span><span class="syn-tag adv" data-group="find">locate</span><span class="syn-tag adv" data-group="find">uncover</span>
+        <span class="syn-tag base" data-group="know">know</span><span class="syn-tag adv" data-group="know">recognize</span><span class="syn-tag adv" data-group="know">comprehend</span><span class="syn-tag adv" data-group="know">grasp</span>
+        <span class="syn-tag base" data-group="see">see</span><span class="syn-tag adv" data-group="see">observe</span><span class="syn-tag adv" data-group="see">notice</span><span class="syn-tag adv" data-group="see">witness</span>
+        <span class="syn-tag base" data-group="start">start</span><span class="syn-tag adv" data-group="start">commence</span><span class="syn-tag adv" data-group="start">initiate</span><span class="syn-tag adv" data-group="start">launch</span>
+        <span class="syn-tag base" data-group="stop">stop</span><span class="syn-tag adv" data-group="stop">cease</span><span class="syn-tag adv" data-group="stop">halt</span><span class="syn-tag adv" data-group="stop">terminate</span>
+        <span class="syn-tag base" data-group="change">change</span><span class="syn-tag adv" data-group="change">alter</span><span class="syn-tag adv" data-group="change">modify</span><span class="syn-tag adv" data-group="change">transform</span>
+        <span class="syn-tag base" data-group="try">try</span><span class="syn-tag adv" data-group="try">attempt</span><span class="syn-tag adv" data-group="try">endeavor</span><span class="syn-tag adv" data-group="try">strive</span>
+        <span class="syn-tag base" data-group="live">live</span><span class="syn-tag adv" data-group="live">reside</span><span class="syn-tag adv" data-group="live">dwell</span><span class="syn-tag adv" data-group="live">inhabit</span>
+        <span class="syn-tag base" data-group="study">study</span><span class="syn-tag adv" data-group="study">examine</span><span class="syn-tag adv" data-group="study">investigate</span><span class="syn-tag adv" data-group="study">explore</span>
+        <span class="syn-tag base" data-group="learn">learn</span><span class="syn-tag adv" data-group="learn">master</span><span class="syn-tag adv" data-group="learn">absorb</span>
+        <span class="syn-tag base" data-group="buy">buy</span><span class="syn-tag adv" data-group="buy">purchase</span><span class="syn-tag adv" data-group="buy">acquire</span>
+        <span class="syn-tag base" data-group="improve">improve</span><span class="syn-tag adv" data-group="improve">enhance</span><span class="syn-tag adv" data-group="improve">refine</span>
       </div>
     </div>
 
     <div class="syn-card">
       <h4>Common Adjectives</h4>
       <div class="syn-list">
-        <span class="syn-tag base" data-word="good">good</span><span class="syn-tag adv" data-word="excellent">excellent</span><span class="syn-tag adv" data-word="superb">superb</span><span class="syn-tag adv" data-word="outstanding">outstanding</span><span class="syn-tag adv" data-word="beneficial">beneficial</span>
-        <span class="syn-tag base" data-word="bad">bad</span><span class="syn-tag adv" data-word="detrimental">detrimental</span><span class="syn-tag adv" data-word="adverse">adverse</span><span class="syn-tag adv" data-word="inferior">inferior</span><span class="syn-tag adv" data-word="harmful">harmful</span>
-        <span class="syn-tag base" data-word="big">big</span><span class="syn-tag adv" data-word="massive">massive</span><span class="syn-tag adv" data-word="substantial">substantial</span><span class="syn-tag adv" data-word="vast">vast</span><span class="syn-tag adv" data-word="enormous">enormous</span>
-        <span class="syn-tag base" data-word="small">small</span><span class="syn-tag adv" data-word="minor">minor</span><span class="syn-tag adv" data-word="negligible">negligible</span><span class="syn-tag adv" data-word="modest">modest</span><span class="syn-tag adv" data-word="trivial">trivial</span>
-        <span class="syn-tag base" data-word="happy">happy</span><span class="syn-tag adv" data-word="elated">elated</span><span class="syn-tag adv" data-word="thrilled">thrilled</span><span class="syn-tag adv" data-word="ecstatic">ecstatic</span><span class="syn-tag adv" data-word="overjoyed">overjoyed</span>
-        <span class="syn-tag base" data-word="sad">sad</span><span class="syn-tag adv" data-word="melancholy">melancholy</span><span class="syn-tag adv" data-word="devastated">devastated</span><span class="syn-tag adv" data-word="despondent">despondent</span><span class="syn-tag adv" data-word="gloomy">gloomy</span>
-        <span class="syn-tag base" data-word="hard">hard</span><span class="syn-tag adv" data-word="challenging">challenging</span><span class="syn-tag adv" data-word="demanding">demanding</span><span class="syn-tag adv" data-word="arduous">arduous</span>
-        <span class="syn-tag base" data-word="easy">easy</span><span class="syn-tag adv" data-word="effortless">effortless</span><span class="syn-tag adv" data-word="straightforward">straightforward</span><span class="syn-tag adv" data-word="manageable">manageable</span>
-        <span class="syn-tag base" data-word="beautiful">beautiful</span><span class="syn-tag adv" data-word="breathtaking">breathtaking</span><span class="syn-tag adv" data-word="picturesque">picturesque</span><span class="syn-tag adv" data-word="stunning">stunning</span><span class="syn-tag adv" data-word="exquisite">exquisite</span>
-        <span class="syn-tag base" data-word="important">important</span><span class="syn-tag adv" data-word="crucial">crucial</span><span class="syn-tag adv" data-word="vital">vital</span><span class="syn-tag adv" data-word="essential">essential</span><span class="syn-tag adv" data-word="paramount">paramount</span>
-        <span class="syn-tag base" data-word="interesting">interesting</span><span class="syn-tag adv" data-word="fascinating">fascinating</span><span class="syn-tag adv" data-word="captivating">captivating</span><span class="syn-tag adv" data-word="intriguing">intriguing</span>
-        <span class="syn-tag base" data-word="new">new</span><span class="syn-tag adv" data-word="modern">modern</span><span class="syn-tag adv" data-word="contemporary">contemporary</span><span class="syn-tag adv" data-word="innovative">innovative</span>
-        <span class="syn-tag base" data-word="old">old</span><span class="syn-tag adv" data-word="ancient">ancient</span><span class="syn-tag adv" data-word="vintage">vintage</span><span class="syn-tag adv" data-word="traditional">traditional</span>
-        <span class="syn-tag base" data-word="fast">fast</span><span class="syn-tag adv" data-word="rapid">rapid</span><span class="syn-tag adv" data-word="swift">swift</span><span class="syn-tag adv" data-word="prompt">prompt</span>
-        <span class="syn-tag base" data-word="expensive">expensive</span><span class="syn-tag adv" data-word="costly">costly</span><span class="syn-tag adv" data-word="pricey">pricey</span><span class="syn-tag adv" data-word="exorbitant">exorbitant</span>
-        <span class="syn-tag base" data-word="cheap">cheap</span><span class="syn-tag adv" data-word="affordable">affordable</span><span class="syn-tag adv" data-word="inexpensive">inexpensive</span><span class="syn-tag adv" data-word="economical">economical</span>
+        <span class="syn-tag base" data-group="good">good</span><span class="syn-tag adv" data-group="good">excellent</span><span class="syn-tag adv" data-group="good">superb</span><span class="syn-tag adv" data-group="good">outstanding</span><span class="syn-tag adv" data-group="good">beneficial</span>
+        <span class="syn-tag base" data-group="bad">bad</span><span class="syn-tag adv" data-group="bad">detrimental</span><span class="syn-tag adv" data-group="bad">adverse</span><span class="syn-tag adv" data-group="bad">inferior</span><span class="syn-tag adv" data-group="bad">harmful</span>
+        <span class="syn-tag base" data-group="big">big</span><span class="syn-tag adv" data-group="big">massive</span><span class="syn-tag adv" data-group="big">substantial</span><span class="syn-tag adv" data-group="big">vast</span><span class="syn-tag adv" data-group="big">enormous</span>
+        <span class="syn-tag base" data-group="small">small</span><span class="syn-tag adv" data-group="small">minor</span><span class="syn-tag adv" data-group="small">negligible</span><span class="syn-tag adv" data-group="small">modest</span><span class="syn-tag adv" data-group="small">trivial</span>
+        <span class="syn-tag base" data-group="happy">happy</span><span class="syn-tag adv" data-group="happy">elated</span><span class="syn-tag adv" data-group="happy">thrilled</span><span class="syn-tag adv" data-group="happy">ecstatic</span><span class="syn-tag adv" data-group="happy">overjoyed</span>
+        <span class="syn-tag base" data-group="sad">sad</span><span class="syn-tag adv" data-group="sad">melancholy</span><span class="syn-tag adv" data-group="sad">devastated</span><span class="syn-tag adv" data-group="sad">despondent</span><span class="syn-tag adv" data-group="sad">gloomy</span>
+        <span class="syn-tag base" data-group="hard">hard</span><span class="syn-tag adv" data-group="hard">challenging</span><span class="syn-tag adv" data-group="hard">demanding</span><span class="syn-tag adv" data-group="hard">arduous</span>
+        <span class="syn-tag base" data-group="easy">easy</span><span class="syn-tag adv" data-group="easy">effortless</span><span class="syn-tag adv" data-group="easy">straightforward</span><span class="syn-tag adv" data-group="easy">manageable</span>
+        <span class="syn-tag base" data-group="beautiful">beautiful</span><span class="syn-tag adv" data-group="beautiful">breathtaking</span><span class="syn-tag adv" data-group="beautiful">picturesque</span><span class="syn-tag adv" data-group="beautiful">stunning</span><span class="syn-tag adv" data-group="beautiful">exquisite</span>
+        <span class="syn-tag base" data-group="important">important</span><span class="syn-tag adv" data-group="important">crucial</span><span class="syn-tag adv" data-group="important">vital</span><span class="syn-tag adv" data-group="important">essential</span><span class="syn-tag adv" data-group="important">paramount</span>
+        <span class="syn-tag base" data-group="interesting">interesting</span><span class="syn-tag adv" data-group="interesting">fascinating</span><span class="syn-tag adv" data-group="interesting">captivating</span><span class="syn-tag adv" data-group="interesting">intriguing</span>
+        <span class="syn-tag base" data-group="new">new</span><span class="syn-tag adv" data-group="new">modern</span><span class="syn-tag adv" data-group="new">contemporary</span><span class="syn-tag adv" data-group="new">innovative</span>
+        <span class="syn-tag base" data-group="old">old</span><span class="syn-tag adv" data-group="old">ancient</span><span class="syn-tag adv" data-group="old">vintage</span><span class="syn-tag adv" data-group="old">traditional</span>
+        <span class="syn-tag base" data-group="fast">fast</span><span class="syn-tag adv" data-group="fast">rapid</span><span class="syn-tag adv" data-group="fast">swift</span><span class="syn-tag adv" data-group="fast">prompt</span>
+        <span class="syn-tag base" data-group="expensive">expensive</span><span class="syn-tag adv" data-group="expensive">costly</span><span class="syn-tag adv" data-group="expensive">pricey</span><span class="syn-tag adv" data-group="expensive">exorbitant</span>
+        <span class="syn-tag base" data-group="cheap">cheap</span><span class="syn-tag adv" data-group="cheap">affordable</span><span class="syn-tag adv" data-group="cheap">inexpensive</span><span class="syn-tag adv" data-group="cheap">economical</span>
       </div>
     </div>
 
     <div class="syn-card">
       <h4>Common Nouns</h4>
       <div class="syn-list">
-        <span class="syn-tag base" data-word="people">people</span><span class="syn-tag adv" data-word="individuals">individuals</span><span class="syn-tag adv" data-word="citizens">citizens</span><span class="syn-tag adv" data-word="residents">residents</span>
-        <span class="syn-tag base" data-word="place">place</span><span class="syn-tag adv" data-word="location">location</span><span class="syn-tag adv" data-word="destination">destination</span><span class="syn-tag adv" data-word="vicinity">vicinity</span>
-        <span class="syn-tag base" data-word="thing">thing</span><span class="syn-tag adv" data-word="item">item</span><span class="syn-tag adv" data-word="object">object</span><span class="syn-tag adv" data-word="aspect">aspect</span>
-        <span class="syn-tag base" data-word="problem">problem</span><span class="syn-tag adv" data-word="issue">issue</span><span class="syn-tag adv" data-word="dilemma">dilemma</span><span class="syn-tag adv" data-word="obstacle">obstacle</span>
-        <span class="syn-tag base" data-word="idea">idea</span><span class="syn-tag adv" data-word="concept">concept</span><span class="syn-tag adv" data-word="notion">notion</span><span class="syn-tag adv" data-word="perspective">perspective</span>
-        <span class="syn-tag base" data-word="job">job</span><span class="syn-tag adv" data-word="profession">profession</span><span class="syn-tag adv" data-word="occupation">occupation</span><span class="syn-tag adv" data-word="career">career</span>
-        <span class="syn-tag base" data-word="house">house</span><span class="syn-tag adv" data-word="residence">residence</span><span class="syn-tag adv" data-word="dwelling">dwelling</span><span class="syn-tag adv" data-word="accommodation">accommodation</span>
-        <span class="syn-tag base" data-word="food">food</span><span class="syn-tag adv" data-word="cuisine">cuisine</span><span class="syn-tag adv" data-word="sustenance">sustenance</span><span class="syn-tag adv" data-word="diet">diet</span>
-        <span class="syn-tag base" data-word="friend">friend</span><span class="syn-tag adv" data-word="companion">companion</span><span class="syn-tag adv" data-word="acquaintance">acquaintance</span><span class="syn-tag adv" data-word="confidant">confidant</span>
-        <span class="syn-tag base" data-word="family">family</span><span class="syn-tag adv" data-word="relatives">relatives</span><span class="syn-tag adv" data-word="kin">kin</span><span class="syn-tag adv" data-word="household">household</span>
-        <span class="syn-tag base" data-word="book">book</span><span class="syn-tag adv" data-word="publication">publication</span><span class="syn-tag adv" data-word="literary work">literary work</span><span class="syn-tag adv" data-word="volume">volume</span>
-        <span class="syn-tag base" data-word="movie">movie</span><span class="syn-tag adv" data-word="film">film</span><span class="syn-tag adv" data-word="motion picture">motion picture</span>
-        <span class="syn-tag base" data-word="music">music</span><span class="syn-tag adv" data-word="melodies">melodies</span><span class="syn-tag adv" data-word="compositions">compositions</span>
-        <span class="syn-tag base" data-word="weather">weather</span><span class="syn-tag adv" data-word="climate">climate</span><span class="syn-tag adv" data-word="atmospheric conditions">atmospheric conditions</span>
-        <span class="syn-tag base" data-word="time">time</span><span class="syn-tag adv" data-word="period">period</span><span class="syn-tag adv" data-word="moment">moment</span><span class="syn-tag adv" data-word="occasion">occasion</span>
-        <span class="syn-tag base" data-word="way">way</span><span class="syn-tag adv" data-word="method">method</span><span class="syn-tag adv" data-word="approach">approach</span><span class="syn-tag adv" data-word="technique">technique</span>
-        <span class="syn-tag base" data-word="reason">reason</span><span class="syn-tag adv" data-word="justification">justification</span><span class="syn-tag adv" data-word="motive">motive</span><span class="syn-tag adv" data-word="rationale">rationale</span>
-        <span class="syn-tag base" data-word="result">result</span><span class="syn-tag adv" data-word="outcome">outcome</span><span class="syn-tag adv" data-word="consequence">consequence</span>
-        <span class="syn-tag base" data-word="chance">chance</span><span class="syn-tag adv" data-word="opportunity">opportunity</span><span class="syn-tag adv" data-word="prospect">prospect</span>
+        <span class="syn-tag base" data-group="people">people</span><span class="syn-tag adv" data-group="people">individuals</span><span class="syn-tag adv" data-group="people">citizens</span><span class="syn-tag adv" data-group="people">residents</span>
+        <span class="syn-tag base" data-group="place">place</span><span class="syn-tag adv" data-group="place">location</span><span class="syn-tag adv" data-group="place">destination</span><span class="syn-tag adv" data-group="place">vicinity</span>
+        <span class="syn-tag base" data-group="thing">thing</span><span class="syn-tag adv" data-group="thing">item</span><span class="syn-tag adv" data-group="thing">object</span><span class="syn-tag adv" data-group="thing">aspect</span>
+        <span class="syn-tag base" data-group="problem">problem</span><span class="syn-tag adv" data-group="problem">issue</span><span class="syn-tag adv" data-group="problem">dilemma</span><span class="syn-tag adv" data-group="problem">obstacle</span>
+        <span class="syn-tag base" data-group="idea">idea</span><span class="syn-tag adv" data-group="idea">concept</span><span class="syn-tag adv" data-group="idea">notion</span><span class="syn-tag adv" data-group="idea">perspective</span>
+        <span class="syn-tag base" data-group="job">job</span><span class="syn-tag adv" data-group="job">profession</span><span class="syn-tag adv" data-group="job">occupation</span><span class="syn-tag adv" data-group="job">career</span>
+        <span class="syn-tag base" data-group="house">house</span><span class="syn-tag adv" data-group="house">residence</span><span class="syn-tag adv" data-group="house">dwelling</span><span class="syn-tag adv" data-group="house">accommodation</span>
+        <span class="syn-tag base" data-group="food">food</span><span class="syn-tag adv" data-group="food">cuisine</span><span class="syn-tag adv" data-group="food">sustenance</span><span class="syn-tag adv" data-group="food">diet</span>
+        <span class="syn-tag base" data-group="friend">friend</span><span class="syn-tag adv" data-group="friend">companion</span><span class="syn-tag adv" data-group="friend">acquaintance</span><span class="syn-tag adv" data-group="friend">confidant</span>
+        <span class="syn-tag base" data-group="family">family</span><span class="syn-tag adv" data-group="family">relatives</span><span class="syn-tag adv" data-group="family">kin</span><span class="syn-tag adv" data-group="family">household</span>
+        <span class="syn-tag base" data-group="book">book</span><span class="syn-tag adv" data-group="book">publication</span><span class="syn-tag adv" data-group="book">literary work</span><span class="syn-tag adv" data-group="book">volume</span>
+        <span class="syn-tag base" data-group="movie">movie</span><span class="syn-tag adv" data-group="movie">film</span><span class="syn-tag adv" data-group="movie">motion picture</span>
+        <span class="syn-tag base" data-group="music">music</span><span class="syn-tag adv" data-group="music">melodies</span><span class="syn-tag adv" data-group="music">compositions</span>
+        <span class="syn-tag base" data-group="weather">weather</span><span class="syn-tag adv" data-group="weather">climate</span><span class="syn-tag adv" data-group="weather">atmospheric conditions</span>
+        <span class="syn-tag base" data-group="time">time</span><span class="syn-tag adv" data-group="time">period</span><span class="syn-tag adv" data-group="time">moment</span><span class="syn-tag adv" data-group="time">occasion</span>
+        <span class="syn-tag base" data-group="way">way</span><span class="syn-tag adv" data-group="way">method</span><span class="syn-tag adv" data-group="way">approach</span><span class="syn-tag adv" data-group="way">technique</span>
+        <span class="syn-tag base" data-group="reason">reason</span><span class="syn-tag adv" data-group="reason">justification</span><span class="syn-tag adv" data-group="reason">motive</span><span class="syn-tag adv" data-group="reason">rationale</span>
+        <span class="syn-tag base" data-group="result">result</span><span class="syn-tag adv" data-group="result">outcome</span><span class="syn-tag adv" data-group="result">consequence</span>
+        <span class="syn-tag base" data-group="chance">chance</span><span class="syn-tag adv" data-group="chance">opportunity</span><span class="syn-tag adv" data-group="chance">prospect</span>
       </div>
     </div>
 
     <div class="syn-card">
       <h4>Adverbs & Connectors</h4>
       <div class="syn-list">
-        <span class="syn-tag base" data-word="very">very</span><span class="syn-tag adv" data-word="exceedingly">exceedingly</span><span class="syn-tag adv" data-word="immensely">immensely</span><span class="syn-tag adv" data-word="profoundly">profoundly</span><span class="syn-tag adv" data-word="exceptionally">exceptionally</span>
-        <span class="syn-tag base" data-word="really">really</span><span class="syn-tag adv" data-word="genuinely">genuinely</span><span class="syn-tag adv" data-word="truly">truly</span><span class="syn-tag adv" data-word="particularly">particularly</span>
-        <span class="syn-tag base" data-word="also">also</span><span class="syn-tag adv" data-word="furthermore">furthermore</span><span class="syn-tag adv" data-word="moreover">moreover</span><span class="syn-tag adv" data-word="additionally">additionally</span>
-        <span class="syn-tag base" data-word="but">but</span><span class="syn-tag adv" data-word="however">however</span><span class="syn-tag adv" data-word="nevertheless">nevertheless</span><span class="syn-tag adv" data-word="conversely">conversely</span>
-        <span class="syn-tag base" data-word="so">so</span><span class="syn-tag adv" data-word="therefore">therefore</span><span class="syn-tag adv" data-word="consequently">consequently</span><span class="syn-tag adv" data-word="thus">thus</span>
-        <span class="syn-tag base" data-word="because">because</span><span class="syn-tag adv" data-word="since">since</span><span class="syn-tag adv" data-word="given that">given that</span>
-        <span class="syn-tag base" data-word="maybe">maybe</span><span class="syn-tag adv" data-word="perhaps">perhaps</span><span class="syn-tag adv" data-word="possibly">possibly</span><span class="syn-tag adv" data-word="arguably">arguably</span>
-        <span class="syn-tag base" data-word="always">always</span><span class="syn-tag adv" data-word="consistently">consistently</span><span class="syn-tag adv" data-word="invariably">invariably</span><span class="syn-tag adv" data-word="routinely">routinely</span>
-        <span class="syn-tag base" data-word="often">often</span><span class="syn-tag adv" data-word="frequently">frequently</span><span class="syn-tag adv" data-word="regularly">regularly</span>
-        <span class="syn-tag base" data-word="sometimes">sometimes</span><span class="syn-tag adv" data-word="occasionally">occasionally</span><span class="syn-tag adv" data-word="periodically">periodically</span>
-        <span class="syn-tag base" data-word="usually">usually</span><span class="syn-tag adv" data-word="typically">typically</span><span class="syn-tag adv" data-word="generally">generally</span>
-        <span class="syn-tag base" data-word="quickly">quickly</span><span class="syn-tag adv" data-word="rapidly">rapidly</span><span class="syn-tag adv" data-word="swiftly">swiftly</span><span class="syn-tag adv" data-word="promptly">promptly</span>
-        <span class="syn-tag base" data-word="first">first</span><span class="syn-tag adv" data-word="initially">initially</span><span class="syn-tag adv" data-word="primarily">primarily</span>
-        <span class="syn-tag base" data-word="finally">finally</span><span class="syn-tag adv" data-word="ultimately">ultimately</span><span class="syn-tag adv" data-word="lastly">lastly</span>
-        <span class="syn-tag base" data-word="now">now</span><span class="syn-tag adv" data-word="currently">currently</span><span class="syn-tag adv" data-word="nowadays">nowadays</span>
-        <span class="syn-tag base" data-word="before">before</span><span class="syn-tag adv" data-word="previously">previously</span><span class="syn-tag adv" data-word="formerly">formerly</span>
+        <span class="syn-tag base" data-group="very">very</span><span class="syn-tag adv" data-group="very">exceedingly</span><span class="syn-tag adv" data-group="very">immensely</span><span class="syn-tag adv" data-group="very">profoundly</span><span class="syn-tag adv" data-group="very">exceptionally</span>
+        <span class="syn-tag base" data-group="really">really</span><span class="syn-tag adv" data-group="really">genuinely</span><span class="syn-tag adv" data-group="really">truly</span><span class="syn-tag adv" data-group="really">particularly</span>
+        <span class="syn-tag base" data-group="also">also</span><span class="syn-tag adv" data-group="also">furthermore</span><span class="syn-tag adv" data-group="also">moreover</span><span class="syn-tag adv" data-group="also">additionally</span>
+        <span class="syn-tag base" data-group="but">but</span><span class="syn-tag adv" data-group="but">however</span><span class="syn-tag adv" data-group="but">nevertheless</span><span class="syn-tag adv" data-group="but">conversely</span>
+        <span class="syn-tag base" data-group="so">so</span><span class="syn-tag adv" data-group="so">therefore</span><span class="syn-tag adv" data-group="so">consequently</span><span class="syn-tag adv" data-group="so">thus</span>
+        <span class="syn-tag base" data-group="because">because</span><span class="syn-tag adv" data-group="because">since</span><span class="syn-tag adv" data-group="because">given that</span>
+        <span class="syn-tag base" data-group="maybe">maybe</span><span class="syn-tag adv" data-group="maybe">perhaps</span><span class="syn-tag adv" data-group="maybe">possibly</span><span class="syn-tag adv" data-group="maybe">arguably</span>
+        <span class="syn-tag base" data-group="always">always</span><span class="syn-tag adv" data-group="always">consistently</span><span class="syn-tag adv" data-group="always">invariably</span><span class="syn-tag adv" data-group="always">routinely</span>
+        <span class="syn-tag base" data-group="often">often</span><span class="syn-tag adv" data-group="often">frequently</span><span class="syn-tag adv" data-group="often">regularly</span>
+        <span class="syn-tag base" data-group="sometimes">sometimes</span><span class="syn-tag adv" data-group="sometimes">occasionally</span><span class="syn-tag adv" data-group="sometimes">periodically</span>
+        <span class="syn-tag base" data-group="usually">usually</span><span class="syn-tag adv" data-group="usually">typically</span><span class="syn-tag adv" data-group="usually">generally</span>
+        <span class="syn-tag base" data-group="quickly">quickly</span><span class="syn-tag adv" data-group="quickly">rapidly</span><span class="syn-tag adv" data-group="quickly">swiftly</span><span class="syn-tag adv" data-group="quickly">promptly</span>
+        <span class="syn-tag base" data-group="first">first</span><span class="syn-tag adv" data-group="first">initially</span><span class="syn-tag adv" data-group="first">primarily</span>
+        <span class="syn-tag base" data-group="finally">finally</span><span class="syn-tag adv" data-group="finally">ultimately</span><span class="syn-tag adv" data-group="finally">lastly</span>
+        <span class="syn-tag base" data-group="now">now</span><span class="syn-tag adv" data-group="now">currently</span><span class="syn-tag adv" data-group="now">nowadays</span>
+        <span class="syn-tag base" data-group="before">before</span><span class="syn-tag adv" data-group="before">previously</span><span class="syn-tag adv" data-group="before">formerly</span>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Section 6: Question Bank -->
+<!-- Section 4: Question Bank -->
 <div class="data-block">
-  <h2>Section 6: Question Bank</h2>
+  <h2>Section 4: Question Bank</h2>
   <h3 style="color: var(--leaf-green); font-size: 1.2em;">Part 1 Questions</h3>
   <div class="qb-grid" id="part1BankGrid"></div>
   <h3 style="color: var(--leaf-green); font-size: 1.2em; margin-top: 20px;">Part 2 Questions</h3>
   <div class="qb-grid" id="part2BankGrid"></div>
 </div>
 
-<!-- Section 7: Grammar Recap -->
+<!-- Section 5: Grammar Recap -->
 <div class="data-block">
-  <h2>Section 7: Grammar & Techniques Recap</h2>
+  <h2>Section 5: Grammar & Techniques Recap</h2>
   <div class="technique-group">
     <h4>Introductory Buffers</h4>
     <ul>
@@ -751,9 +757,9 @@
   </div>
 </div>
 
-<!-- Section 8: Homework -->
+<!-- Section 6: Homework -->
 <div class="data-block">
-  <h2>Section 8: Homework</h2>
+  <h2>Section 6: Homework</h2>
   <div class="section-note">After class, check the meanings of the new vocabulary you encountered today.</div>
   <div class="homework-task">
     <strong>Task 1: Dictionary Check</strong>
@@ -773,9 +779,9 @@
   </div>
 </div>
 
-<!-- Section 9: Flagged Items -->
+<!-- Section 7: Flagged Items -->
 <div class="data-block">
-  <h2>Section 9: Flagged Items for Review</h2>
+  <h2>Section 7: Flagged Items for Review</h2>
   <p>Items flagged as incorrect or unnatural. Removed from the active pool.</p>
   <div class="flagged-panel">
     <h3>🚩 Flagged Suggestions</h3>
@@ -1031,18 +1037,16 @@
 
   function extractAndHighlightVocab(suggestion) {
     const plainText = suggestion.replace(/<[^>]*>/g, '').toLowerCase();
-    const allTags = document.querySelectorAll('.syn-tag[data-word]');
-    
-    // Only remove in-use class, preserve manual-glow
+    const allTags = document.querySelectorAll('.syn-tag[data-group]');
     allTags.forEach(tag => tag.classList.remove('in-use'));
     
     const usedWords = [];
     allTags.forEach(tag => {
-      const word = tag.getAttribute('data-word').toLowerCase();
+      const word = tag.getAttribute('data-group').toLowerCase();
       const regex = new RegExp('\\b' + escapeRegExp(word) + '\\b', 'i');
       if (regex.test(plainText)) {
         tag.classList.add('in-use');
-        usedWords.push({ word: tag.getAttribute('data-word'), isBase: tag.classList.contains('base') });
+        usedWords.push({ word: tag.getAttribute('data-group'), isBase: tag.classList.contains('base') });
       }
     });
     
@@ -1213,12 +1217,21 @@
     document.getElementById('part2BankGrid').innerHTML = p2.map((q,i) => `<div class="qb-item"><span class="qb-number">${i+1}.</span> ${q.text}</div>`).join('');
   }
 
-  // Setup clickable synonym tags
   function setupClickableSynonyms() {
-    const advTags = document.querySelectorAll('.syn-tag.adv');
-    advTags.forEach(tag => {
-      tag.addEventListener('click', () => {
-        tag.classList.toggle('manual-glow');
+    const allTags = document.querySelectorAll('.syn-tag[data-group]');
+    allTags.forEach(tag => {
+      tag.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const group = tag.getAttribute('data-group');
+        const familyTags = document.querySelectorAll(`.syn-tag[data-group="${group}"]`);
+        const isAlreadyGlowing = tag.classList.contains('manual-glow');
+        familyTags.forEach(famTag => {
+          if (isAlreadyGlowing) {
+            famTag.classList.remove('manual-glow');
+          } else {
+            famTag.classList.add('manual-glow');
+          }
+        });
       });
     });
   }
