@@ -5,49 +5,369 @@
 <title>Teacher Bob D - English Learning Activities</title>
 <link id="favicon" rel="icon" type="image/png" href="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG">
 <style>
-  :root { --forest-dark: #1a3409; --leaf-green: #2d5a14; --wood-brown: #c17817; --cream: #faf8f3; }
+  :root {
+    --forest-dark: #1a3409;
+    --leaf-green: #2d5a14;
+    --wood-brown: #c17817;
+    --cream: #faf8f3;
+    --cream-dark: #e8e4d8;
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100vh; overflow: hidden; font-family: 'Arial', 'Helvetica', sans-serif; background-color: var(--cream); color: var(--forest-dark); }
-  body { zoom: 1.75; display: flex; flex-direction: column; padding: 12px 20px; }
+
+  html, body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    background-color: var(--cream);
+    color: var(--forest-dark);
+  }
+
+  body {
+    zoom: 1.75;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 20px;
+  }
+
   h1, h2, h3 { font-family: 'Arial Black', 'Arial', sans-serif; font-weight: 900; color: var(--forest-dark); }
-  .header { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--wood-brown); padding-bottom: 8px; margin-bottom: 8px; flex-shrink: 0; }
-  .union-jack { width: 60px; height: 30px; border: 2px solid var(--wood-brown); border-radius: 3px; background: var(--forest-dark); flex-shrink: 0; }
-  .title-area { flex: 1; text-align: center; padding: 0 10px; }
-  .title-area h1 { font-size: 1.4em; line-height: 1.1; }
-  .title-area .subtitle { color: var(--leaf-green); font-style: italic; font-size: 0.75em; margin-top: 2px; }
-  .top-logo { width: 55px; height: 55px; border-radius: 50%; border: 3px solid var(--wood-brown); background: var(--cream); box-shadow: 0 2px 6px rgba(0,0,0,0.2); object-fit: cover; flex-shrink: 0; }
-  .filter-bar { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; flex-shrink: 0; }
-  .filter-btn { background: var(--cream); border: 2px solid var(--leaf-green); color: var(--forest-dark); padding: 5px 12px; border-radius: 20px; font-family: 'Arial Black', 'Arial', sans-serif; font-size: 0.75em; font-weight: 900; cursor: pointer; transition: all 0.15s; text-transform: uppercase; }
-  .filter-btn:hover { background: #e8f5e9; transform: translateY(-1px); }
-  .filter-btn.active { background: var(--wood-brown); color: white; border-color: var(--wood-brown); }
-  .activity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; flex: 1; overflow-y: auto; padding: 4px 2px; align-content: start; }
+
+  /* ===== HEADER ===== */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px solid var(--wood-brown);
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+
+  .union-jack {
+    width: 60px;
+    height: 30px;
+    border: 2px solid var(--wood-brown);
+    border-radius: 3px;
+    background: var(--forest-dark);
+    flex-shrink: 0;
+  }
+
+  .title-area {
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  .title-area h1 {
+    font-size: 1.4em;
+    line-height: 1.1;
+    letter-spacing: 0.5px;
+  }
+
+  .title-area .subtitle {
+    color: var(--leaf-green);
+    font-style: italic;
+    font-size: 0.75em;
+    margin-top: 2px;
+  }
+
+  .top-logo {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 3px solid var(--wood-brown);
+    background: var(--cream);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    object-fit: cover;
+    flex-shrink: 0;
+  }
+
+  /* ===== TALK TO BOB CARD ===== */
+  .talk-to-bob-card {
+    background: linear-gradient(135deg, var(--forest-dark) 0%, var(--leaf-green) 100%);
+    border: 3px solid var(--wood-brown);
+    border-radius: 12px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(26, 52, 9, 0.3);
+    flex-shrink: 0;
+    margin-bottom: 10px;
+  }
+
+  .talk-to-bob-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(26, 52, 9, 0.4);
+  }
+
+  .talk-to-bob-qr {
+    width: 70px;
+    height: 70px;
+    border: 2px solid var(--wood-brown);
+    border-radius: 6px;
+    background: white;
+    padding: 4px;
+    flex-shrink: 0;
+  }
+
+  .talk-to-bob-text {
+    flex: 1;
+    color: var(--cream);
+  }
+
+  .talk-to-bob-text h3 {
+    font-size: 1.1em;
+    margin-bottom: 4px;
+    color: var(--cream);
+  }
+
+  .talk-to-bob-text p {
+    font-size: 0.75em;
+    line-height: 1.3;
+    color: #e8f5e9;
+  }
+
+  .talk-to-bob-icon {
+    font-size: 2em;
+    flex-shrink: 0;
+  }
+
+  /* ===== FILTER BAR ===== */
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+
+  .filter-btn {
+    background: var(--cream);
+    border: 2px solid var(--leaf-green);
+    color: var(--forest-dark);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    font-size: 0.75em;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .filter-btn:hover {
+    background: #e8f5e9;
+    transform: translateY(-1px);
+  }
+
+  .filter-btn.active {
+    background: var(--wood-brown);
+    color: white;
+    border-color: var(--wood-brown);
+  }
+
+  /* ===== ACTIVITY GRID ===== */
+  .activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+    flex: 1;
+    overflow-y: auto;
+    padding: 4px 2px;
+    align-content: start;
+  }
+
   .activity-grid::-webkit-scrollbar { width: 6px; }
-  .activity-grid::-webkit-scrollbar-track { background: #e8e4d8; border-radius: 3px; }
+  .activity-grid::-webkit-scrollbar-track { background: var(--cream-dark); border-radius: 3px; }
   .activity-grid::-webkit-scrollbar-thumb { background: var(--leaf-green); border-radius: 3px; }
-  .activity-card { background: white; border: 2px solid var(--leaf-green); border-radius: 8px; padding: 10px 8px; text-decoration: none; color: var(--forest-dark); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.2s; cursor: pointer; min-height: 95px; position: relative; }
-  .activity-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--wood-brown); }
-  .activity-card:hover { background: #fff8e1; border-color: var(--wood-brown); transform: translateY(-3px); box-shadow: 0 4px 10px rgba(193, 120, 23, 0.25); }
-  .activity-icon { font-size: 1.8em; margin-bottom: 4px; }
-  .activity-name { font-family: 'Arial Black', 'Arial', sans-serif; font-weight: 900; font-size: 0.8em; line-height: 1.2; margin-bottom: 3px; }
-  .activity-category { font-size: 0.6em; color: var(--leaf-green); font-style: italic; text-transform: uppercase; }
+
+  .activity-card {
+    background: white;
+    border: 2px solid var(--leaf-green);
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-decoration: none;
+    color: var(--forest-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: all 0.2s;
+    cursor: pointer;
+    min-height: 95px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .activity-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--wood-brown);
+  }
+
+  .activity-card:hover {
+    background: #fff8e1;
+    border-color: var(--wood-brown);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(193, 120, 23, 0.25);
+  }
+
+  .activity-icon {
+    font-size: 1.8em;
+    margin-bottom: 4px;
+  }
+
+  .activity-name {
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    font-weight: 900;
+    font-size: 0.8em;
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+
+  .activity-category {
+    font-size: 0.6em;
+    color: var(--leaf-green);
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
   .activity-card.hidden { display: none; }
-  .footer { display: flex; align-items: center; justify-content: space-between; border-top: 3px solid var(--wood-brown); padding-top: 8px; margin-top: 8px; flex-shrink: 0; gap: 10px; }
-  .qr-section { display: flex; align-items: center; gap: 8px; }
-  .qr-code { width: 55px; height: 55px; border: 2px solid var(--wood-brown); border-radius: 4px; background: white; padding: 2px; cursor: pointer; transition: all 0.3s; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 3px solid var(--wood-brown);
+    padding-top: 8px;
+    margin-top: 8px;
+    flex-shrink: 0;
+    gap: 10px;
+  }
+
+  .qr-section {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .qr-code {
+    width: 55px;
+    height: 55px;
+    border: 2px solid var(--wood-brown);
+    border-radius: 4px;
+    background: white;
+    padding: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
   .qr-code:hover { opacity: 0.7; transform: scale(1.05); }
-  .qr-label { font-size: 0.65em; color: var(--leaf-green); font-style: italic; line-height: 1.3; }
-  .qr-label strong { display: block; color: var(--forest-dark); font-style: normal; font-family: 'Arial Black', 'Arial', sans-serif; font-size: 1.1em; }
-  .share-section { display: flex; gap: 5px; align-items: center; }
-  .share-btn { background: var(--cream); border: 2px solid var(--leaf-green); color: var(--forest-dark); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 0.85em; display: flex; align-items: center; justify-content: center; transition: all 0.15s; text-decoration: none; }
-  .share-btn:hover { background: var(--wood-brown); color: white; border-color: var(--wood-brown); transform: translateY(-2px); }
-  .copyright { font-size: 0.6em; color: var(--leaf-green); font-style: italic; text-align: right; line-height: 1.3; }
-  .copyright strong { display: block; color: var(--forest-dark); font-style: normal; font-family: 'Arial Black', 'Arial', sans-serif; }
-  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--forest-dark); color: var(--cream); padding: 8px 18px; border-radius: 20px; font-size: 0.8em; font-weight: bold; opacity: 0; transition: all 0.3s; z-index: 1000; pointer-events: none; }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .qr-label {
+    font-size: 0.65em;
+    color: var(--leaf-green);
+    font-style: italic;
+    line-height: 1.3;
+  }
+
+  .qr-label strong {
+    display: block;
+    color: var(--forest-dark);
+    font-style: normal;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    font-size: 1.1em;
+  }
+
+  .share-section {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .share-btn {
+    background: var(--cream);
+    border: 2px solid var(--leaf-green);
+    color: var(--forest-dark);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 0.85em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+
+  .share-btn:hover {
+    background: var(--wood-brown);
+    color: white;
+    border-color: var(--wood-brown);
+    transform: translateY(-2px);
+  }
+
+  .copyright {
+    font-size: 0.6em;
+    color: var(--leaf-green);
+    font-style: italic;
+    text-align: right;
+    line-height: 1.3;
+  }
+
+  .copyright strong {
+    display: block;
+    color: var(--forest-dark);
+    font-style: normal;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+  }
+
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px;
+    color: var(--leaf-green);
+    font-style: italic;
+    font-size: 1em;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--forest-dark);
+    color: var(--cream);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 1000;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
 </style>
 </head>
 <body>
 
+<!-- HEADER -->
 <div class="header">
   <svg class="union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
     <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
@@ -60,13 +380,26 @@
       <path d="M30,0 v30 M0,15 h60" stroke="#c17817" stroke-width="6"/>
     </g>
   </svg>
+
   <div class="title-area">
     <h1>Teacher Bob D</h1>
     <div class="subtitle">English Learning Activities Hub</div>
   </div>
+
   <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob D" alt="Teacher Avatar" class="top-logo">
 </div>
 
+<!-- TALK TO BOB CARD -->
+<div class="talk-to-bob-card" onclick="window.open('https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png', '_blank')">
+  <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" alt="QR Code" class="talk-to-bob-qr">
+  <div class="talk-to-bob-text">
+    <h3>💬 Talk to Bob</h3>
+    <p>Scan the QR code or click to connect on Line</p>
+  </div>
+  <div class="talk-to-bob-icon">📱</div>
+</div>
+
+<!-- FILTER BAR -->
 <div class="filter-bar" id="filterBar">
   <button class="filter-btn active" data-category="all">All</button>
   <button class="filter-btn" data-category="ielts">IELTS</button>
@@ -76,13 +409,19 @@
   <button class="filter-btn" data-category="misc">Misc</button>
 </div>
 
+<!-- ACTIVITY GRID -->
 <div class="activity-grid" id="activityGrid"></div>
 
+<!-- FOOTER -->
 <div class="footer">
   <div class="qr-section">
     <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" title="Line ID: snow.duck" alt="QR Code" class="qr-code">
-    <div class="qr-label"><strong>Line: snow.duck</strong>Scan to connect</div>
+    <div class="qr-label">
+      <strong>Line: snow.duck</strong>
+      Scan to connect
+    </div>
   </div>
+
   <div class="share-section">
     <a class="share-btn" onclick="copyLink()" title="Copy link">🔗</a>
     <a class="share-btn" id="waShare" title="WhatsApp" target="_blank">💬</a>
@@ -90,20 +429,58 @@
     <a class="share-btn" id="fbShare" title="Facebook" target="_blank">f</a>
     <a class="share-btn" id="liShare" title="LinkedIn" target="_blank">in</a>
   </div>
-  <div class="copyright"><strong>Teacher Bob D</strong>For educational purposes only</div>
+
+  <div class="copyright">
+    <strong>Teacher Bob D</strong>
+    For educational purposes only
+  </div>
 </div>
 
 <div class="toast" id="toast">✓ Link copied!</div>
 
 <script>
+  // ============================================================
+  // 🎯 ADD YOUR ACTIVITIES HERE
+  // To add a new activity, just add a new line to this array.
+  // The landing page updates automatically!
+  // ============================================================
   const ACTIVITIES = [
-    { name: "Paraphrasing 1: Synonyms", category: "ielts", folder: "activity-1-paraphrasing", icon: "🎤" }
+    {
+      name: "Paraphrasing 1: Synonyms",
+      category: "ielts",
+      folder: "activity-1-paraphrasing",
+      icon: "🎤"
+    },
+    // 👇 ADD NEW ACTIVITIES BELOW 👇
+    // {
+    //   name: "My New Activity",
+    //   category: "ielts",          // options: ielts | general | business | testprep | misc
+    //   folder: "activity-2-name", // the folder name on GitHub
+    //   icon: "📚"                 // any emoji
+    // },
   ];
-  const CATEGORY_LABELS = { ielts: "IELTS", general: "General", business: "Business", testprep: "Test Prep", misc: "Misc" };
+
+  // ============================================================
+  // The rest of the code renders everything automatically.
+  // You don't need to touch anything below this line.
+  // ============================================================
+
+  const CATEGORY_LABELS = {
+    ielts: "IELTS",
+    general: "General",
+    business: "Business",
+    testprep: "Test Prep",
+    misc: "Misc"
+  };
 
   function renderActivities() {
     const grid = document.getElementById('activityGrid');
-    if (ACTIVITIES.length === 0) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:#2d5a14;font-style:italic;">No activities yet.</div>'; return; }
+
+    if (ACTIVITIES.length === 0) {
+      grid.innerHTML = '<div class="empty-state">No activities yet. Add one to the ACTIVITIES array above!</div>';
+      return;
+    }
+
     grid.innerHTML = ACTIVITIES.map(act => `
       <a class="activity-card" data-category="${act.category}" href="${act.folder}/">
         <div class="activity-icon">${act.icon}</div>
@@ -114,13 +491,20 @@
   }
 
   function setupFilters() {
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        buttons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+
         const category = btn.dataset.category;
-        document.querySelectorAll('.activity-card').forEach(card => {
-          card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category);
+        const cards = document.querySelectorAll('.activity-card');
+        cards.forEach(card => {
+          if (category === 'all' || card.dataset.category === category) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
         });
       });
     });
@@ -129,6 +513,7 @@
   function setupShareButtons() {
     const url = window.location.href;
     const text = "Check out these English learning activities by Teacher Bob D!";
+
     document.getElementById('waShare').href = `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`;
     document.getElementById('twShare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
     document.getElementById('fbShare').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
@@ -143,9 +528,11 @@
     });
   }
 
+  // Initialize
   renderActivities();
   setupFilters();
   setupShareButtons();
 </script>
+
 </body>
 </html>
