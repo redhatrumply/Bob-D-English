@@ -16,7 +16,8 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   html, body {
-    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
     font-family: 'Arial', 'Helvetica', sans-serif;
     background-color: var(--cream);
     color: var(--forest-dark);
@@ -26,7 +27,7 @@
     zoom: 1.75;
     display: flex;
     flex-direction: column;
-    padding: 12px 20px;
+    padding: 8px 14px;
   }
 
   h1, h2, h3 { font-family: 'Arial Black', 'Arial', sans-serif; font-weight: 900; color: var(--forest-dark); }
@@ -37,14 +38,14 @@
     align-items: center;
     justify-content: space-between;
     border-bottom: 3px solid var(--wood-brown);
-    padding-bottom: 8px;
-    margin-bottom: 8px;
+    padding-bottom: 6px;
+    margin-bottom: 6px;
     flex-shrink: 0;
   }
 
   .union-jack {
-    width: 60px;
-    height: 30px;
+    width: 55px;
+    height: 28px;
     border: 2px solid var(--wood-brown);
     border-radius: 3px;
     background: var(--forest-dark);
@@ -54,11 +55,11 @@
   .title-area {
     flex: 1;
     text-align: center;
-    padding: 0 10px;
+    padding: 0 8px;
   }
 
   .title-area h1 {
-    font-size: 1.4em;
+    font-size: 1.3em;
     line-height: 1.1;
     letter-spacing: 0.5px;
   }
@@ -66,13 +67,13 @@
   .title-area .subtitle {
     color: var(--leaf-green);
     font-style: italic;
-    font-size: 0.75em;
+    font-size: 0.7em;
     margin-top: 2px;
   }
 
   .top-logo {
-    width: 55px;
-    height: 55px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     border: 3px solid var(--wood-brown);
     background: var(--cream);
@@ -84,10 +85,10 @@
   /* ===== FILTER BAR ===== */
   .filter-bar {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     justify-content: center;
     flex-wrap: wrap;
-    margin-bottom: 10px;
+    margin-bottom: 6px;
     flex-shrink: 0;
   }
 
@@ -95,10 +96,10 @@
     background: var(--cream);
     border: 2px solid var(--leaf-green);
     color: var(--forest-dark);
-    padding: 5px 12px;
+    padding: 3px 10px;
     border-radius: 20px;
     font-family: 'Arial Black', 'Arial', sans-serif;
-    font-size: 0.75em;
+    font-size: 0.7em;
     font-weight: 900;
     cursor: pointer;
     transition: all 0.15s;
@@ -117,15 +118,16 @@
     border-color: var(--wood-brown);
   }
 
-  /* ===== ACTIVITY GRID ===== */
+  /* ===== ACTIVITY GRID (fills remaining space) ===== */
   .activity-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 8px;
     flex: 1;
     overflow-y: auto;
-    padding: 4px 2px;
+    padding: 2px;
     align-content: start;
+    min-height: 0;
   }
 
   .activity-grid::-webkit-scrollbar { width: 6px; }
@@ -136,7 +138,7 @@
     background: white;
     border: 2px solid var(--leaf-green);
     border-radius: 8px;
-    padding: 10px 8px;
+    padding: 8px 6px;
     text-decoration: none;
     color: var(--forest-dark);
     display: flex;
@@ -146,7 +148,7 @@
     text-align: center;
     transition: all 0.2s;
     cursor: pointer;
-    min-height: 95px;
+    min-height: 85px;
     position: relative;
     overflow: hidden;
   }
@@ -162,25 +164,25 @@
   .activity-card:hover {
     background: #fff8e1;
     border-color: var(--wood-brown);
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: 0 4px 10px rgba(193, 120, 23, 0.25);
   }
 
   .activity-icon {
-    font-size: 1.8em;
-    margin-bottom: 4px;
+    font-size: 1.6em;
+    margin-bottom: 3px;
   }
 
   .activity-name {
     font-family: 'Arial Black', 'Arial', sans-serif;
     font-weight: 900;
-    font-size: 0.8em;
+    font-size: 0.75em;
     line-height: 1.2;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
 
   .activity-category {
-    font-size: 0.6em;
+    font-size: 0.55em;
     color: var(--leaf-green);
     font-style: italic;
     text-transform: uppercase;
@@ -195,17 +197,16 @@
     align-items: center;
     justify-content: space-between;
     border-top: 3px solid var(--wood-brown);
-    padding-top: 8px;
-    margin-top: 8px;
+    padding-top: 6px;
+    margin-top: 6px;
     flex-shrink: 0;
-    gap: 10px;
-    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .qr-section {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     cursor: pointer;
     transition: opacity 0.2s;
   }
@@ -213,8 +214,8 @@
   .qr-section:hover { opacity: 0.75; }
 
   .qr-code {
-    width: 55px;
-    height: 55px;
+    width: 45px;
+    height: 45px;
     border: 2px solid var(--wood-brown);
     border-radius: 4px;
     background: white;
@@ -222,10 +223,10 @@
   }
 
   .qr-label {
-    font-size: 0.65em;
+    font-size: 0.6em;
     color: var(--leaf-green);
     font-style: italic;
-    line-height: 1.3;
+    line-height: 1.2;
   }
 
   .qr-label strong {
@@ -240,12 +241,12 @@
     display: block;
     color: #666;
     font-size: 0.95em;
-    margin-top: 2px;
+    margin-top: 1px;
   }
 
   .share-section {
     display: flex;
-    gap: 5px;
+    gap: 4px;
     align-items: center;
   }
 
@@ -253,11 +254,11 @@
     background: var(--cream);
     border: 2px solid var(--leaf-green);
     color: var(--forest-dark);
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     cursor: pointer;
-    font-size: 0.85em;
+    font-size: 0.8em;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -273,11 +274,11 @@
   }
 
   .copyright {
-    font-size: 0.6em;
+    font-size: 0.55em;
     color: var(--leaf-green);
     font-style: italic;
     text-align: right;
-    line-height: 1.3;
+    line-height: 1.2;
   }
 
   .copyright strong {
