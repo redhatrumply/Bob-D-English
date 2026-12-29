@@ -82,59 +82,6 @@
     flex-shrink: 0;
   }
 
-  /* ===== TALK TO BOB CARD ===== */
-  .talk-to-bob-card {
-    background: linear-gradient(135deg, var(--forest-dark) 0%, var(--leaf-green) 100%);
-    border: 3px solid var(--wood-brown);
-    border-radius: 12px;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    transition: all 0.2s;
-    box-shadow: 0 4px 12px rgba(26, 52, 9, 0.3);
-    flex-shrink: 0;
-    margin-bottom: 10px;
-  }
-
-  .talk-to-bob-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(26, 52, 9, 0.4);
-  }
-
-  .talk-to-bob-qr {
-    width: 70px;
-    height: 70px;
-    border: 2px solid var(--wood-brown);
-    border-radius: 6px;
-    background: white;
-    padding: 4px;
-    flex-shrink: 0;
-  }
-
-  .talk-to-bob-text {
-    flex: 1;
-    color: var(--cream);
-  }
-
-  .talk-to-bob-text h3 {
-    font-size: 1.1em;
-    margin-bottom: 4px;
-    color: var(--cream);
-  }
-
-  .talk-to-bob-text p {
-    font-size: 0.75em;
-    line-height: 1.3;
-    color: #e8f5e9;
-  }
-
-  .talk-to-bob-icon {
-    font-size: 2em;
-    flex-shrink: 0;
-  }
-
   /* ===== FILTER BAR ===== */
   .filter-bar {
     display: flex;
@@ -259,7 +206,11 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
   }
+
+  .qr-section:hover { opacity: 0.75; }
 
   .qr-code {
     width: 55px;
@@ -268,11 +219,7 @@
     border-radius: 4px;
     background: white;
     padding: 2px;
-    cursor: pointer;
-    transition: all 0.3s;
   }
-
-  .qr-code:hover { opacity: 0.7; transform: scale(1.05); }
 
   .qr-label {
     font-size: 0.65em;
@@ -287,6 +234,13 @@
     font-style: normal;
     font-family: 'Arial Black', 'Arial', sans-serif;
     font-size: 1.1em;
+  }
+
+  .qr-label .talk-label {
+    display: block;
+    color: #666;
+    font-size: 0.95em;
+    margin-top: 2px;
   }
 
   .share-section {
@@ -389,16 +343,6 @@
   <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob D" alt="Teacher Avatar" class="top-logo">
 </div>
 
-<!-- TALK TO BOB CARD -->
-<div class="talk-to-bob-card" onclick="window.open('https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png', '_blank')">
-  <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" alt="QR Code" class="talk-to-bob-qr">
-  <div class="talk-to-bob-text">
-    <h3>💬 Talk to Bob</h3>
-    <p>Scan the QR code or click to connect on Line</p>
-  </div>
-  <div class="talk-to-bob-icon">📱</div>
-</div>
-
 <!-- FILTER BAR -->
 <div class="filter-bar" id="filterBar">
   <button class="filter-btn active" data-category="all">All</button>
@@ -414,11 +358,12 @@
 
 <!-- FOOTER -->
 <div class="footer">
-  <div class="qr-section">
-    <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" title="Line ID: snow.duck" alt="QR Code" class="qr-code">
+  <div class="qr-section" onclick="window.open('https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png', '_blank')" title="Talk to Bob on Line">
+    <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" alt="QR Code" class="qr-code">
     <div class="qr-label">
       <strong>Line: snow.duck</strong>
       Scan to connect
+      <span class="talk-label">💬 Talk to Bob</span>
     </div>
   </div>
 
