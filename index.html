@@ -28,12 +28,11 @@
     display: flex;
     flex-direction: column;
     padding: 8px 14px;
-    padding-bottom: 70px; /* space for fixed footer */
+    padding-bottom: 70px;
   }
 
   h1, h2, h3 { font-family: 'Arial Black', 'Arial', sans-serif; font-weight: 900; color: var(--forest-dark); }
 
-  /* ===== HEADER ===== */
   .header {
     display: flex;
     align-items: center;
@@ -83,7 +82,6 @@
     flex-shrink: 0;
   }
 
-  /* ===== FILTER BAR ===== */
   .filter-bar {
     display: flex;
     gap: 5px;
@@ -119,7 +117,6 @@
     border-color: var(--wood-brown);
   }
 
-  /* ===== ACTIVITY GRID (fills remaining space) ===== */
   .activity-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
@@ -192,7 +189,6 @@
 
   .activity-card.hidden { display: none; }
 
-  /* ===== FIXED FOOTER - always visible ===== */
   .footer {
     position: fixed;
     bottom: 0;
@@ -328,7 +324,6 @@
 </head>
 <body>
 
-<!-- HEADER -->
 <div class="header">
   <svg class="union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
     <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
@@ -350,20 +345,21 @@
   <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob English" alt="Teacher Bob English" class="top-logo">
 </div>
 
-<!-- FILTER BAR -->
 <div class="filter-bar" id="filterBar">
   <button class="filter-btn active" data-category="all">All</button>
-  <button class="filter-btn" data-category="ielts">IELTS</button>
+  <button class="filter-btn" data-category="ielts-speaking">IELTS Speaking</button>
+  <button class="filter-btn" data-category="ielts-listening">IELTS Listening</button>
+  <button class="filter-btn" data-category="ielts-reading">IELTS Reading</button>
+  <button class="filter-btn" data-category="ielts-writing">IELTS Writing</button>
+  <button class="filter-btn" data-category="ielts-misc">IELTS Misc</button>
   <button class="filter-btn" data-category="general">General English</button>
   <button class="filter-btn" data-category="business">Business English</button>
   <button class="filter-btn" data-category="testprep">Test Prep</button>
   <button class="filter-btn" data-category="misc">Misc</button>
 </div>
 
-<!-- ACTIVITY GRID -->
 <div class="activity-grid" id="activityGrid"></div>
 
-<!-- FIXED FOOTER -->
 <div class="footer">
   <div class="qr-section" onclick="window.open('https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png', '_blank')" title="Talk to Bob on Line">
     <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" alt="QR Code" class="qr-code">
@@ -394,14 +390,18 @@
   const ACTIVITIES = [
     {
       name: "Paraphrasing 1: Synonyms",
-      category: "ielts",
+      category: "ielts-speaking",
       folder: "activity-1-paraphrasing",
       icon: "🎤"
     },
   ];
 
   const CATEGORY_LABELS = {
-    ielts: "IELTS",
+    "ielts-speaking": "Speaking",
+    "ielts-listening": "Listening",
+    "ielts-reading": "Reading",
+    "ielts-writing": "Writing",
+    "ielts-misc": "IELTS Misc",
     general: "General",
     business: "Business",
     testprep: "Test Prep",
