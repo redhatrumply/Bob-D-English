@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>General Student Placement A</title>
+<link id="favicon" rel="icon" type="image/png" href="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG">
+<style>
+  :root {
+    --forest-dark: #1a3409;
+    --leaf-green: #2d5a14;
+    --wood-brown: #c17817;
+    --cream: #faf8f3;
+    --cream-dark: #e8e4d8;
+  }
+
+  body {
+    zoom: 1.75;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    line-height: 1.55;
+    color: var(--forest-dark);
+    background-color: var(--cream);
+    margin: 0;
+    padding: 20px;
+    font-size: 21px;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Arial Black', 'Arial', sans-serif; color: var(--forest-dark); font-weight: 900; }
+  
+  h1 { 
+    border-bottom: 3px solid var(--wood-brown); 
+    padding-bottom: 10px; 
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.8em;
+  }
+  
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  .back-btn {
+    background: transparent;
+    color: var(--leaf-green);
+    border: none;
+    padding: 0;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.35em;
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--leaf-green);
+    line-height: 1;
+    letter-spacing: 0.2px;
+  }
+  .back-btn:hover { color: var(--wood-brown); border-bottom-color: var(--wood-brown); }
+
+  .title-text { text-align: center; flex: 1; }
+  .subtitle { color: var(--leaf-green); font-style: italic; font-size: 1.1em; margin-bottom: 25px; text-align: center; }
+  h2 { border-left: 5px solid var(--wood-brown); padding-left: 12px; margin-top: 25px; color: var(--leaf-green); font-size: 1.5em; }
+
+  .top-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid var(--wood-brown);
+    background: var(--cream);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    object-fit: cover;
+  }
+
+  .union-jack {
+    width: 60px;
+    height: 30px;
+    border: 2px solid var(--wood-brown);
+    border-radius: 3px;
+    background: var(--forest-dark);
+  }
+
+  .data-block {
+    background: #ffffff;
+    border: 2px solid var(--leaf-green);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(26, 52, 9, 0.1);
+  }
+
+  .section-note {
+    background: #e8f5e9;
+    border-left: 4px solid var(--leaf-green);
+    padding: 10px 14px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-size: 1em;
+  }
+
+  /* ===== START SCREEN ===== */
+  .start-screen {
+    text-align: center;
+    padding: 30px 20px;
+  }
+  .start-screen h2 {
+    border: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    font-size: 2em;
+    color: var(--wood-brown);
+  }
+  .start-screen p {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    line-height: 1.6;
+  }
+  .start-info {
+    background: var(--cream);
+    border: 2px dashed var(--leaf-green);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: left;
+  }
+  .start-info ul { margin: 10px 0 0 0; padding-left: 22px; }
+  .start-info li { margin-bottom: 6px; }
+
+  .start-btn {
+    background: linear-gradient(135deg, var(--leaf-green), var(--forest-dark));
+    color: white;
+    border: 3px solid var(--wood-brown);
+    padding: 14px 40px;
+    border-radius: 30px;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    font-size: 1.3em;
+    font-weight: 900;
+    cursor: pointer;
+    margin-top: 15px;
+    box-shadow: 0 4px 12px rgba(26, 52, 9, 0.3);
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .start-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 6px 18px rgba(26, 52, 9, 0.4);
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-container {
+    background: var(--cream);
+    border: 2px solid var(--leaf-green);
+    border-radius: 20px;
+    padding: 4px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .progress-bar {
+    background: linear-gradient(90deg, var(--leaf-green), var(--wood-brown));
+    height: 22px;
+    border-radius: 16px;
+    transition: width 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 0.75em;
+    min-width: 40px;
+  }
+
+  /* ===== QUESTION ===== */
+  .question-section {
+    display: none;
+  }
+  .question-section.active {
+    display: block;
+  }
+  .question-header {
+    background: var(--cream);
+    border-left: 5px solid var(--wood-brown);
+    padding: 8px 14px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    color: var(--wood-brown);
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .question-text {
+    font-size: 1.2em;
+    font-weight: 500;
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+  .passage-box {
+    background: #fff8e1;
+    border: 2px solid var(--wood-brown);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 18px;
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .option {
+    background: var(--cream);
+    border: 2px solid var(--leaf-green);
+    border-radius: 8px;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-size: 1em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .option:hover {
+    background: #e8f5e9;
+    border-color: var(--wood-brown);
+    transform: translateX(4px);
+  }
+  .option.selected {
+    background: var(--leaf-green);
+    color: white;
+    border-color: var(--forest-dark);
+  }
+  .option-letter {
+    background: var(--wood-brown);
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+  }
+  .option.selected .option-letter {
+    background: white;
+    color: var(--forest-dark);
+  }
+
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    gap: 10px;
+  }
+  .nav-btn {
+    background: var(--leaf-green);
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    font-size: 0.95em;
+    font-weight: 900;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { background: var(--forest-dark); transform: translateY(-2px); }
+  .nav-btn:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
+  .nav-btn.submit { background: var(--wood-brown); }
+  .nav-btn.submit:hover { background: #8b5a0f; }
+
+  /* ===== RESULTS ===== */
+  .results-screen {
+    display: none;
+    text-align: center;
+    padding: 20px;
+  }
+  .results-screen.active { display: block; }
+  .level-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--wood-brown), var(--leaf-green));
+    color: white;
+    padding: 20px 40px;
+    border-radius: 20px;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    font-size: 3em;
+    font-weight: 900;
+    margin: 15px 0;
+    box-shadow: 0 6px 20px rgba(26, 52, 9, 0.3);
+    border: 4px solid white;
+  }
+  .score-display {
+    font-size: 1.5em;
+    color: var(--forest-dark);
+    margin: 15px 0;
+    font-weight: bold;
+  }
+  .level-description {
+    background: var(--cream);
+    border: 2px solid var(--leaf-green);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 20px 0;
+    text-align: left;
+    line-height: 1.6;
+  }
+  .level-description h4 {
+    color: var(--wood-brown);
+    margin-bottom: 8px;
+  }
+
+  .bottom-footer {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 3px solid var(--wood-brown);
+    text-align: center;
+  }
+  .qr-container { display: inline-block; margin-bottom: 10px; }
+  .qr-code {
+    width: 110px;
+    height: 110px;
+    border: 3px solid var(--wood-brown);
+    border-radius: 6px;
+    background: white;
+    padding: 5px;
+  }
+  .qr-code:hover { opacity: 0.7; transform: scale(1.05); }
+  .copyright { color: var(--leaf-green); font-size: 0.9em; margin-top: 8px; font-style: italic; }
+</style>
+</head>
+<body>
+
+<h1>
+  <div class="header-left">
+    <svg class="union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+      <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+      <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+      <g clip-path="url(#s)">
+        <path d="M0,0 v30 h60 v-30 z" fill="#1a3409"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#faf8f3" stroke-width="6"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#c17817" stroke-width="4"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#faf8f3" stroke-width="10"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#c17817" stroke-width="6"/>
+      </g>
+    </svg>
+    <a href="../" class="back-btn" title="Back to Landing Page">← back</a>
+  </div>
+  <div class="title-text">General Student Placement A</div>
+  <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob English" alt="Teacher Bob English" class="top-logo">
+</h1>
+
+<p class="subtitle">Discover your English level in approximately 15 minutes.</p>
+
+<!-- START SCREEN -->
+<div class="data-block" id="startScreen">
+  <div class="start-screen">
+    <h2>📊 Ready to find your level?</h2>
+    <p>This placement test will help us understand your current English proficiency so we can recommend the right class and materials for you.</p>
+    
+    <div class="start-info">
+      <strong>What to expect:</strong>
+      <ul>
+        <li>📝 <strong>16 questions</strong> across Grammar, Vocabulary, and Reading</li>
+        <li>⏱️ About <strong>15 minutes</strong> to complete</li>
+        <li>🎯 A <strong>CEFR level</strong> result (A1 to C2)</li>
+        <li>💡 Personalized recommendations for your next steps</li>
+      </ul>
+    </div>
+
+    <p><strong>Tips:</strong> Answer honestly — there's no pass or fail! If you're unsure, make your best guess. You cannot go back to change answers once you move forward.</p>
+
+    <button class="start-btn" onclick="startTest()">Start Test →</button>
+  </div>
+</div>
+
+<!-- TEST SCREEN -->
+<div class="data-block" id="testScreen" style="display: none;">
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar" style="width: 0%;">0 / 16</div>
+  </div>
+
+  <div id="questionContainer"></div>
+
+  <div class="nav-buttons">
+    <button class="nav-btn" id="prevBtn" onclick="prevQuestion()" disabled>← Previous</button>
+    <button class="nav-btn" id="nextBtn" onclick="nextQuestion()" disabled>Next →</button>
+    <button class="nav-btn submit" id="submitBtn" onclick="submitTest()" style="display: none;">Submit Test ✓</button>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div class="data-block" id="resultsScreen">
+  <div class="results-screen">
+    <h2 style="border: none; padding: 0; text-align: center; color: var(--wood-brown);">🎉 Test Complete!</h2>
+    <div class="level-badge" id="levelBadge">B1</div>
+    <div class="score-display" id="scoreDisplay">You scored 10 / 16</div>
+    <div class="level-description" id="levelDescription"></div>
+    <button class="start-btn" onclick="restartTest()">Take Test Again</button>
+  </div>
+</div>
+
+<div class="bottom-footer">
+  <div class="qr-container">
+    <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" title="Line ID: snow.duck" alt="QR Code" class="qr-code">
+  </div>
+  <div class="copyright">For educational purposes only</div>
+</div>
+
+<script>
+  const questions = [
+    // ===== GRAMMAR (6 questions) =====
+    {
+      section: "Grammar",
+      difficulty: "A1",
+      text: "She ___ to the store yesterday.",
+      options: ["go", "went", "goes", "going"],
+      correct: 1
+    },
+    {
+      section: "Grammar",
+      difficulty: "A2",
+      text: "I ___ breakfast every morning at 7 o'clock.",
+      options: ["has", "have", "having", "had"],
+      correct: 1
+    },
+    {
+      section: "Grammar",
+      difficulty: "B1",
+      text: "If I ___ more money, I would travel the world.",
+      options: ["have", "has", "had", "would have"],
+      correct: 2
+    },
+    {
+      section: "Grammar",
+      difficulty: "B1",
+      text: "By the time we arrived, the movie ___.",
+      options: ["started", "has started", "had started", "was starting"],
+      correct: 2
+    },
+    {
+      section: "Grammar",
+      difficulty: "B2",
+      text: "Neither the teacher nor the students ___ ready for the exam.",
+      options: ["is", "was", "were", "has been"],
+      correct: 2
+    },
+    {
+      section: "Grammar",
+      difficulty: "C1",
+      text: "I wish I ___ harder last semester. I would have passed.",
+      options: ["studied", "had studied", "would study", "have studied"],
+      correct: 1
+    },
+
+    // ===== VOCABULARY (6 questions) =====
+    {
+      section: "Vocabulary",
+      difficulty: "A2",
+      text: "The weather today is very ___. Let's go to the beach!",
+      options: ["sunny", "sun", "sunshine", "sunning"],
+      correct: 0
+    },
+    {
+      section: "Vocabulary",
+      difficulty: "B1",
+      text: "Her argument was completely ___. Everyone agreed with her.",
+      options: ["convince", "convincing", "convinced", "convincingly"],
+      correct: 1
+    },
+    {
+      section: "Vocabulary",
+      difficulty: "B2",
+      text: "The scientist made a ___ discovery that changed medicine forever.",
+      options: ["groundbreak", "groundbreaking", "groundbroken", "groundbreaks"],
+      correct: 1
+    },
+    {
+      section: "Vocabulary",
+      difficulty: "B2",
+      text: "The company decided to ___ the old policy and create a new one.",
+      options: ["abolish", "abolist", "abolishment", "abolishing"],
+      correct: 0
+    },
+    {
+      section: "Vocabulary",
+      difficulty: "C1",
+      text: "He has a natural ___ for learning languages quickly.",
+      options: ["altitude", "attitude", "aptitude", "attribute"],
+      correct: 2
+    },
+    {
+      section: "Vocabulary",
+      difficulty: "C1",
+      text: "The evidence was ___; there was no doubt about his guilt.",
+      options: ["conclude", "concluded", "conclusive", "conclusion"],
+      correct: 2
+    },
+
+    // ===== READING (4 questions) =====
+    {
+      section: "Reading",
+      difficulty: "B1",
+      passage: "The Amazon Rainforest is the largest tropical rainforest in the world. It covers over 5.5 million square kilometres and is home to about 10% of all species on Earth. The forest produces about 20% of the world's oxygen, which is why it is often called 'the lungs of the planet'. However, deforestation is a serious problem. Every year, an area the size of a small country is cut down for farming, mining, and logging.",
+      text: "Why is the Amazon called 'the lungs of the planet'?",
+      options: [
+        "Because it is very large",
+        "Because it produces a lot of oxygen",
+        "Because it has many animals",
+        "Because it rains a lot there"
+      ],
+      correct: 1
+    },
+    {
+      section: "Reading",
+      difficulty: "B1",
+      passage: "The Amazon Rainforest is the largest tropical rainforest in the world. It covers over 5.5 million square kilometres and is home to about 10% of all species on Earth. The forest produces about 20% of the world's oxygen, which is why it is often called 'the lungs of the planet'. However, deforestation is a serious problem. Every year, an area the size of a small country is cut down for farming, mining, and logging.",
+      text: "What is NOT mentioned as a cause of deforestation?",
+      options: ["Farming", "Mining", "Tourism", "Logging"],
+      correct: 2
+    },
+    {
+      section: "Reading",
+      difficulty: "B2",
+      passage: "In recent years, remote work has transformed the way companies operate. While many employees appreciate the flexibility and reduced commute times, others struggle with isolation and the blurring of work-life boundaries. Research suggests that productivity often increases in remote settings, but team cohesion can suffer without regular face-to-face interaction. The most successful organisations have adopted hybrid models, combining the benefits of both approaches.",
+      text: "According to the passage, what is a disadvantage of remote work?",
+      options: [
+        "Lower productivity",
+        "Longer commute times",
+        "Feelings of isolation",
+        "Less flexibility"
+      ],
+      correct: 2
+    },
+    {
+      section: "Reading",
+      difficulty: "C1",
+      passage: "In recent years, remote work has transformed the way companies operate. While many employees appreciate the flexibility and reduced commute times, others struggle with isolation and the blurring of work-life boundaries. Research suggests that productivity often increases in remote settings, but team cohesion can suffer without regular face-to-face interaction. The most successful organisations have adopted hybrid models, combining the benefits of both approaches.",
+      text: "What does 'team cohesion' most likely mean in this context?",
+      options: [
+        "The physical size of a team",
+        "How well team members work together",
+        "The number of meetings a team has",
+        "The salary of team members"
+      ],
+      correct: 1
+    }
+  ];
+
+  let currentQuestion = 0;
+  let answers = new Array(questions.length).fill(null);
+
+  function startTest() {
+    document.getElementById('startScreen').style.display = 'none';
+    document.getElementById('testScreen').style.display = 'block';
+    currentQuestion = 0;
+    answers = new Array(questions.length).fill(null);
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = questions[currentQuestion];
+    const container = document.getElementById('questionContainer');
+    const letters = ['A', 'B', 'C', 'D'];
+    
+    let html = `<div class="question-header">Question ${currentQuestion + 1} of ${questions.length} • ${q.section}</div>`;
+    
+    if (q.passage) {
+      html += `<div class="passage-box">${q.passage}</div>`;
+    }
+    
+    html += `<div class="question-text">${q.text}</div>`;
+    html += `<div class="options">`;
+    
+    q.options.forEach((opt, i) => {
+      const selected = answers[currentQuestion] === i ? 'selected' : '';
+      html += `<div class="option ${selected}" onclick="selectOption(${i})">
+        <span class="option-letter">${letters[i]}</span>
+        <span>${opt}</span>
+      </div>`;
+    });
+    
+    html += `</div>`;
+    container.innerHTML = html;
+    
+    // Update progress
+    const progress = ((currentQuestion + 1) / questions.length) * 100;
+    const bar = document.getElementById('progressBar');
+    bar.style.width = progress + '%';
+    bar.textContent = `${currentQuestion + 1} / ${questions.length}`;
+    
+    // Update nav buttons
+    document.getElementById('prevBtn').disabled = currentQuestion === 0;
+    
+    const isLast = currentQuestion === questions.length - 1;
+    document.getElementById('nextBtn').style.display = isLast ? 'none' : 'inline-block';
+    document.getElementById('submitBtn').style.display = isLast ? 'inline-block' : 'none';
+    document.getElementById('nextBtn').disabled = answers[currentQuestion] === null;
+    document.getElementById('submitBtn').disabled = answers[currentQuestion] === null;
+  }
+
+  function selectOption(index) {
+    answers[currentQuestion] = index;
+    renderQuestion();
+  }
+
+  function nextQuestion() {
+    if (currentQuestion < questions.length - 1) {
+      currentQuestion++;
+      renderQuestion();
+    }
+  }
+
+  function prevQuestion() {
+    if (currentQuestion > 0) {
+      currentQuestion--;
+      renderQuestion();
+    }
+  }
+
+  function submitTest() {
+    if (answers[currentQuestion] === null) {
+      alert("Please select an answer before submitting.");
+      return;
+    }
+    
+    let correctCount = 0;
+    let difficultyScores = { A1: 0, A2: 0, B1: 0, B2: 0, C1: 0 };
+    let difficultyTotals = { A1: 0, A2: 0, B1: 0, B2: 0, C1: 0 };
+    
+    questions.forEach((q, i) => {
+      difficultyTotals[q.difficulty]++;
+      if (answers[i] === q.correct) {
+        correctCount++;
+        difficultyScores[q.difficulty]++;
+      }
+    });
+    
+    // Determine level based on performance
+    let level = 'A1';
+    if (difficultyScores.A1 >= 1) level = 'A2';
+    if (difficultyScores.A1 >= 1 && difficultyScores.A2 >= 1) level = 'B1';
+    if (difficultyScores.A1 >= 1 && difficultyScores.A2 >= 1 && difficultyScores.B1 >= 1) level = 'B2';
+    if (difficultyScores.A1 >= 1 && difficultyScores.A2 >= 1 && difficultyScores.B1 >= 1 && difficultyScores.B2 >= 1) level = 'C1';
+    
+    // Adjust based on overall score
+    const percentage = correctCount / questions.length;
+    if (percentage < 0.3) level = 'A1';
+    else if (percentage < 0.45) level = 'A2';
+    else if (percentage < 0.6) level = 'B1';
+    else if (percentage < 0.75) level = 'B2';
+    else if (percentage < 0.9) level = 'C1';
+    else level = 'C2';
+    
+    showResults(level, correctCount);
+  }
+
+  function showResults(level, score) {
+    document.getElementById('testScreen').style.display = 'none';
+    document.getElementById('resultsScreen').style.display = 'block';
+    document.querySelector('.results-screen').classList.add('active');
+    
+    document.getElementById('levelBadge').textContent = level;
+    document.getElementById('scoreDisplay').textContent = `You scored ${score} / ${questions.length}`;
+    
+    const descriptions = {
+      A1: {
+        title: "Beginner (A1)",
+        text: "You are at the beginning of your English journey. You can understand and use basic everyday expressions. We recommend starting with our <strong>General English - Beginner</strong> materials to build a strong foundation in grammar and vocabulary."
+      },
+      A2: {
+        title: "Elementary (A2)",
+        text: "You can communicate in simple, routine tasks and understand sentences about familiar topics. You're ready to build more complex sentences. We recommend our <strong>General English - Elementary</strong> materials to expand your range."
+      },
+      B1: {
+        title: "Intermediate (B1)",
+        text: "You can deal with most situations while travelling and describe experiences and events. You have a solid foundation! We recommend our <strong>General English - Intermediate</strong> or <strong>IELTS Foundation</strong> materials to reach the next level."
+      },
+      B2: {
+        title: "Upper Intermediate (B2)",
+        text: "You can interact with a degree of fluency and understand the main ideas of complex text. Excellent work! We recommend our <strong>IELTS Preparation</strong> or <strong>Business English</strong> materials to refine your skills."
+      },
+      C1: {
+        title: "Advanced (C1)",
+        text: "You can express yourself fluently and use language flexibly for social, academic, and professional purposes. Impressive! We recommend our <strong>IELTS Advanced</strong> or <strong>Academic English</strong> materials to polish your abilities."
+      },
+      C2: {
+        title: "Proficient (C2)",
+        text: "You can understand with ease virtually everything heard or read. You're at a mastery level! We recommend our <strong>IELTS Mastery</strong> materials or specialized topics to keep challenging yourself."
+      }
+    };
+    
+    const desc = descriptions[level];
+    document.getElementById('levelDescription').innerHTML = `
+      <h4>${desc.title}</h4>
+      <p>${desc.text}</p>
+    `;
+  }
+
+  function restartTest() {
+    document.getElementById('resultsScreen').style.display = 'none';
+    document.querySelector('.results-screen').classList.remove('active');
+    document.getElementById('startScreen').style.display = 'block';
+    currentQuestion = 0;
+    answers = new Array(questions.length).fill(null);
+  }
+</script>
+
+</body>
+</html>
