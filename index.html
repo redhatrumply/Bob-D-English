@@ -28,6 +28,7 @@
     display: flex;
     flex-direction: column;
     padding: 8px 14px;
+    padding-bottom: 70px; /* space for fixed footer */
   }
 
   h1, h2, h3 { font-family: 'Arial Black', 'Arial', sans-serif; font-weight: 900; color: var(--forest-dark); }
@@ -191,16 +192,21 @@
 
   .activity-card.hidden { display: none; }
 
-  /* ===== FOOTER ===== */
+  /* ===== FIXED FOOTER - always visible ===== */
   .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    background: var(--cream);
     border-top: 3px solid var(--wood-brown);
-    padding-top: 6px;
-    margin-top: 6px;
-    flex-shrink: 0;
+    padding: 6px 14px;
     gap: 8px;
+    z-index: 100;
+    box-shadow: 0 -2px 6px rgba(26, 52, 9, 0.1);
   }
 
   .qr-section {
@@ -299,7 +305,7 @@
 
   .toast {
     position: fixed;
-    bottom: 20px;
+    bottom: 80px;
     left: 50%;
     transform: translateX(-50%) translateY(100px);
     background: var(--forest-dark);
@@ -341,7 +347,7 @@
     <div class="subtitle">English Learning Activities Hub</div>
   </div>
 
-  <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob D" alt="Teacher Avatar" class="top-logo">
+  <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob English" alt="Teacher Bob English" class="top-logo">
 </div>
 
 <!-- FILTER BAR -->
@@ -357,7 +363,7 @@
 <!-- ACTIVITY GRID -->
 <div class="activity-grid" id="activityGrid"></div>
 
-<!-- FOOTER -->
+<!-- FIXED FOOTER -->
 <div class="footer">
   <div class="qr-section" onclick="window.open('https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png', '_blank')" title="Talk to Bob on Line">
     <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" alt="QR Code" class="qr-code">
