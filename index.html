@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Teacher Bob D - English Learning Activities</title>
+<link id="favicon" rel="icon" type="image/png" href="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG">
+<style>
+  :root { --forest-dark: #1a3409; --leaf-green: #2d5a14; --wood-brown: #c17817; --cream: #faf8f3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100vh; overflow: hidden; font-family: 'Arial', 'Helvetica', sans-serif; background-color: var(--cream); color: var(--forest-dark); }
+  body { zoom: 1.75; display: flex; flex-direction: column; padding: 12px 20px; }
+  h1, h2, h3 { font-family: 'Arial Black', 'Arial', sans-serif; font-weight: 900; color: var(--forest-dark); }
+  .header { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid var(--wood-brown); padding-bottom: 8px; margin-bottom: 8px; flex-shrink: 0; }
+  .union-jack { width: 60px; height: 30px; border: 2px solid var(--wood-brown); border-radius: 3px; background: var(--forest-dark); flex-shrink: 0; }
+  .title-area { flex: 1; text-align: center; padding: 0 10px; }
+  .title-area h1 { font-size: 1.4em; line-height: 1.1; }
+  .title-area .subtitle { color: var(--leaf-green); font-style: italic; font-size: 0.75em; margin-top: 2px; }
+  .top-logo { width: 55px; height: 55px; border-radius: 50%; border: 3px solid var(--wood-brown); background: var(--cream); box-shadow: 0 2px 6px rgba(0,0,0,0.2); object-fit: cover; flex-shrink: 0; }
+  .filter-bar { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; flex-shrink: 0; }
+  .filter-btn { background: var(--cream); border: 2px solid var(--leaf-green); color: var(--forest-dark); padding: 5px 12px; border-radius: 20px; font-family: 'Arial Black', 'Arial', sans-serif; font-size: 0.75em; font-weight: 900; cursor: pointer; transition: all 0.15s; text-transform: uppercase; }
+  .filter-btn:hover { background: #e8f5e9; transform: translateY(-1px); }
+  .filter-btn.active { background: var(--wood-brown); color: white; border-color: var(--wood-brown); }
+  .activity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; flex: 1; overflow-y: auto; padding: 4px 2px; align-content: start; }
+  .activity-grid::-webkit-scrollbar { width: 6px; }
+  .activity-grid::-webkit-scrollbar-track { background: #e8e4d8; border-radius: 3px; }
+  .activity-grid::-webkit-scrollbar-thumb { background: var(--leaf-green); border-radius: 3px; }
+  .activity-card { background: white; border: 2px solid var(--leaf-green); border-radius: 8px; padding: 10px 8px; text-decoration: none; color: var(--forest-dark); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.2s; cursor: pointer; min-height: 95px; position: relative; }
+  .activity-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--wood-brown); }
+  .activity-card:hover { background: #fff8e1; border-color: var(--wood-brown); transform: translateY(-3px); box-shadow: 0 4px 10px rgba(193, 120, 23, 0.25); }
+  .activity-icon { font-size: 1.8em; margin-bottom: 4px; }
+  .activity-name { font-family: 'Arial Black', 'Arial', sans-serif; font-weight: 900; font-size: 0.8em; line-height: 1.2; margin-bottom: 3px; }
+  .activity-category { font-size: 0.6em; color: var(--leaf-green); font-style: italic; text-transform: uppercase; }
+  .activity-card.hidden { display: none; }
+  .footer { display: flex; align-items: center; justify-content: space-between; border-top: 3px solid var(--wood-brown); padding-top: 8px; margin-top: 8px; flex-shrink: 0; gap: 10px; }
+  .qr-section { display: flex; align-items: center; gap: 8px; }
+  .qr-code { width: 55px; height: 55px; border: 2px solid var(--wood-brown); border-radius: 4px; background: white; padding: 2px; cursor: pointer; transition: all 0.3s; }
+  .qr-code:hover { opacity: 0.7; transform: scale(1.05); }
+  .qr-label { font-size: 0.65em; color: var(--leaf-green); font-style: italic; line-height: 1.3; }
+  .qr-label strong { display: block; color: var(--forest-dark); font-style: normal; font-family: 'Arial Black', 'Arial', sans-serif; font-size: 1.1em; }
+  .share-section { display: flex; gap: 5px; align-items: center; }
+  .share-btn { background: var(--cream); border: 2px solid var(--leaf-green); color: var(--forest-dark); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 0.85em; display: flex; align-items: center; justify-content: center; transition: all 0.15s; text-decoration: none; }
+  .share-btn:hover { background: var(--wood-brown); color: white; border-color: var(--wood-brown); transform: translateY(-2px); }
+  .copyright { font-size: 0.6em; color: var(--leaf-green); font-style: italic; text-align: right; line-height: 1.3; }
+  .copyright strong { display: block; color: var(--forest-dark); font-style: normal; font-family: 'Arial Black', 'Arial', sans-serif; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--forest-dark); color: var(--cream); padding: 8px 18px; border-radius: 20px; font-size: 0.8em; font-weight: bold; opacity: 0; transition: all 0.3s; z-index: 1000; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <svg class="union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+    <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+    <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+    <g clip-path="url(#s)">
+      <path d="M0,0 v30 h60 v-30 z" fill="#1a3409"/>
+      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#faf8f3" stroke-width="6"/>
+      <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#c17817" stroke-width="4"/>
+      <path d="M30,0 v30 M0,15 h60" stroke="#faf8f3" stroke-width="10"/>
+      <path d="M30,0 v30 M0,15 h60" stroke="#c17817" stroke-width="6"/>
+    </g>
+  </svg>
+  <div class="title-area">
+    <h1>Teacher Bob D</h1>
+    <div class="subtitle">English Learning Activities Hub</div>
+  </div>
+  <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob D" alt="Teacher Avatar" class="top-logo">
+</div>
+
+<div class="filter-bar" id="filterBar">
+  <button class="filter-btn active" data-category="all">All</button>
+  <button class="filter-btn" data-category="ielts">IELTS</button>
+  <button class="filter-btn" data-category="general">General English</button>
+  <button class="filter-btn" data-category="business">Business English</button>
+  <button class="filter-btn" data-category="testprep">Test Prep</button>
+  <button class="filter-btn" data-category="misc">Misc</button>
+</div>
+
+<div class="activity-grid" id="activityGrid"></div>
+
+<div class="footer">
+  <div class="qr-section">
+    <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" title="Line ID: snow.duck" alt="QR Code" class="qr-code">
+    <div class="qr-label"><strong>Line: snow.duck</strong>Scan to connect</div>
+  </div>
+  <div class="share-section">
+    <a class="share-btn" onclick="copyLink()" title="Copy link">🔗</a>
+    <a class="share-btn" id="waShare" title="WhatsApp" target="_blank">💬</a>
+    <a class="share-btn" id="twShare" title="X / Twitter" target="_blank">𝕏</a>
+    <a class="share-btn" id="fbShare" title="Facebook" target="_blank">f</a>
+    <a class="share-btn" id="liShare" title="LinkedIn" target="_blank">in</a>
+  </div>
+  <div class="copyright"><strong>Teacher Bob D</strong>For educational purposes only</div>
+</div>
+
+<div class="toast" id="toast">✓ Link copied!</div>
+
+<script>
+  const ACTIVITIES = [
+    { name: "Paraphrasing 1: Synonyms", category: "ielts", folder: "activity-1-paraphrasing", icon: "🎤" }
+  ];
+  const CATEGORY_LABELS = { ielts: "IELTS", general: "General", business: "Business", testprep: "Test Prep", misc: "Misc" };
+
+  function renderActivities() {
+    const grid = document.getElementById('activityGrid');
+    if (ACTIVITIES.length === 0) { grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:#2d5a14;font-style:italic;">No activities yet.</div>'; return; }
+    grid.innerHTML = ACTIVITIES.map(act => `
+      <a class="activity-card" data-category="${act.category}" href="${act.folder}/">
+        <div class="activity-icon">${act.icon}</div>
+        <div class="activity-name">${act.name}</div>
+        <div class="activity-category">${CATEGORY_LABELS[act.category] || act.category}</div>
+      </a>
+    `).join('');
+  }
+
+  function setupFilters() {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const category = btn.dataset.category;
+        document.querySelectorAll('.activity-card').forEach(card => {
+          card.classList.toggle('hidden', category !== 'all' && card.dataset.category !== category);
+        });
+      });
+    });
+  }
+
+  function setupShareButtons() {
+    const url = window.location.href;
+    const text = "Check out these English learning activities by Teacher Bob D!";
+    document.getElementById('waShare').href = `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`;
+    document.getElementById('twShare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+    document.getElementById('fbShare').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+    document.getElementById('liShare').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+  }
+
+  function copyLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    });
+  }
+
+  renderActivities();
+  setupFilters();
+  setupShareButtons();
+</script>
+</body>
+</html>
