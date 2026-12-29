@@ -11,6 +11,15 @@
     --wood-brown: #c17817;
     --cream: #faf8f3;
     --cream-dark: #e8e4d8;
+    
+    /* Category colors */
+    --ielts-color: #1e40af;
+    --children-color: #f97316;
+    --games-color: #9333ea;
+    --general-color: #059669;
+    --business-color: #78350f;
+    --testprep-color: #dc2626;
+    --misc-color: #6b7280;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -82,50 +91,215 @@
     flex-shrink: 0;
   }
 
+  /* ===== FILTER BAR WITH ANIMATED BACKGROUND ===== */
+  .filter-container {
+    position: relative;
+    margin-bottom: 6px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 8px;
+    background: linear-gradient(135deg, var(--cream-dark) 0%, var(--cream) 100%);
+  }
+
+  .filter-container::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+      45deg,
+      transparent 30%,
+      rgba(45, 90, 20, 0.05) 50%,
+      transparent 70%
+    );
+    animation: shimmer 8s infinite linear;
+  }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-50%) translateY(-50%) rotate(0deg); }
+    100% { transform: translateX(-50%) translateY(-50%) rotate(360deg); }
+  }
+
   .filter-bar {
+    position: relative;
     display: flex;
     gap: 5px;
     justify-content: center;
     flex-wrap: wrap;
-    margin-bottom: 6px;
-    flex-shrink: 0;
+    z-index: 1;
   }
 
+  /* ===== SHAPE BUTTONS ===== */
   .filter-btn {
     background: var(--cream);
     border: 2px solid var(--leaf-green);
     color: var(--forest-dark);
-    padding: 3px 10px;
-    border-radius: 20px;
+    padding: 6px 12px;
     font-family: 'Arial Black', 'Arial', sans-serif;
     font-size: 0.7em;
     font-weight: 900;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: all 0.3s;
     text-transform: uppercase;
     letter-spacing: 0.5px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 60px;
+    min-height: 40px;
   }
 
   .filter-btn:hover {
-    background: #e8f5e9;
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
   }
 
   .filter-btn.active {
-    background: var(--wood-brown);
     color: white;
-    border-color: var(--wood-brown);
+    transform: scale(1.05);
   }
 
-  .filter-btn.parent-category {
-    border-color: var(--wood-brown);
-    font-weight: 900;
+  /* Parent category shapes */
+  .filter-btn.parent-category[data-category="ielts"] {
+    clip-path: polygon(10% 0%, 90% 0%, 100% 10%, 100% 90%, 90% 100%, 10% 100%, 0% 90%, 0% 10%);
+    border-color: var(--ielts-color);
   }
 
+  .filter-btn.parent-category[data-category="children"] {
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    border-color: var(--children-color);
+    padding: 12px 16px;
+  }
+
+  .filter-btn.parent-category[data-category="games"] {
+    clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+    border-color: var(--games-color);
+  }
+
+  .filter-btn.parent-category[data-category="general"] {
+    border-radius: 50%;
+    border-color: var(--general-color);
+    width: 60px;
+    height: 60px;
+    padding: 0;
+  }
+
+  .filter-btn.parent-category[data-category="business"] {
+    clip-path: polygon(0% 20%, 100% 20%, 100% 100%, 0% 100%);
+    border-color: var(--business-color);
+  }
+
+  .filter-btn.parent-category[data-category="testprep"] {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    border-color: var(--testprep-color);
+    padding: 10px 14px;
+  }
+
+  .filter-btn.parent-category[data-category="misc"] {
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+    border-color: var(--misc-color);
+    padding: 8px 12px;
+  }
+
+  /* Sub-category shapes (smaller, simpler) */
   .filter-btn.sub-category {
     font-size: 0.6em;
-    padding: 2px 8px;
-    border-style: dashed;
+    padding: 4px 8px;
+    min-width: 50px;
+    min-height: 30px;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+
+  .filter-btn.sub-category.visible {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+
+  .filter-btn.sub-category[data-category="ielts-speaking"] {
+    clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+  }
+
+  .filter-btn.sub-category[data-category="ielts-listening"] {
+    border-radius: 50% 50% 0 0;
+  }
+
+  .filter-btn.sub-category[data-category="ielts-reading"] {
+    clip-path: polygon(0% 10%, 100% 10%, 100% 100%, 0% 100%);
+  }
+
+  .filter-btn.sub-category[data-category="ielts-writing"] {
+    clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+  }
+
+  .filter-btn.sub-category[data-category="ielts-misc"] {
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  }
+
+  .filter-btn.sub-category[data-category="children-kids"] {
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  .filter-btn.sub-category[data-category="children-teens"] {
+    border-radius: 20%;
+  }
+
+  .filter-btn.sub-category[data-category="games-vocabulary"] {
+    clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  }
+
+  .filter-btn.sub-category[data-category="games-grammar"] {
+    border-radius: 50%;
+  }
+
+  .filter-btn.sub-category[data-category="games-speaking"] {
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  }
+
+  /* Color coordination */
+  .filter-btn[data-category="ielts"].active,
+  .filter-btn[data-category^="ielts-"].active {
+    background: var(--ielts-color);
+    border-color: var(--ielts-color);
+  }
+
+  .filter-btn[data-category="children"].active,
+  .filter-btn[data-category^="children-"].active {
+    background: var(--children-color);
+    border-color: var(--children-color);
+  }
+
+  .filter-btn[data-category="games"].active,
+  .filter-btn[data-category^="games-"].active {
+    background: var(--games-color);
+    border-color: var(--games-color);
+  }
+
+  .filter-btn[data-category="general"].active {
+    background: var(--general-color);
+    border-color: var(--general-color);
+  }
+
+  .filter-btn[data-category="business"].active {
+    background: var(--business-color);
+    border-color: var(--business-color);
+  }
+
+  .filter-btn[data-category="testprep"].active {
+    background: var(--testprep-color);
+    border-color: var(--testprep-color);
+  }
+
+  .filter-btn[data-category="misc"].active {
+    background: var(--misc-color);
+    border-color: var(--misc-color);
   }
 
   .activity-grid {
@@ -356,18 +530,30 @@
   <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob English" alt="Teacher Bob English" class="top-logo">
 </div>
 
-<div class="filter-bar" id="filterBar">
-  <button class="filter-btn active" data-category="all">All</button>
-  <button class="filter-btn parent-category" data-category="ielts">IELTS</button>
-  <button class="filter-btn sub-category" data-category="ielts-speaking">Speaking</button>
-  <button class="filter-btn sub-category" data-category="ielts-listening">Listening</button>
-  <button class="filter-btn sub-category" data-category="ielts-reading">Reading</button>
-  <button class="filter-btn sub-category" data-category="ielts-writing">Writing</button>
-  <button class="filter-btn sub-category" data-category="ielts-misc">IELTS Misc</button>
-  <button class="filter-btn" data-category="general">General English</button>
-  <button class="filter-btn" data-category="business">Business English</button>
-  <button class="filter-btn" data-category="testprep">Test Prep</button>
-  <button class="filter-btn" data-category="misc">Misc</button>
+<div class="filter-container">
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" data-category="all">All</button>
+    <button class="filter-btn parent-category" data-category="ielts">IELTS</button>
+    <button class="filter-btn sub-category" data-category="ielts-speaking" data-parent="ielts">Speaking</button>
+    <button class="filter-btn sub-category" data-category="ielts-listening" data-parent="ielts">Listening</button>
+    <button class="filter-btn sub-category" data-category="ielts-reading" data-parent="ielts">Reading</button>
+    <button class="filter-btn sub-category" data-category="ielts-writing" data-parent="ielts">Writing</button>
+    <button class="filter-btn sub-category" data-category="ielts-misc" data-parent="ielts">Misc</button>
+    
+    <button class="filter-btn parent-category" data-category="children">Children</button>
+    <button class="filter-btn sub-category" data-category="children-kids" data-parent="children">Kids</button>
+    <button class="filter-btn sub-category" data-category="children-teens" data-parent="children">Teens</button>
+    
+    <button class="filter-btn parent-category" data-category="games">Games</button>
+    <button class="filter-btn sub-category" data-category="games-vocabulary" data-parent="games">Vocab</button>
+    <button class="filter-btn sub-category" data-category="games-grammar" data-parent="games">Grammar</button>
+    <button class="filter-btn sub-category" data-category="games-speaking" data-parent="games">Speaking</button>
+    
+    <button class="filter-btn parent-category" data-category="general">General</button>
+    <button class="filter-btn parent-category" data-category="business">Business</button>
+    <button class="filter-btn parent-category" data-category="testprep">Test Prep</button>
+    <button class="filter-btn parent-category" data-category="misc">Misc</button>
+  </div>
 </div>
 
 <div class="activity-grid" id="activityGrid"></div>
@@ -414,6 +600,11 @@
     "ielts-reading": "Reading",
     "ielts-writing": "Writing",
     "ielts-misc": "IELTS Misc",
+    "children-kids": "Kids",
+    "children-teens": "Teens",
+    "games-vocabulary": "Vocabulary",
+    "games-grammar": "Grammar",
+    "games-speaking": "Speaking",
     general: "General",
     business: "Business",
     testprep: "Test Prep",
@@ -439,30 +630,60 @@
 
   function setupFilters() {
     const buttons = document.querySelectorAll('.filter-btn');
+    const subCategories = document.querySelectorAll('.filter-btn.sub-category');
+    
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
+        const category = btn.dataset.category;
+        const isParent = btn.classList.contains('parent-category');
+        
+        // Toggle sub-categories visibility
+        if (isParent) {
+          const parentSubs = document.querySelectorAll(`.filter-btn.sub-category[data-parent="${category}"]`);
+          const isVisible = parentSubs[0]?.classList.contains('visible');
+          
+          // Hide all sub-categories first
+          subCategories.forEach(sub => sub.classList.remove('visible'));
+          
+          // Show this parent's sub-categories if they were hidden
+          if (!isVisible) {
+            parentSubs.forEach(sub => sub.classList.add('visible'));
+          }
+        }
+        
+        // Update active state
         buttons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-
-        const category = btn.dataset.category;
-        const cards = document.querySelectorAll('.activity-card');
         
+        // Color coordination: highlight parent if child is clicked
+        if (btn.classList.contains('sub-category')) {
+          const parentCategory = btn.dataset.parent;
+          const parentBtn = document.querySelector(`.filter-btn.parent-category[data-category="${parentCategory}"]`);
+          if (parentBtn) {
+            parentBtn.classList.add('active');
+          }
+        }
+
+        // Filter activities
+        const cards = document.querySelectorAll('.activity-card');
         cards.forEach(card => {
           const cardCategory = card.dataset.category;
           
-          // If "all" is selected, show everything
           if (category === 'all') {
             card.classList.remove('hidden');
           }
-          // If "ielts" parent category is selected, show all ielts-* categories
           else if (category === 'ielts' && cardCategory.startsWith('ielts-')) {
             card.classList.remove('hidden');
           }
-          // If a specific category is selected, show only exact matches
+          else if (category === 'children' && cardCategory.startsWith('children-')) {
+            card.classList.remove('hidden');
+          }
+          else if (category === 'games' && cardCategory.startsWith('games-')) {
+            card.classList.remove('hidden');
+          }
           else if (category === cardCategory) {
             card.classList.remove('hidden');
           }
-          // Otherwise hide
           else {
             card.classList.add('hidden');
           }
