@@ -5,106 +5,504 @@
 <title>IELTS Speaking: Paraphrasing 1 Synonyms</title>
 <link id="favicon" rel="icon" type="image/png" href="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG">
 <style>
-  :root { --forest-dark: #1a3409; --leaf-green: #2d5a14; --wood-brown: #c17817; --cream: #faf8f3; --syn-highlight: #e8f5e9; --syn-border: #4caf50; }
-  body { zoom: 1.75; font-family: 'Arial', 'Helvetica', sans-serif; line-height: 1.55; color: var(--forest-dark); background-color: var(--cream); margin: 0; padding: 20px; font-size: 21px; }
+  :root {
+    --forest-dark: #1a3409;
+    --leaf-green: #2d5a14;
+    --wood-brown: #c17817;
+    --cream: #faf8f3;
+    --cream-dark: #e8e4d8;
+    --syn-highlight: #e8f5e9;
+    --syn-border: #4caf50;
+    --manual-glow: #8b5cf6;
+  }
+
+  body {
+    zoom: 1.75;
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    line-height: 1.55;
+    color: var(--forest-dark);
+    background-color: var(--cream);
+    margin: 0;
+    padding: 20px;
+    font-size: 21px;
+  }
+
   h1, h2, h3, h4 { font-family: 'Arial Black', 'Arial', sans-serif; color: var(--forest-dark); font-weight: 900; }
-  h1 { border-bottom: 3px solid var(--wood-brown); padding-bottom: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 1.8em; }
+  
+  h1 { 
+    border-bottom: 3px solid var(--wood-brown); 
+    padding-bottom: 10px; 
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.8em;
+  }
+  
   .title-text { text-align: center; flex: 1; }
   .subtitle { color: var(--leaf-green); font-style: italic; font-size: 1.1em; margin-bottom: 25px; text-align: center; }
-  h2 { border-left: 5px solid var(--wood-brown); padding-left: 12px; margin-top: 25px; color: var(--leaf-green); font-size: 1.5em; }
-  .data-block { background: #ffffff; border: 2px solid var(--leaf-green); border-radius: 8px; padding: 15px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(26, 52, 9, 0.1); }
-  .top-logo { width: 70px; height: 70px; border-radius: 50%; border: 3px solid var(--wood-brown); background: var(--cream); box-shadow: 0 3px 10px rgba(0,0,0,0.2); object-fit: cover; }
-  .union-jack { width: 60px; height: 30px; border: 2px solid var(--wood-brown); border-radius: 3px; background: var(--forest-dark); }
-  .student-section-minimized { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--cream); border: 2px solid var(--leaf-green); border-radius: 6px; margin: 10px 0; cursor: pointer; }
+  h2 { 
+    border-left: 5px solid var(--wood-brown); 
+    padding-left: 12px; 
+    margin-top: 25px; 
+    color: var(--leaf-green); 
+    font-size: 1.5em;
+  }
+
+  .data-block {
+    background: #ffffff;
+    border: 2px solid var(--leaf-green);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(26, 52, 9, 0.1);
+  }
+
+  .back-btn {
+    background: var(--wood-brown);
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    font-size: 0.85em;
+    font-weight: 900;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .back-btn:hover {
+    background: var(--forest-dark);
+    transform: translateX(-3px);
+  }
+
+  .top-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid var(--wood-brown);
+    background: var(--cream);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    object-fit: cover;
+  }
+
+  .union-jack {
+    width: 60px;
+    height: 30px;
+    border: 2px solid var(--wood-brown);
+    border-radius: 3px;
+    background: var(--forest-dark);
+  }
+
+  .student-section-minimized {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--cream);
+    border: 2px solid var(--leaf-green);
+    border-radius: 6px;
+    margin: 10px 0;
+    cursor: pointer;
+  }
   .student-section-minimized:hover { background: #e8f5e9; }
   .student-section-minimized .min-label { font-weight: bold; color: var(--leaf-green); }
-  .student-section-minimized .min-count { background: var(--wood-brown); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.9em; font-weight: bold; }
-  .student-section-minimized .min-expand { margin-left: auto; color: var(--leaf-green); font-size: 0.85em; font-weight: bold; }
-  .student-count-control { display: flex; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+  .student-section-minimized .min-count { 
+    background: var(--wood-brown); 
+    color: white; 
+    padding: 2px 8px; 
+    border-radius: 12px; 
+    font-size: 0.9em;
+    font-weight: bold;
+  }
+  .student-section-minimized .min-expand {
+    margin-left: auto;
+    color: var(--leaf-green);
+    font-size: 0.85em;
+    font-weight: bold;
+  }
+
+  .student-count-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
   .student-count-control label { font-weight: bold; }
-  .student-count-control select { padding: 6px 10px; border: 2px solid var(--leaf-green); border-radius: 4px; background: var(--cream); font-size: 1em; cursor: pointer; }
-  .student-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
-  .student-card { background: var(--cream); border: 2px solid var(--leaf-green); border-radius: 6px; padding: 6px; text-align: center; transition: all 0.15s; }
+  .student-count-control select {
+    padding: 6px 10px;
+    border: 2px solid var(--leaf-green);
+    border-radius: 4px;
+    background: var(--cream);
+    font-size: 1em;
+    cursor: pointer;
+  }
+  
+  .student-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .student-card {
+    background: var(--cream);
+    border: 2px solid var(--leaf-green);
+    border-radius: 6px;
+    padding: 6px;
+    text-align: center;
+    transition: all 0.15s;
+  }
   .student-card:hover { background: #e8f5e9; border-color: var(--wood-brown); }
-  .student-name-input { width: 100%; padding: 4px 6px; border: 1px solid var(--leaf-green); border-radius: 4px; background: white; font-family: inherit; font-size: 0.9em; font-weight: bold; text-align: center; box-sizing: border-box; cursor: text; }
-  .student-name-input:focus { outline: 2px solid var(--wood-brown); border-color: var(--wood-brown); background: #fff8e1; }
-  .student-score { background: var(--wood-brown); color: white; border-radius: 50%; width: 24px; height: 24px; line-height: 24px; display: inline-block; font-weight: bold; font-size: 0.85em; margin-top: 4px; cursor: pointer; user-select: none; }
+  .student-name-input {
+    width: 100%;
+    padding: 4px 6px;
+    border: 1px solid var(--leaf-green);
+    border-radius: 4px;
+    background: white;
+    font-family: inherit;
+    font-size: 0.9em;
+    font-weight: bold;
+    text-align: center;
+    box-sizing: border-box;
+    cursor: text;
+  }
+  .student-name-input:focus {
+    outline: 2px solid var(--wood-brown);
+    border-color: var(--wood-brown);
+    background: #fff8e1;
+  }
+  .student-score { 
+    background: var(--wood-brown); 
+    color: white; 
+    border-radius: 50%; 
+    width: 24px; 
+    height: 24px; 
+    line-height: 24px; 
+    display: inline-block; 
+    font-weight: bold;
+    font-size: 0.85em;
+    margin-top: 4px;
+    cursor: pointer;
+    user-select: none;
+  }
   .student-score:hover { background: var(--forest-dark); }
+
   .role-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
-  .role-box { background: var(--cream); border: 3px solid var(--wood-brown); border-radius: 8px; padding: 12px; text-align: center; cursor: pointer; }
+  .role-box {
+    background: var(--cream);
+    border: 3px solid var(--wood-brown);
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+  }
   .role-box:hover { background: #fff8e1; border-color: var(--leaf-green); }
   .role-label { font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; color: var(--wood-brown); font-weight: bold; }
   .role-name { font-size: 1.6em; font-family: 'Arial Black', 'Arial', sans-serif; font-weight: 900; margin: 6px 0; color: var(--forest-dark); min-height: 45px; }
   .role-hint { font-size: 0.7em; color: #555; font-style: italic; }
-  .game-box { background: var(--cream); border: 3px dashed var(--leaf-green); border-radius: 8px; padding: 18px; margin-top: 12px; cursor: pointer; min-height: 90px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+
+  .game-box {
+    background: var(--cream);
+    border: 3px dashed var(--leaf-green);
+    border-radius: 8px;
+    padding: 18px;
+    margin-top: 12px;
+    cursor: pointer;
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
   .game-box:hover { background: #e8f5e9; }
-  .q-tag { background: var(--wood-brown); color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.8em; font-weight: bold; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .q-tag { 
+    background: var(--wood-brown); color: white; padding: 3px 10px; 
+    border-radius: 12px; font-size: 0.8em; font-weight: bold; margin-bottom: 8px; 
+    text-transform: uppercase; letter-spacing: 1px;
+  }
   .q-text { font-size: 1.3em; font-weight: 500; color: var(--forest-dark); line-height: 1.4; }
   .box-hint { font-size: 0.8em; color: #666; margin-top: 8px; font-style: italic; }
-  .suggestion-box { background: var(--forest-dark); color: var(--cream); border: 3px solid var(--wood-brown); }
+
+  .suggestion-box {
+    background: var(--forest-dark);
+    color: var(--cream);
+    border: 3px solid var(--wood-brown);
+  }
   .suggestion-box:hover { background: #244a0f; }
-  .suggestion-box .q-text { color: var(--cream); font-style: italic; font-size: 1.4em; line-height: 1.5; }
+  .suggestion-box .q-text { 
+    color: var(--cream); 
+    font-style: italic; 
+    font-size: 1.4em;
+    line-height: 1.5;
+  }
   .suggestion-box .box-hint { color: #aaa; }
-  .vocab-used { background: rgba(76, 175, 80, 0.15); border: 2px solid var(--syn-border); border-radius: 6px; padding: 12px; margin-top: 12px; font-size: 0.95em; }
+  
+  .vocab-used {
+    background: rgba(76, 175, 80, 0.15);
+    border: 2px solid var(--syn-border);
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 12px;
+    font-size: 0.95em;
+  }
   .vocab-used-title { color: #93c5fd; font-weight: bold; margin-bottom: 8px; font-size: 1em; }
   .vocab-used-list { display: flex; flex-wrap: wrap; gap: 8px; }
-  .vocab-chip { background: var(--syn-highlight); color: var(--forest-dark); padding: 4px 10px; border-radius: 12px; font-size: 0.9em; border: 1px solid var(--syn-border); font-weight: 600; }
-  .vocab-chip-base { background: var(--wood-brown); color: white; font-weight: bold; border-color: var(--wood-brown); }
-  .flag-link { display: inline-block; margin-top: 10px; color: #9ca3af; font-size: 0.75em; cursor: pointer; font-style: italic; border-bottom: 1px dotted #9ca3af; }
+  .vocab-chip {
+    background: var(--syn-highlight);
+    color: var(--forest-dark);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.9em;
+    border: 1px solid var(--syn-border);
+    font-weight: 600;
+  }
+  .vocab-chip-base {
+    background: var(--wood-brown);
+    color: white;
+    font-weight: bold;
+    border-color: var(--wood-brown);
+  }
+
+  .flag-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #9ca3af;
+    font-size: 0.75em;
+    cursor: pointer;
+    font-style: italic;
+    border-bottom: 1px dotted #9ca3af;
+  }
   .flag-link:hover { color: #fca5a5; border-bottom-color: #fca5a5; }
   .flag-link.flagged { color: #86efac; border-bottom-color: #86efac; cursor: default; }
+
   .timer-container { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
   .timer-container.hidden { display: none; }
-  .timer-display { font-size: 1.8em; font-family: 'Arial Black', 'Arial', sans-serif; font-weight: 900; color: var(--forest-dark); background: var(--cream); padding: 6px 16px; border-radius: 8px; border: 2px solid var(--wood-brown); cursor: pointer; min-width: 100px; text-align: center; }
-  .timer-btn { background: var(--leaf-green); color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 0.85em; font-weight: bold; }
+  .timer-display {
+    font-size: 1.8em;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    font-weight: 900;
+    color: var(--forest-dark);
+    background: var(--cream);
+    padding: 6px 16px;
+    border-radius: 8px;
+    border: 2px solid var(--wood-brown);
+    cursor: pointer;
+    min-width: 100px;
+    text-align: center;
+  }
+  .timer-btn {
+    background: var(--leaf-green);
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85em;
+    font-weight: bold;
+  }
   .timer-btn:hover { background: var(--forest-dark); }
-  .timer-placeholder { text-align: center; padding: 10px; color: #666; font-style: italic; font-size: 0.9em; cursor: pointer; border: 2px dashed #94a3b8; border-radius: 6px; margin-top: 12px; }
+  
+  .timer-placeholder {
+    text-align: center;
+    padding: 10px;
+    color: #666;
+    font-style: italic;
+    font-size: 0.9em;
+    cursor: pointer;
+    border: 2px dashed #94a3b8;
+    border-radius: 6px;
+    margin-top: 12px;
+  }
   .timer-placeholder:hover { background: #e8f5e9; border-color: var(--leaf-green); }
   .timer-placeholder.hidden { display: none; }
+
   .syn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
-  .syn-card { background: var(--cream); border: 2px solid var(--leaf-green); border-radius: 8px; padding: 14px; }
-  .syn-card h4 { margin-top: 0; border-bottom: 2px solid var(--leaf-green); padding-bottom: 6px; color: var(--wood-brown); font-size: 1.2em; }
+  .syn-card {
+    background: var(--cream);
+    border: 2px solid var(--leaf-green);
+    border-radius: 8px;
+    padding: 14px;
+  }
+  .syn-card h4 { 
+    margin-top: 0; 
+    border-bottom: 2px solid var(--leaf-green); 
+    padding-bottom: 6px; 
+    color: var(--wood-brown); 
+    font-size: 1.2em;
+  }
   .syn-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .syn-tag.base { background: var(--wood-brown); color: white; font-weight: bold; border: 1px solid var(--wood-brown); font-size: 0.95em; padding: 5px 10px; border-radius: 14px; }
-  .syn-tag.adv { background: var(--syn-highlight); color: var(--forest-dark); font-weight: 600; border: 1px solid var(--syn-border); font-size: 0.95em; padding: 5px 10px; border-radius: 14px; }
-  .syn-tag.in-use { box-shadow: 0 0 0 3px #fbbf24, 0 2px 8px rgba(251, 191, 36, 0.5); transform: scale(1.05); }
-  .legend { display: flex; gap: 15px; margin: 10px 0; padding: 10px 14px; background: var(--cream); border: 2px dashed var(--leaf-green); border-radius: 6px; font-size: 0.95em; flex-wrap: wrap; }
+  
+  .syn-tag.base { 
+    background: var(--wood-brown); 
+    color: white; 
+    font-weight: bold; 
+    border: 1px solid var(--wood-brown); 
+    font-size: 0.95em;
+    padding: 5px 10px;
+    border-radius: 14px;
+  }
+  .syn-tag.adv { 
+    background: var(--syn-highlight); 
+    color: var(--forest-dark); 
+    font-weight: 600; 
+    border: 1px solid var(--syn-border); 
+    font-size: 0.95em;
+    padding: 5px 10px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .syn-tag.adv:hover {
+    transform: scale(1.08);
+    box-shadow: 0 2px 6px rgba(76, 175, 80, 0.3);
+  }
+  
+  /* Yellow glow for words used in current suggestion */
+  .syn-tag.in-use {
+    box-shadow: 0 0 0 3px #fbbf24, 0 2px 8px rgba(251, 191, 36, 0.5);
+    transform: scale(1.05);
+  }
+  
+  /* Purple glow for manually selected words */
+  .syn-tag.manual-glow {
+    box-shadow: 0 0 0 3px var(--manual-glow), 0 2px 8px rgba(139, 92, 246, 0.5);
+    transform: scale(1.08);
+    background: #ede9fe;
+    border-color: var(--manual-glow);
+  }
+  
+  /* Combined glow when both are active */
+  .syn-tag.in-use.manual-glow {
+    box-shadow: 0 0 0 3px #fbbf24, 0 0 0 6px var(--manual-glow), 0 2px 10px rgba(139, 92, 246, 0.6);
+    transform: scale(1.1);
+  }
+
+  .legend {
+    display: flex;
+    gap: 15px;
+    margin: 10px 0;
+    padding: 10px 14px;
+    background: var(--cream);
+    border: 2px dashed var(--leaf-green);
+    border-radius: 6px;
+    font-size: 0.95em;
+    flex-wrap: wrap;
+  }
   .legend-item { display: flex; align-items: center; gap: 6px; }
+
   .qb-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
-  .qb-item { background: var(--cream); border: 1px solid var(--leaf-green); border-radius: 6px; padding: 10px 14px; font-size: 1em; }
+  .qb-item {
+    background: var(--cream);
+    border: 1px solid var(--leaf-green);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 1em;
+  }
   .qb-number { color: var(--wood-brown); font-weight: bold; margin-right: 5px; }
-  .bottom-footer { margin-top: 30px; padding-top: 15px; border-top: 3px solid var(--wood-brown); text-align: center; }
+
+  .bottom-footer {
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 3px solid var(--wood-brown);
+    text-align: center;
+  }
   .qr-container { display: inline-block; margin-bottom: 10px; }
-  .qr-code { width: 110px; height: 110px; border: 3px solid var(--wood-brown); border-radius: 6px; background: white; padding: 5px; }
+  .qr-code {
+    width: 110px;
+    height: 110px;
+    border: 3px solid var(--wood-brown);
+    border-radius: 6px;
+    background: white;
+    padding: 5px;
+  }
   .qr-code:hover { opacity: 0.7; transform: scale(1.05); }
   .copyright { color: var(--leaf-green); font-size: 0.9em; margin-top: 8px; font-style: italic; }
-  .section-note { background: #e8f5e9; border-left: 4px solid var(--leaf-green); padding: 10px 14px; margin-bottom: 15px; border-radius: 4px; font-size: 1em; }
-  .context-warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin-bottom: 15px; border-radius: 4px; font-size: 0.95em; color: #856404; }
-  .technique-group { background: var(--cream); border-left: 4px solid var(--wood-brown); padding: 14px 20px; margin: 14px 0; border-radius: 4px; }
+  
+  .section-note {
+    background: #e8f5e9;
+    border-left: 4px solid var(--leaf-green);
+    padding: 10px 14px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-size: 1em;
+  }
+  .context-warning {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 12px 16px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-size: 0.95em;
+    color: #856404;
+  }
+
+  .technique-group {
+    background: var(--cream);
+    border-left: 4px solid var(--wood-brown);
+    padding: 14px 20px;
+    margin: 14px 0;
+    border-radius: 4px;
+  }
   .technique-group h4 { margin: 0 0 8px 0; color: var(--leaf-green); }
   .technique-group ul { margin: 8px 0 0 0; padding-left: 22px; }
   .technique-group li { margin-bottom: 8px; }
   .example-inline { color: var(--leaf-green); font-style: italic; display: block; margin-left: 18px; margin-top: 3px; }
-  .flagged-panel { background: #fef2f2; border: 2px solid #dc2626; border-radius: 8px; padding: 15px; margin-top: 20px; }
+
+  .flagged-panel {
+    background: #fef2f2;
+    border: 2px solid #dc2626;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 20px;
+  }
   .flagged-panel h3 { color: #dc2626; margin-top: 0; }
-  .flagged-item { background: white; border-left: 4px solid #dc2626; padding: 10px 14px; margin-bottom: 10px; border-radius: 4px; font-size: 0.9em; }
+  .flagged-item {
+    background: white;
+    border-left: 4px solid #dc2626;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
   .flagged-item .flag-question { font-weight: bold; margin-bottom: 4px; }
   .flagged-item .flag-suggestion { font-style: italic; color: #555; margin-bottom: 6px; }
   .flagged-item .flag-date { color: #94a3b8; font-size: 0.85em; margin-top: 4px; }
   .flagged-empty { color: #666; font-style: italic; }
-  .clear-flags-btn, .export-flags-btn { color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+  .clear-flags-btn, .export-flags-btn {
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+  }
   .clear-flags-btn { background: #dc2626; }
   .export-flags-btn { background: var(--leaf-green); margin-left: 8px; }
-  .homework-task { background: var(--cream); border-left: 4px solid var(--wood-brown); padding: 12px 18px; margin: 12px 0; border-radius: 4px; }
+
+  .homework-task {
+    background: var(--cream);
+    border-left: 4px solid var(--wood-brown);
+    padding: 12px 18px;
+    margin: 12px 0;
+    border-radius: 4px;
+  }
   .homework-task strong { color: var(--wood-brown); }
   .homework-task ul { margin: 8px 0 0 0; padding-left: 22px; }
   .homework-task li { margin-bottom: 6px; }
+  
   .hidden-section { display: none !important; }
 </style>
 </head>
 <body>
 
 <h1>
+  <a href="../" class="back-btn" title="Back to Landing Page">← Back</a>
   <svg class="union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
     <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
     <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
@@ -119,43 +517,68 @@
   <div class="title-text">IELTS Speaking: Paraphrasing 1 — Synonyms</div>
   <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob D" alt="Teacher Avatar" class="top-logo">
 </h1>
+
 <p class="subtitle">Elevate lexical resource by replacing common vocabulary with advanced synonyms.</p>
 
+<!-- Section 1: Student Management -->
 <div class="data-block" id="studentSection">
   <h2>Section 1: Student Management</h2>
+  
   <div class="student-section-minimized" id="studentMinimized" onclick="expandStudentSection()">
-    <span class="min-label">Students:</span><span class="min-count" id="minCount">1</span><span class="min-expand">▶ Click to expand</span>
+    <span class="min-label">Students:</span>
+    <span class="min-count" id="minCount">1</span>
+    <span class="min-expand">▶ Click to expand</span>
   </div>
+  
   <div id="studentExpanded">
     <p><strong>Instructions:</strong> Click any name box to edit it. Single-click the score circle to add +1. Double-click to subtract -1.</p>
+    
     <div class="student-count-control">
       <label for="studentCount">Number of students:</label>
       <select id="studentCount" onchange="updateStudentCount()" ondblclick="minimizeStudentCount()">
-        <option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
-        <option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+        <option value="1" selected>1</option>
+        <option value="2">2</option><option value="3">3</option>
+        <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+        <option value="10">10</option><option value="11">11</option>
+        <option value="12">12</option>
       </select>
     </div>
+    
     <div class="student-grid" id="studentGrid"></div>
   </div>
 </div>
 
-<div class="data-block" id="roleRotationSection">
-  <h2>Section 2: Role Rotation</h2>
+<!-- Section 1.5: Role Rotation -->
+<div class="data-block hidden-section" id="roleRotationSection">
+  <h2>Section 1.5: Role Rotation</h2>
   <p><strong>Instructions:</strong> Click <em>Interviewer</em> to advance both roles and swap them. Click <em>Candidate</em> to advance only the candidate.</p>
+  
   <div class="role-container">
-    <div class="role-box" onclick="advanceInterviewer()"><div class="role-label">Interviewer</div><div class="role-name" id="interviewerName">—</div><div class="role-hint">Click to advance & swap</div></div>
-    <div class="role-box" onclick="advanceCandidate()"><div class="role-label">Candidate</div><div class="role-name" id="candidateName">—</div><div class="role-hint">Click to advance candidate only</div></div>
+    <div class="role-box" onclick="advanceInterviewer()">
+      <div class="role-label">Interviewer</div>
+      <div class="role-name" id="interviewerName">—</div>
+      <div class="role-hint">Click to advance & swap</div>
+    </div>
+    <div class="role-box" onclick="advanceCandidate()">
+      <div class="role-label">Candidate</div>
+      <div class="role-name" id="candidateName">—</div>
+      <div class="role-hint">Click to advance candidate only</div>
+    </div>
   </div>
 </div>
 
+<!-- Section 4: Practice -->
 <div class="data-block">
-  <h2>Section 3: Practice</h2>
+  <h2>Section 4: Practice</h2>
   <div class="section-note">Note: The questions in this exercise are exclusively from IELTS Speaking Part 1 and Part 2.</div>
+  
   <div class="game-box" onclick="randomizeQuestion()">
     <span class="q-tag" id="qTag">P1</span>
     <div class="q-text" id="qText">Click to reveal a random question</div>
     <div class="box-hint">↻ Click to randomize question</div>
   </div>
+
   <div class="game-box suggestion-box" id="suggestionBox" onclick="handleSuggestionClick(event)">
     <div class="q-text" id="suggestionText">Click to see a suggested answer using advanced synonyms</div>
     <div class="vocab-used" id="vocabUsed" style="display: none;">
@@ -166,22 +589,32 @@
     <div class="box-hint" style="margin-top: 10px;">↻ Single-click to cycle | Double-click to hide/show</div>
     <div class="box-hint" style="margin-top: 6px; color: #93c5fd;">💡 Going through alternate uses of the vocabulary will help you improve your skill.</div>
   </div>
+
   <div class="timer-placeholder" id="timerPlaceholder" ondblclick="showTimer()">⏱ Double-click to show timer</div>
+  
   <div class="timer-container hidden" id="timerContainer">
     <div class="timer-display" id="timerDisplay" onclick="toggleTimer()" ondblclick="hideTimer()">02:00</div>
     <button class="timer-btn" onclick="resetTimer()">Reset</button>
   </div>
 </div>
 
+<!-- Section 5: The Synonym Bank -->
 <div class="data-block">
-  <h2>Section 4: The Synonym Bank</h2>
-  <div class="context-warning"><strong>⚠️ Context Matters:</strong> Vocabulary usage depends heavily on context. Synonyms must only be used when you are certain they are correct in that specific situation.</div>
-  <p><strong>Words with a yellow glow are currently being used in the suggestion above.</strong></p>
+  <h2>Section 5: The Synonym Bank</h2>
+  
+  <div class="context-warning">
+    <strong>⚠️ Context Matters:</strong> Vocabulary usage depends heavily on context. Synonyms must only be used when you are certain they are correct in that specific situation.
+  </div>
+
+  <p><strong>Click any synonym to make it glow purple.</strong> Words with a yellow glow are currently being used in the suggestion above. Click a glowing synonym again to remove the glow.</p>
+  
   <div class="legend">
     <div class="legend-item"><span class="syn-tag base">brown</span> = common word to replace</div>
-    <div class="legend-item"><span class="syn-tag adv">green</span> = advanced synonym</div>
-    <div class="legend-item"><span class="syn-tag adv in-use">glowing</span> = used now</div>
+    <div class="legend-item"><span class="syn-tag adv">green</span> = advanced synonym (clickable)</div>
+    <div class="legend-item"><span class="syn-tag adv in-use">yellow glow</span> = used in suggestion</div>
+    <div class="legend-item"><span class="syn-tag adv manual-glow">purple glow</span> = manually selected</div>
   </div>
+  
   <div class="syn-grid">
     <div class="syn-card">
       <h4>Common Verbs</h4>
@@ -210,6 +643,7 @@
         <span class="syn-tag base" data-word="improve">improve</span><span class="syn-tag adv" data-word="enhance">enhance</span><span class="syn-tag adv" data-word="refine">refine</span>
       </div>
     </div>
+
     <div class="syn-card">
       <h4>Common Adjectives</h4>
       <div class="syn-list">
@@ -231,6 +665,7 @@
         <span class="syn-tag base" data-word="cheap">cheap</span><span class="syn-tag adv" data-word="affordable">affordable</span><span class="syn-tag adv" data-word="inexpensive">inexpensive</span><span class="syn-tag adv" data-word="economical">economical</span>
       </div>
     </div>
+
     <div class="syn-card">
       <h4>Common Nouns</h4>
       <div class="syn-list">
@@ -255,6 +690,7 @@
         <span class="syn-tag base" data-word="chance">chance</span><span class="syn-tag adv" data-word="opportunity">opportunity</span><span class="syn-tag adv" data-word="prospect">prospect</span>
       </div>
     </div>
+
     <div class="syn-card">
       <h4>Adverbs & Connectors</h4>
       <div class="syn-list">
@@ -279,19 +715,26 @@
   </div>
 </div>
 
+<!-- Section 6: Question Bank -->
 <div class="data-block">
-  <h2>Section 5: Question Bank</h2>
+  <h2>Section 6: Question Bank</h2>
   <h3 style="color: var(--leaf-green); font-size: 1.2em;">Part 1 Questions</h3>
   <div class="qb-grid" id="part1BankGrid"></div>
   <h3 style="color: var(--leaf-green); font-size: 1.2em; margin-top: 20px;">Part 2 Questions</h3>
   <div class="qb-grid" id="part2BankGrid"></div>
 </div>
 
+<!-- Section 7: Grammar Recap -->
 <div class="data-block">
-  <h2>Section 6: Grammar & Techniques Recap</h2>
+  <h2>Section 7: Grammar & Techniques Recap</h2>
   <div class="technique-group">
     <h4>Introductory Buffers</h4>
-    <ul><li>"So you want to know..."</li><li>"You want me to explain..."</li><li>"You would like me to tell you..."</li><li>"You are asking about..."</li></ul>
+    <ul>
+      <li>"So you want to know..."</li>
+      <li>"You want me to explain..."</li>
+      <li>"You would like me to tell you..."</li>
+      <li>"You are asking about..."</li>
+    </ul>
   </div>
   <div class="technique-group">
     <h4>Question to Statement Conversion</h4>
@@ -302,21 +745,37 @@
   </div>
   <div class="technique-group">
     <h4>Pronoun Shift</h4>
-    <ul><li>Shift you/your → I/my when restating about yourself. <span class="example-inline">What is your name? → ...what my name is.</span></li></ul>
+    <ul>
+      <li>Shift you/your → I/my when restating about yourself. <span class="example-inline">What is your name? → ...what my name is.</span></li>
+    </ul>
   </div>
 </div>
 
+<!-- Section 8: Homework -->
 <div class="data-block">
-  <h2>Section 7: Homework</h2>
+  <h2>Section 8: Homework</h2>
   <div class="section-note">After class, check the meanings of the new vocabulary you encountered today.</div>
-  <div class="homework-task"><strong>Task 1: Dictionary Check</strong><ul><li>Choose 5 new synonyms. Look each up in a learner's dictionary. Write the definition in your own words.</li></ul></div>
-  <div class="homework-task"><strong>Task 2: Context Examples</strong><ul><li>For each word, write 2 original sentences using it correctly. Bring them to the next class.</li></ul></div>
-  <div class="homework-task"><strong>Task 3: Collocation Hunt</strong><ul><li>Find 3 authentic examples (news, podcasts, books) of your chosen words. Note which words they appear with.</li></ul></div>
-  <div class="homework-task"><strong>Task 4: Reflection</strong><ul><li>Write an 80-100 word paragraph using at least 5 new synonyms. Check that each fits naturally.</li></ul></div>
+  <div class="homework-task">
+    <strong>Task 1: Dictionary Check</strong>
+    <ul><li>Choose 5 new synonyms. Look each up in a learner's dictionary. Write the definition in your own words.</li></ul>
+  </div>
+  <div class="homework-task">
+    <strong>Task 2: Context Examples</strong>
+    <ul><li>For each word, write 2 original sentences using it correctly. Bring them to the next class.</li></ul>
+  </div>
+  <div class="homework-task">
+    <strong>Task 3: Collocation Hunt</strong>
+    <ul><li>Find 3 authentic examples (news, podcasts, books) of your chosen words. Note which words they appear with.</li></ul>
+  </div>
+  <div class="homework-task">
+    <strong>Task 4: Reflection</strong>
+    <ul><li>Write an 80-100 word paragraph using at least 5 new synonyms. Check that each fits naturally.</li></ul>
+  </div>
 </div>
 
+<!-- Section 9: Flagged Items -->
 <div class="data-block">
-  <h2>Section 8: Flagged Items for Review</h2>
+  <h2>Section 9: Flagged Items for Review</h2>
   <p>Items flagged as incorrect or unnatural. Removed from the active pool.</p>
   <div class="flagged-panel">
     <h3>🚩 Flagged Suggestions</h3>
@@ -335,132 +794,310 @@
 
 <script>
   let students = [];
-  for (let i = 0; i < 12; i++) { students.push({ name: `Student ${i+1}`, score: 0 }); }
+  for (let i = 0; i < 12; i++) {
+    students.push({ name: `Student ${i+1}`, score: 0 });
+  }
   let studentCount = 1;
   let clickTimers = {};
 
   function renderStudents() {
     const grid = document.getElementById('studentGrid');
     grid.innerHTML = '';
-    if (studentCount === 1) { grid.innerHTML = '<p style="color: #666; font-style: italic; grid-column: 1/-1; font-size: 0.9em;">Solo practice mode — increase student count for group rotation.</p>'; return; }
+    
     for (let i = 0; i < studentCount; i++) {
-      const card = document.createElement('div'); card.className = 'student-card';
-      const nameInput = document.createElement('input'); nameInput.type = 'text'; nameInput.className = 'student-name-input'; nameInput.value = students[i].name;
-      nameInput.addEventListener('input', (e) => { students[i].name = e.target.value; if (studentCount >= 2) updateRoles(); });
-      const score = document.createElement('div'); score.className = 'student-score'; score.textContent = students[i].score;
-      score.addEventListener('click', () => {
-        if (clickTimers[i]) { clearTimeout(clickTimers[i]); clickTimers[i] = null; students[i].score = Math.max(0, students[i].score - 1); renderStudents(); } 
-        else { clickTimers[i] = setTimeout(() => { students[i].score += 1; clickTimers[i] = null; renderStudents(); }, 250); }
+      const card = document.createElement('div');
+      card.className = 'student-card';
+      
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.className = 'student-name-input';
+      nameInput.value = students[i].name;
+      nameInput.setAttribute('data-index', i);
+      nameInput.addEventListener('input', (e) => {
+        students[i].name = e.target.value;
+        if (studentCount >= 2) updateRoles();
       });
-      card.appendChild(nameInput); card.appendChild(score); grid.appendChild(card);
+      
+      const score = document.createElement('div');
+      score.className = 'student-score';
+      score.textContent = students[i].score;
+      score.setAttribute('data-index', i);
+      
+      score.addEventListener('click', () => {
+        if (clickTimers[i]) {
+          clearTimeout(clickTimers[i]);
+          clickTimers[i] = null;
+          students[i].score = Math.max(0, students[i].score - 1);
+          renderStudents();
+        } else {
+          clickTimers[i] = setTimeout(() => {
+            students[i].score += 1;
+            clickTimers[i] = null;
+            renderStudents();
+          }, 250);
+        }
+      });
+      
+      card.appendChild(nameInput);
+      card.appendChild(score);
+      grid.appendChild(card);
     }
   }
 
   function updateStudentCount() {
     studentCount = parseInt(document.getElementById('studentCount').value);
     renderStudents();
+    
     const roleSection = document.getElementById('roleRotationSection');
-    if (studentCount === 1) { roleSection.classList.add('hidden-section'); collapseStudentSection(); } 
-    else { roleSection.classList.remove('hidden-section'); updateRoles(); expandStudentSection(); }
+    if (studentCount === 1) {
+      roleSection.classList.add('hidden-section');
+      collapseStudentSection();
+    } else {
+      roleSection.classList.remove('hidden-section');
+      updateRoles();
+      expandStudentSection();
+    }
     updateMinimizedView();
   }
 
-  function minimizeStudentCount() { document.getElementById('studentCount').value = "1"; updateStudentCount(); }
-  function collapseStudentSection() { document.getElementById('studentExpanded').style.display = 'none'; document.getElementById('studentMinimized').style.display = 'flex'; updateMinimizedView(); }
-  function expandStudentSection() { document.getElementById('studentExpanded').style.display = 'block'; document.getElementById('studentMinimized').style.display = 'none'; }
-  function updateMinimizedView() { document.getElementById('minCount').textContent = studentCount; }
+  function minimizeStudentCount() {
+    document.getElementById('studentCount').value = "1";
+    updateStudentCount();
+  }
 
-  let interviewerIdx = 0, candidateIdx = 1;
+  function collapseStudentSection() {
+    document.getElementById('studentExpanded').style.display = 'none';
+    document.getElementById('studentMinimized').style.display = 'flex';
+    updateMinimizedView();
+  }
+
+  function expandStudentSection() {
+    document.getElementById('studentExpanded').style.display = 'block';
+    document.getElementById('studentMinimized').style.display = 'none';
+  }
+
+  function updateMinimizedView() {
+    document.getElementById('minCount').textContent = studentCount;
+  }
+
+  let interviewerIdx = 0;
+  let candidateIdx = 1;
+
   function updateRoles() {
     if (studentCount < 2) return;
     document.getElementById('interviewerName').textContent = students[interviewerIdx].name || '—';
     document.getElementById('candidateName').textContent = students[candidateIdx].name || '—';
   }
+
   function advanceInterviewer() {
     if (studentCount < 2) return;
     let nextInterviewer = candidateIdx;
     let nextCandidate = (candidateIdx + 1) % studentCount;
     if (nextCandidate === nextInterviewer) nextCandidate = (nextCandidate + 1) % studentCount;
-    interviewerIdx = nextInterviewer; candidateIdx = nextCandidate;
-    updateRoles(); randomizeQuestion();
+    interviewerIdx = nextInterviewer;
+    candidateIdx = nextCandidate;
+    updateRoles();
+    randomizeQuestion();
   }
+
   function advanceCandidate() {
     if (studentCount < 2) return;
     let nextCandidate = (candidateIdx + 1) % studentCount;
     while (nextCandidate === interviewerIdx) nextCandidate = (nextCandidate + 1) % studentCount;
-    candidateIdx = nextCandidate; updateRoles();
+    candidateIdx = nextCandidate;
+    updateRoles();
   }
 
   const questions = [
-    { type: "P1", text: "Do you like reading books?", suggestions: ["I am quite <strong>fond of</strong> <strong>perusing</strong> <strong>literature</strong> in my spare time.", "I absolutely <strong>relish</strong> the <strong>opportunity</strong> to <strong>devour novels</strong>.", "I am <strong>keen on</strong> <strong>exploring written works</strong>, particularly historical fiction.", "I <strong>cherish</strong> the experience of <strong>perusing</strong> a good <strong>publication</strong>.", "I <strong>adore</strong> <strong>immersing myself</strong> in <strong>captivating literary works</strong>."] },
-    { type: "P1", text: "What is your favorite food?", suggestions: ["My <strong>preferred cuisine</strong> is definitely authentic Italian pasta.", "I have a <strong>profound appreciation</strong> for spicy Thai <strong>culinary delights</strong>.", "I <strong>relish</strong> home-cooked seafood <strong>dishes</strong> above all others.", "I <strong>cherish</strong> traditional <strong>culinary</strong> experiences from my homeland.", "I am particularly <strong>keen on</strong> <strong>exquisite</strong> Mediterranean <strong>cuisine</strong>."] },
-    { type: "P1", text: "Where do you live?", suggestions: ["I currently <strong>reside</strong> in a bustling metropolitan <strong>vicinity</strong>.", "I <strong>make my home</strong> in the quiet suburbs.", "I am currently <strong>based</strong> in a charming coastal town.", "I <strong>dwell</strong> in a vibrant urban <strong>location</strong>.", "I <strong>inhabit</strong> a peaceful residential <strong>setting</strong>."] },
-    { type: "P1", text: "Do you have any hobbies?", suggestions: ["I <strong>engage in</strong> several <strong>pastimes</strong>, mainly photography.", "I <strong>pursue</strong> various <strong>leisure activities</strong>, such as playing the guitar.", "I am quite <strong>passionate about</strong> hiking and nature walks.", "I <strong>dedicate</strong> my free time to <strong>exploring</strong> creative writing.", "I <strong>participate in</strong> <strong>leisure</strong> activities like cycling and swimming."] },
-    { type: "P1", text: "Do you like travelling?", suggestions: ["I am <strong>passionate about</strong> <strong>exploring new destinations</strong>.", "I <strong>relish</strong> the <strong>opportunity</strong> to <strong>travel</strong> abroad.", "I <strong>adore</strong> <strong>visiting foreign countries</strong> and experiencing different cultures.", "I have a <strong>profound desire</strong> to <strong>venture</strong> to new countries.", "I am <strong>keen on</strong> <strong>exploring</strong> distant <strong>locations</strong>."] },
-    { type: "P1", text: "What is your favorite season?", suggestions: ["I have a <strong>profound preference</strong> for autumn.", "I <strong>favour</strong> the crisp, cool <strong>climate</strong> of winter.", "I <strong>hold</strong> the spring blooms in the highest <strong>regard</strong>.", "I am particularly <strong>fond of</strong> the mild <strong>meteorological conditions</strong> of spring.", "I <strong>relish</strong> the vibrant <strong>atmospheric conditions</strong> of autumn."] },
-    { type: "P1", text: "Do you prefer mornings or nights?", suggestions: ["I am more <strong>inclined towards</strong> <strong>the dawn</strong> rather than <strong>the dusk</strong>.", "I have a strong <strong>penchant</strong> for the quiet of the night.", "I <strong>favour</strong> the <strong>early hours</strong> for deep thought.", "I <strong>lean towards</strong> the <strong>late hours</strong> as they are more <strong>conducive</strong> to productivity.", "I <strong>relish</strong> the tranquility of the morning <strong>period</strong>."] },
-    { type: "P1", text: "Do you like music?", suggestions: ["I am an <strong>aficionado of melodies</strong>, particularly classical <strong>compositions</strong>.", "I <strong>relish</strong> jazz and blues <strong>audio tracks</strong>.", "I have a <strong>profound appreciation</strong> for indie rock <strong>musical genres</strong>.", "I <strong>adore</strong> <strong>immersing myself</strong> in captivating <strong>melodies</strong>.", "I am <strong>keen on</strong> <strong>exploring</strong> diverse <strong>compositions</strong> from around the world."] },
-    { type: "P1", text: "Do you enjoy cooking?", suggestions: ["I <strong>relish</strong> the <strong>culinary arts</strong> and experimenting with spices.", "I take great <strong>delight</strong> in <strong>crafting</strong> complex recipes.", "I am <strong>passionate about</strong> <strong>culinary endeavors</strong> like baking.", "I <strong>find pleasure in</strong> <strong>preparing meals</strong> for my <strong>household</strong>.", "I <strong>adore</strong> <strong>whipping up dishes</strong> that are both <strong>beneficial</strong> and delicious."] },
-    { type: "P1", text: "Do you have any pets?", suggestions: ["I <strong>share my home</strong> with a golden retriever, a wonderful <strong>companion animal</strong>.", "I <strong>care for</strong> two rescue cats, my beloved <strong>domesticated animals</strong>.", "I am the proud <strong>owner of</strong> a parrot, a fascinating <strong>creature</strong>.", "I <strong>keep</strong> a rabbit as a <strong>companion</strong> in my <strong>residence</strong>.", "I <strong>possess</strong> a turtle, which is a low-maintenance <strong>pet</strong>."] },
-    { type: "P2", text: "Describe a place you visited.", suggestions: ["I would like to <strong>recount</strong> my experience at a <strong>breathtaking</strong> coastal <strong>destination</strong> I <strong>explored</strong>.", "I will <strong>elaborate on</strong> a <strong>picturesque</strong> <strong>location</strong> I recently <strong>toured</strong>.", "I would like to <strong>depict</strong> a <strong>stunning</strong> <strong>setting</strong> I have <strong>traveled to</strong>.", "I will <strong>recall</strong> my <strong>unforgettable</strong> visit to a <strong>magnificent</strong> <strong>venue</strong>.", "I would like to <strong>discuss</strong> an <strong>exquisite</strong> <strong>spot</strong> I had the <strong>opportunity</strong> to <strong>venture</strong> to."] },
-    { type: "P2", text: "Describe a person you admire.", suggestions: ["I would like to <strong>characterize</strong> an <strong>individual</strong> I <strong>hold in high esteem</strong>.", "I will <strong>portray</strong> a <strong>renowned figure</strong> I <strong>look up to</strong>.", "I would like to <strong>elaborate on</strong> an <strong>exceptional</strong> <strong>personality</strong> I <strong>revere</strong>.", "I will <strong>discuss</strong> a <strong>prominent</strong> <strong>figure</strong> who <strong>inspires</strong> me greatly.", "I would like to <strong>detail</strong> the qualities of a <strong>vital</strong> <strong>mentor</strong> I <strong>cherish</strong>."] },
-    { type: "P2", text: "Describe a time you were happy.", suggestions: ["I would like to <strong>recollect</strong> an <strong>occasion</strong> when I felt <strong>elated</strong>.", "I will <strong>recall</strong> a <strong>moment</strong> when I was <strong>overjoyed</strong>.", "I would like to <strong>recount</strong> an <strong>instance</strong> where I was <strong>thrilled</strong>.", "I will <strong>reminisce about</strong> a <strong>period</strong> of <strong>profound</strong> <strong>contentment</strong>.", "I would like to <strong>discuss</strong> an <strong>event</strong> that brought me <strong>immense</strong> <strong>joy</strong>."] },
-    { type: "P2", text: "Describe a skill you learned.", suggestions: ["I would like to <strong>detail</strong> a <strong>valuable</strong> <strong>aptitude</strong> I have <strong>acquired</strong>.", "I will <strong>discuss</strong> a <strong>complex</strong> <strong>capability</strong> I <strong>dedicated</strong> time to <strong>mastering</strong>.", "I would like to <strong>recount</strong> the process of <strong>cultivating</strong> a new <strong>proficiency</strong>.", "I will <strong>explain</strong> a <strong>beneficial</strong> <strong>talent</strong> I have <strong>developed</strong>.", "I would like to <strong>describe</strong> a <strong>vital</strong> <strong>technique</strong> I successfully <strong>attained</strong>."] },
-    { type: "P2", text: "Describe a beautiful view.", suggestions: ["I would like to <strong>depict</strong> a <strong>breathtaking panorama</strong> I <strong>witnessed</strong>.", "I will <strong>elaborate on</strong> a <strong>mesmerizing vista</strong> that left me in <strong>awe</strong>.", "I would like to <strong>recount</strong> a <strong>magnificent spectacle</strong> of nature.", "I will <strong>characterize</strong> <strong>picturesque scenery</strong> that was truly <strong>exquisite</strong>.", "I would like to <strong>recall</strong> my <strong>observation</strong> of a <strong>stunning</strong> <strong>landscape</strong>."] },
-    { type: "P2", text: "Describe a time you helped someone.", suggestions: ["I would like to <strong>recount</strong> a time I <strong>provided crucial aid</strong> to a stranger.", "I will <strong>elaborate on</strong> a <strong>moment</strong> I <strong>offered a helping hand</strong>.", "I would like to <strong>recall</strong> when I <strong>stepped in to assist</strong> a colleague.", "I will <strong>discuss</strong> an <strong>occasion</strong> where I <strong>facilitated</strong> a solution for a friend.", "I would like to <strong>describe</strong> an <strong>instance</strong> where I <strong>supported</strong> someone in <strong>need</strong>."] }
+    { type: "P1", text: "Do you like reading books?", suggestions: [
+      "I am quite <strong>fond of</strong> <strong>perusing</strong> <strong>literature</strong> in my spare time.",
+      "I absolutely <strong>relish</strong> the <strong>opportunity</strong> to <strong>devour novels</strong>.",
+      "I am <strong>keen on</strong> <strong>exploring written works</strong>, particularly historical fiction.",
+      "I <strong>cherish</strong> the experience of <strong>perusing</strong> a good <strong>publication</strong>.",
+      "I <strong>adore</strong> <strong>immersing myself</strong> in <strong>captivating literary works</strong>."
+    ]},
+    { type: "P1", text: "What is your favorite food?", suggestions: [
+      "My <strong>preferred cuisine</strong> is definitely authentic Italian pasta.",
+      "I have a <strong>profound appreciation</strong> for spicy Thai <strong>culinary delights</strong>.",
+      "I <strong>relish</strong> home-cooked seafood <strong>dishes</strong> above all others.",
+      "I <strong>cherish</strong> traditional <strong>culinary</strong> experiences from my homeland.",
+      "I am particularly <strong>keen on</strong> <strong>exquisite</strong> Mediterranean <strong>cuisine</strong>."
+    ]},
+    { type: "P1", text: "Where do you live?", suggestions: [
+      "I currently <strong>reside</strong> in a bustling metropolitan <strong>vicinity</strong>.",
+      "I <strong>make my home</strong> in the quiet suburbs.",
+      "I am currently <strong>based</strong> in a charming coastal town.",
+      "I <strong>dwell</strong> in a vibrant urban <strong>location</strong>.",
+      "I <strong>inhabit</strong> a peaceful residential <strong>setting</strong>."
+    ]},
+    { type: "P1", text: "Do you have any hobbies?", suggestions: [
+      "I <strong>engage in</strong> several <strong>pastimes</strong>, mainly photography.",
+      "I <strong>pursue</strong> various <strong>leisure activities</strong>, such as playing the guitar.",
+      "I am quite <strong>passionate about</strong> hiking and nature walks.",
+      "I <strong>dedicate</strong> my free time to <strong>exploring</strong> creative writing.",
+      "I <strong>participate in</strong> <strong>leisure</strong> activities like cycling and swimming."
+    ]},
+    { type: "P1", text: "Do you like travelling?", suggestions: [
+      "I am <strong>passionate about</strong> <strong>exploring new destinations</strong>.",
+      "I <strong>relish</strong> the <strong>opportunity</strong> to <strong>travel</strong> abroad.",
+      "I <strong>adore</strong> <strong>visiting foreign countries</strong> and experiencing different cultures.",
+      "I have a <strong>profound desire</strong> to <strong>venture</strong> to new countries.",
+      "I am <strong>keen on</strong> <strong>exploring</strong> distant <strong>locations</strong>."
+    ]},
+    { type: "P1", text: "What is your favorite season?", suggestions: [
+      "I have a <strong>profound preference</strong> for autumn.",
+      "I <strong>favour</strong> the crisp, cool <strong>climate</strong> of winter.",
+      "I <strong>hold</strong> the spring blooms in the highest <strong>regard</strong>.",
+      "I am particularly <strong>fond of</strong> the mild <strong>meteorological conditions</strong> of spring.",
+      "I <strong>relish</strong> the vibrant <strong>atmospheric conditions</strong> of autumn."
+    ]},
+    { type: "P1", text: "Do you prefer mornings or nights?", suggestions: [
+      "I am more <strong>inclined towards</strong> <strong>the dawn</strong> rather than <strong>the dusk</strong>.",
+      "I have a strong <strong>penchant</strong> for the quiet of the night.",
+      "I <strong>favour</strong> the <strong>early hours</strong> for deep thought.",
+      "I <strong>lean towards</strong> the <strong>late hours</strong> as they are more <strong>conducive</strong> to productivity.",
+      "I <strong>relish</strong> the tranquility of the morning <strong>period</strong>."
+    ]},
+    { type: "P1", text: "Do you like music?", suggestions: [
+      "I am an <strong>aficionado of melodies</strong>, particularly classical <strong>compositions</strong>.",
+      "I <strong>relish</strong> jazz and blues <strong>audio tracks</strong>.",
+      "I have a <strong>profound appreciation</strong> for indie rock <strong>musical genres</strong>.",
+      "I <strong>adore</strong> <strong>immersing myself</strong> in captivating <strong>melodies</strong>.",
+      "I am <strong>keen on</strong> <strong>exploring</strong> diverse <strong>compositions</strong> from around the world."
+    ]},
+    { type: "P1", text: "Do you enjoy cooking?", suggestions: [
+      "I <strong>relish</strong> the <strong>culinary arts</strong> and experimenting with spices.",
+      "I take great <strong>delight</strong> in <strong>crafting</strong> complex recipes.",
+      "I am <strong>passionate about</strong> <strong>culinary endeavors</strong> like baking.",
+      "I <strong>find pleasure in</strong> <strong>preparing meals</strong> for my <strong>household</strong>.",
+      "I <strong>adore</strong> <strong>whipping up dishes</strong> that are both <strong>beneficial</strong> and delicious."
+    ]},
+    { type: "P1", text: "Do you have any pets?", suggestions: [
+      "I <strong>share my home</strong> with a golden retriever, a wonderful <strong>companion animal</strong>.",
+      "I <strong>care for</strong> two rescue cats, my beloved <strong>domesticated animals</strong>.",
+      "I am the proud <strong>owner of</strong> a parrot, a fascinating <strong>creature</strong>.",
+      "I <strong>keep</strong> a rabbit as a <strong>companion</strong> in my <strong>residence</strong>.",
+      "I <strong>possess</strong> a turtle, which is a low-maintenance <strong>pet</strong>."
+    ]},
+    { type: "P2", text: "Describe a place you visited.", suggestions: [
+      "I would like to <strong>recount</strong> my experience at a <strong>breathtaking</strong> coastal <strong>destination</strong> I <strong>explored</strong>.",
+      "I will <strong>elaborate on</strong> a <strong>picturesque</strong> <strong>location</strong> I recently <strong>toured</strong>.",
+      "I would like to <strong>depict</strong> a <strong>stunning</strong> <strong>setting</strong> I have <strong>traveled to</strong>.",
+      "I will <strong>recall</strong> my <strong>unforgettable</strong> visit to a <strong>magnificent</strong> <strong>venue</strong>.",
+      "I would like to <strong>discuss</strong> an <strong>exquisite</strong> <strong>spot</strong> I had the <strong>opportunity</strong> to <strong>venture</strong> to."
+    ]},
+    { type: "P2", text: "Describe a person you admire.", suggestions: [
+      "I would like to <strong>characterize</strong> an <strong>individual</strong> I <strong>hold in high esteem</strong>.",
+      "I will <strong>portray</strong> a <strong>renowned figure</strong> I <strong>look up to</strong>.",
+      "I would like to <strong>elaborate on</strong> an <strong>exceptional</strong> <strong>personality</strong> I <strong>revere</strong>.",
+      "I will <strong>discuss</strong> a <strong>prominent</strong> <strong>figure</strong> who <strong>inspires</strong> me greatly.",
+      "I would like to <strong>detail</strong> the qualities of a <strong>vital</strong> <strong>mentor</strong> I <strong>cherish</strong>."
+    ]},
+    { type: "P2", text: "Describe a time you were happy.", suggestions: [
+      "I would like to <strong>recollect</strong> an <strong>occasion</strong> when I felt <strong>elated</strong>.",
+      "I will <strong>recall</strong> a <strong>moment</strong> when I was <strong>overjoyed</strong>.",
+      "I would like to <strong>recount</strong> an <strong>instance</strong> where I was <strong>thrilled</strong>.",
+      "I will <strong>reminisce about</strong> a <strong>period</strong> of <strong>profound</strong> <strong>contentment</strong>.",
+      "I would like to <strong>discuss</strong> an <strong>event</strong> that brought me <strong>immense</strong> <strong>joy</strong>."
+    ]},
+    { type: "P2", text: "Describe a skill you learned.", suggestions: [
+      "I would like to <strong>detail</strong> a <strong>valuable</strong> <strong>aptitude</strong> I have <strong>acquired</strong>.",
+      "I will <strong>discuss</strong> a <strong>complex</strong> <strong>capability</strong> I <strong>dedicated</strong> time to <strong>mastering</strong>.",
+      "I would like to <strong>recount</strong> the process of <strong>cultivating</strong> a new <strong>proficiency</strong>.",
+      "I will <strong>explain</strong> a <strong>beneficial</strong> <strong>talent</strong> I have <strong>developed</strong>.",
+      "I would like to <strong>describe</strong> a <strong>vital</strong> <strong>technique</strong> I successfully <strong>attained</strong>."
+    ]},
+    { type: "P2", text: "Describe a beautiful view.", suggestions: [
+      "I would like to <strong>depict</strong> a <strong>breathtaking panorama</strong> I <strong>witnessed</strong>.",
+      "I will <strong>elaborate on</strong> a <strong>mesmerizing vista</strong> that left me in <strong>awe</strong>.",
+      "I would like to <strong>recount</strong> a <strong>magnificent spectacle</strong> of nature.",
+      "I will <strong>characterize</strong> <strong>picturesque scenery</strong> that was truly <strong>exquisite</strong>.",
+      "I would like to <strong>recall</strong> my <strong>observation</strong> of a <strong>stunning</strong> <strong>landscape</strong>."
+    ]},
+    { type: "P2", text: "Describe a time you helped someone.", suggestions: [
+      "I would like to <strong>recount</strong> a time I <strong>provided crucial aid</strong> to a stranger.",
+      "I will <strong>elaborate on</strong> a <strong>moment</strong> I <strong>offered a helping hand</strong>.",
+      "I would like to <strong>recall</strong> when I <strong>stepped in to assist</strong> a colleague.",
+      "I will <strong>discuss</strong> an <strong>occasion</strong> where I <strong>facilitated</strong> a solution for a friend.",
+      "I would like to <strong>describe</strong> an <strong>instance</strong> where I <strong>supported</strong> someone in <strong>need</strong>."
+    ]}
   ];
 
-  let currentQuestionIdx = -1, currentSuggestionIdx = 0, suggestionHidden = false;
+  let currentQuestionIdx = -1;
+  let currentSuggestionIdx = 0;
+  let suggestionHidden = false;
+
   function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
   function extractAndHighlightVocab(suggestion) {
     const plainText = suggestion.replace(/<[^>]*>/g, '').toLowerCase();
     const allTags = document.querySelectorAll('.syn-tag[data-word]');
+    
+    // Only remove in-use class, preserve manual-glow
     allTags.forEach(tag => tag.classList.remove('in-use'));
+    
     const usedWords = [];
     allTags.forEach(tag => {
       const word = tag.getAttribute('data-word').toLowerCase();
-      if (new RegExp('\\b' + escapeRegExp(word) + '\\b', 'i').test(plainText)) {
+      const regex = new RegExp('\\b' + escapeRegExp(word) + '\\b', 'i');
+      if (regex.test(plainText)) {
         tag.classList.add('in-use');
         usedWords.push({ word: tag.getAttribute('data-word'), isBase: tag.classList.contains('base') });
       }
     });
+    
     const vocabUsedDiv = document.getElementById('vocabUsed');
     const vocabListDiv = document.getElementById('vocabUsedList');
     if (usedWords.length > 0) {
       vocabUsedDiv.style.display = 'block';
-      vocabListDiv.innerHTML = usedWords.map(w => `<span class="vocab-chip ${w.isBase ? 'vocab-chip-base' : ''}">${w.word}</span>`).join('');
-    } else { vocabUsedDiv.style.display = 'none'; }
+      vocabListDiv.innerHTML = usedWords.map(w => 
+        `<span class="vocab-chip ${w.isBase ? 'vocab-chip-base' : ''}">${w.word}</span>`
+      ).join('');
+    } else {
+      vocabUsedDiv.style.display = 'none';
+    }
   }
 
   function randomizeQuestion() {
     let newIdx;
-    do { newIdx = Math.floor(Math.random() * questions.length); } while (newIdx === currentQuestionIdx && questions.length > 1);
-    currentQuestionIdx = newIdx; currentSuggestionIdx = 0;
+    do { newIdx = Math.floor(Math.random() * questions.length); } 
+    while (newIdx === currentQuestionIdx && questions.length > 1);
+    currentQuestionIdx = newIdx;
+    currentSuggestionIdx = 0;
+    
     const q = questions[currentQuestionIdx];
     document.getElementById('qTag').textContent = q.type;
     document.getElementById('qText').textContent = q.text;
+    
     suggestionHidden = false;
     document.getElementById('suggestionBox').style.display = 'flex';
-    updateSuggestionDisplay(); updateFlagLink();
+    updateSuggestionDisplay();
+    updateFlagLink();
   }
 
   function updateSuggestionDisplay() {
     const q = questions[currentQuestionIdx];
     if (!q || q.suggestions.length === 0) {
       document.getElementById('suggestionText').innerHTML = '<em>All suggestions flagged. Click question box for a new one.</em>';
-      document.getElementById('vocabUsed').style.display = 'none'; return;
+      document.getElementById('vocabUsed').style.display = 'none';
+      return;
     }
     if (currentSuggestionIdx >= q.suggestions.length) currentSuggestionIdx = 0;
-    document.getElementById('suggestionText').innerHTML = q.suggestions[currentSuggestionIdx];
-    extractAndHighlightVocab(q.suggestions[currentSuggestionIdx]);
+    const suggestion = q.suggestions[currentSuggestionIdx];
+    document.getElementById('suggestionText').innerHTML = suggestion;
+    extractAndHighlightVocab(suggestion);
   }
 
   function updateFlagLink() {
     const link = document.getElementById('flagLink');
     const q = questions[currentQuestionIdx];
-    if (!q || q.suggestions.length === 0) { link.style.display = 'none'; } 
-    else { link.style.display = 'inline-block'; link.textContent = 'flag this suggestion'; link.classList.remove('flagged'); }
+    if (!q || q.suggestions.length === 0) {
+      link.style.display = 'none';
+    } else {
+      link.style.display = 'inline-block';
+      link.textContent = 'flag this suggestion';
+      link.classList.remove('flagged');
+    }
   }
 
   function handleSuggestionClick(event) {
@@ -474,7 +1111,8 @@
           const q = questions[currentQuestionIdx];
           if (!q || q.suggestions.length === 0) return;
           currentSuggestionIdx = (currentSuggestionIdx + 1) % q.suggestions.length;
-          updateSuggestionDisplay(); updateFlagLink();
+          updateSuggestionDisplay();
+          updateFlagLink();
         }
       }, 250);
     }
@@ -484,41 +1122,85 @@
     if (currentQuestionIdx < 0) { alert("Select a question first."); return; }
     const q = questions[currentQuestionIdx];
     if (!q || q.suggestions.length === 0) return;
+    
     const plainSuggestion = q.suggestions[currentSuggestionIdx].replace(/<[^>]*>/g, '');
-    const flag = { id: Date.now(), question: q.text, questionType: q.type, suggestion: plainSuggestion, date: new Date().toLocaleString() };
+    const flag = {
+      id: Date.now(),
+      question: q.text,
+      questionType: q.type,
+      suggestion: plainSuggestion,
+      date: new Date().toLocaleString()
+    };
+    
     const existing = JSON.parse(localStorage.getItem('ieltsFlaggedItems') || '[]');
     existing.push(flag);
     localStorage.setItem('ieltsFlaggedItems', JSON.stringify(existing));
+    
     q.suggestions.splice(currentSuggestionIdx, 1);
     if (currentSuggestionIdx >= q.suggestions.length) currentSuggestionIdx = Math.max(0, q.suggestions.length - 1);
-    updateSuggestionDisplay(); updateFlagLink(); renderFlaggedItems();
+    
+    updateSuggestionDisplay();
+    updateFlagLink();
+    renderFlaggedItems();
+    
     const link = document.getElementById('flagLink');
-    link.textContent = '✓ flagged & removed'; link.classList.add('flagged');
+    link.textContent = '✓ flagged & removed';
+    link.classList.add('flagged');
     setTimeout(updateFlagLink, 1500);
   }
 
   function renderFlaggedItems() {
     const flags = JSON.parse(localStorage.getItem('ieltsFlaggedItems') || '[]');
     const list = document.getElementById('flaggedList');
-    if (flags.length === 0) { list.innerHTML = '<p class="flagged-empty">No items flagged yet.</p>'; return; }
-    list.innerHTML = flags.map(f => `<div class="flagged-item"><div class="flag-question">[${f.questionType}] ${f.question}</div><div class="flag-suggestion">"${f.suggestion}"</div><div class="flag-date">Flagged: ${f.date}</div></div>`).join('');
+    if (flags.length === 0) {
+      list.innerHTML = '<p class="flagged-empty">No items flagged yet.</p>';
+      return;
+    }
+    list.innerHTML = flags.map(f => `
+      <div class="flagged-item">
+        <div class="flag-question">[${f.questionType}] ${f.question}</div>
+        <div class="flag-suggestion">"${f.suggestion}"</div>
+        <div class="flag-date">Flagged: ${f.date}</div>
+      </div>
+    `).join('');
   }
 
-  function clearAllFlags() { if (confirm("Clear all flagged items?")) { localStorage.removeItem('ieltsFlaggedItems'); renderFlaggedItems(); } }
+  function clearAllFlags() {
+    if (confirm("Clear all flagged items?")) {
+      localStorage.removeItem('ieltsFlaggedItems');
+      renderFlaggedItems();
+    }
+  }
+
   function exportFlags() {
     const flags = JSON.parse(localStorage.getItem('ieltsFlaggedItems') || '[]');
     if (flags.length === 0) { alert("No flags to export."); return; }
     let text = "IELTS PARAPHRASING 1 — FLAGGED ITEMS\n============================================\n\n";
-    flags.forEach((f, i) => { text += `FLAG #${i+1} [${f.date}]\nQuestion (${f.questionType}): ${f.question}\nRemoved: "${f.suggestion}"\n--------------------------------------------\n\n`; });
+    flags.forEach((f, i) => {
+      text += `FLAG #${i+1} [${f.date}]\nQuestion (${f.questionType}): ${f.question}\nRemoved: "${f.suggestion}"\n--------------------------------------------\n\n`;
+    });
     const blob = new Blob([text], { type: 'text/plain' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `flagged-${new Date().toISOString().split('T')[0]}.txt`; a.click();
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `flagged-${new Date().toISOString().split('T')[0]}.txt`;
+    a.click();
   }
 
   let timeLeft = 120, timerInterval = null, timerRunning = false;
-  function updateTimerDisplay() { document.getElementById('timerDisplay').textContent = `${Math.floor(timeLeft / 60).toString().padStart(2, '0')}:${(timeLeft % 60).toString().padStart(2, '0')}`; }
+  function updateTimerDisplay() {
+    const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+    const s = (timeLeft % 60).toString().padStart(2, '0');
+    document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+  }
   function toggleTimer() {
     if (timerRunning) { clearInterval(timerInterval); timerRunning = false; } 
-    else { timerRunning = true; timerInterval = setInterval(() => { if (timeLeft > 0) { timeLeft--; updateTimerDisplay(); } else { clearInterval(timerInterval); timerRunning = false; } }, 1000); }
+    else {
+      timerRunning = true;
+      timerInterval = setInterval(() => {
+        if (timeLeft > 0) { timeLeft--; updateTimerDisplay(); }
+        else { clearInterval(timerInterval); timerRunning = false; }
+      }, 1000);
+    }
   }
   function resetTimer() { clearInterval(timerInterval); timerRunning = false; timeLeft = 120; updateTimerDisplay(); }
   function showTimer() { document.getElementById('timerContainer').classList.remove('hidden'); document.getElementById('timerPlaceholder').classList.add('hidden'); }
@@ -531,11 +1213,28 @@
     document.getElementById('part2BankGrid').innerHTML = p2.map((q,i) => `<div class="qb-item"><span class="qb-number">${i+1}.</span> ${q.text}</div>`).join('');
   }
 
-  renderStudents(); updateTimerDisplay(); renderQuestionBanks(); renderFlaggedItems();
+  // Setup clickable synonym tags
+  function setupClickableSynonyms() {
+    const advTags = document.querySelectorAll('.syn-tag.adv');
+    advTags.forEach(tag => {
+      tag.addEventListener('click', () => {
+        tag.classList.toggle('manual-glow');
+      });
+    });
+  }
+
+  renderStudents();
+  updateTimerDisplay();
+  renderQuestionBanks();
+  renderFlaggedItems();
   collapseStudentSection();
   document.getElementById('timerContainer').classList.add('hidden');
   document.getElementById('timerPlaceholder').classList.remove('hidden');
   document.getElementById('roleRotationSection').classList.add('hidden-section');
+  setupClickableSynonyms();
 </script>
+
+</body>
+</html>
 </body>
 </html>
