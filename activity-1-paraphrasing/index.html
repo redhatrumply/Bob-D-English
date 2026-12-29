@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IELTS Speaking: Paraphrasing 1 Synonyms</title>
+<link id="favicon" rel="icon" type="image/png" href="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG">
+<style>
+  :root { --forest-dark: #1a3409; --leaf-green: #2d5a14; --wood-brown: #c17817; --cream: #faf8f3; --syn-highlight: #e8f5e9; --syn-border: #4caf50; }
+  body { zoom: 1.75; font-family: 'Arial', 'Helvetica', sans-serif; line-height: 1.55; color: var(--forest-dark); background-color: var(--cream); margin: 0; padding: 20px; font-size: 21px; }
+  h1, h2, h3, h4 { font-family: 'Arial Black', 'Arial', sans-serif; color: var(--forest-dark); font-weight: 900; }
+  h1 { border-bottom: 3px solid var(--wood-brown); padding-bottom: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 1.8em; }
+  .title-text { text-align: center; flex: 1; }
+  .subtitle { color: var(--leaf-green); font-style: italic; font-size: 1.1em; margin-bottom: 25px; text-align: center; }
+  h2 { border-left: 5px solid var(--wood-brown); padding-left: 12px; margin-top: 25px; color: var(--leaf-green); font-size: 1.5em; }
+  .data-block { background: #ffffff; border: 2px solid var(--leaf-green); border-radius: 8px; padding: 15px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(26, 52, 9, 0.1); }
+  .top-logo { width: 70px; height: 70px; border-radius: 50%; border: 3px solid var(--wood-brown); background: var(--cream); box-shadow: 0 3px 10px rgba(0,0,0,0.2); object-fit: cover; }
+  .union-jack { width: 60px; height: 30px; border: 2px solid var(--wood-brown); border-radius: 3px; background: var(--forest-dark); }
+  .student-section-minimized { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--cream); border: 2px solid var(--leaf-green); border-radius: 6px; margin: 10px 0; cursor: pointer; }
+  .student-section-minimized:hover { background: #e8f5e9; }
+  .student-section-minimized .min-label { font-weight: bold; color: var(--leaf-green); }
+  .student-section-minimized .min-count { background: var(--wood-brown); color: white; padding: 2px 8px; border-radius: 12px; font-size: 0.9em; font-weight: bold; }
+  .student-section-minimized .min-expand { margin-left: auto; color: var(--leaf-green); font-size: 0.85em; font-weight: bold; }
+  .student-count-control { display: flex; align-items: center; gap: 10px; margin: 10px 0; flex-wrap: wrap; }
+  .student-count-control label { font-weight: bold; }
+  .student-count-control select { padding: 6px 10px; border: 2px solid var(--leaf-green); border-radius: 4px; background: var(--cream); font-size: 1em; cursor: pointer; }
+  .student-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+  .student-card { background: var(--cream); border: 2px solid var(--leaf-green); border-radius: 6px; padding: 6px; text-align: center; transition: all 0.15s; }
+  .student-card:hover { background: #e8f5e9; border-color: var(--wood-brown); }
+  .student-name-input { width: 100%; padding: 4px 6px; border: 1px solid var(--leaf-green); border-radius: 4px; background: white; font-family: inherit; font-size: 0.9em; font-weight: bold; text-align: center; box-sizing: border-box; cursor: text; }
+  .student-name-input:focus { outline: 2px solid var(--wood-brown); border-color: var(--wood-brown); background: #fff8e1; }
+  .student-score { background: var(--wood-brown); color: white; border-radius: 50%; width: 24px; height: 24px; line-height: 24px; display: inline-block; font-weight: bold; font-size: 0.85em; margin-top: 4px; cursor: pointer; user-select: none; }
+  .student-score:hover { background: var(--forest-dark); }
+  .role-container { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 10px; }
+  .role-box { background: var(--cream); border: 3px solid var(--wood-brown); border-radius: 8px; padding: 12px; text-align: center; cursor: pointer; }
+  .role-box:hover { background: #fff8e1; border-color: var(--leaf-green); }
+  .role-label { font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; color: var(--wood-brown); font-weight: bold; }
+  .role-name { font-size: 1.6em; font-family: 'Arial Black', 'Arial', sans-serif; font-weight: 900; margin: 6px 0; color: var(--forest-dark); min-height: 45px; }
+  .role-hint { font-size: 0.7em; color: #555; font-style: italic; }
+  .game-box { background: var(--cream); border: 3px dashed var(--leaf-green); border-radius: 8px; padding: 18px; margin-top: 12px; cursor: pointer; min-height: 90px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .game-box:hover { background: #e8f5e9; }
+  .q-tag { background: var(--wood-brown); color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.8em; font-weight: bold; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+  .q-text { font-size: 1.3em; font-weight: 500; color: var(--forest-dark); line-height: 1.4; }
+  .box-hint { font-size: 0.8em; color: #666; margin-top: 8px; font-style: italic; }
+  .suggestion-box { background: var(--forest-dark); color: var(--cream); border: 3px solid var(--wood-brown); }
+  .suggestion-box:hover { background: #244a0f; }
+  .suggestion-box .q-text { color: var(--cream); font-style: italic; font-size: 1.4em; line-height: 1.5; }
+  .suggestion-box .box-hint { color: #aaa; }
+  .vocab-used { background: rgba(76, 175, 80, 0.15); border: 2px solid var(--syn-border); border-radius: 6px; padding: 12px; margin-top: 12px; font-size: 0.95em; }
+  .vocab-used-title { color: #93c5fd; font-weight: bold; margin-bottom: 8px; font-size: 1em; }
+  .vocab-used-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .vocab-chip { background: var(--syn-highlight); color: var(--forest-dark); padding: 4px 10px; border-radius: 12px; font-size: 0.9em; border: 1px solid var(--syn-border); font-weight: 600; }
+  .vocab-chip-base { background: var(--wood-brown); color: white; font-weight: bold; border-color: var(--wood-brown); }
+  .flag-link { display: inline-block; margin-top: 10px; color: #9ca3af; font-size: 0.75em; cursor: pointer; font-style: italic; border-bottom: 1px dotted #9ca3af; }
+  .flag-link:hover { color: #fca5a5; border-bottom-color: #fca5a5; }
+  .flag-link.flagged { color: #86efac; border-bottom-color: #86efac; cursor: default; }
+  .timer-container { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .timer-container.hidden { display: none; }
+  .timer-display { font-size: 1.8em; font-family: 'Arial Black', 'Arial', sans-serif; font-weight: 900; color: var(--forest-dark); background: var(--cream); padding: 6px 16px; border-radius: 8px; border: 2px solid var(--wood-brown); cursor: pointer; min-width: 100px; text-align: center; }
+  .timer-btn { background: var(--leaf-green); color: white; border: none; padding: 6px 10px; border-radius: 4px; cursor: pointer; font-size: 0.85em; font-weight: bold; }
+  .timer-btn:hover { background: var(--forest-dark); }
+  .timer-placeholder { text-align: center; padding: 10px; color: #666; font-style: italic; font-size: 0.9em; cursor: pointer; border: 2px dashed #94a3b8; border-radius: 6px; margin-top: 12px; }
+  .timer-placeholder:hover { background: #e8f5e9; border-color: var(--leaf-green); }
+  .timer-placeholder.hidden { display: none; }
+  .syn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+  .syn-card { background: var(--cream); border: 2px solid var(--leaf-green); border-radius: 8px; padding: 14px; }
+  .syn-card h4 { margin-top: 0; border-bottom: 2px solid var(--leaf-green); padding-bottom: 6px; color: var(--wood-brown); font-size: 1.2em; }
+  .syn-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .syn-tag.base { background: var(--wood-brown); color: white; font-weight: bold; border: 1px solid var(--wood-brown); font-size: 0.95em; padding: 5px 10px; border-radius: 14px; }
+  .syn-tag.adv { background: var(--syn-highlight); color: var(--forest-dark); font-weight: 600; border: 1px solid var(--syn-border); font-size: 0.95em; padding: 5px 10px; border-radius: 14px; }
+  .syn-tag.in-use { box-shadow: 0 0 0 3px #fbbf24, 0 2px 8px rgba(251, 191, 36, 0.5); transform: scale(1.05); }
+  .legend { display: flex; gap: 15px; margin: 10px 0; padding: 10px 14px; background: var(--cream); border: 2px dashed var(--leaf-green); border-radius: 6px; font-size: 0.95em; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .qb-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .qb-item { background: var(--cream); border: 1px solid var(--leaf-green); border-radius: 6px; padding: 10px 14px; font-size: 1em; }
+  .qb-number { color: var(--wood-brown); font-weight: bold; margin-right: 5px; }
+  .bottom-footer { margin-top: 30px; padding-top: 15px; border-top: 3px solid var(--wood-brown); text-align: center; }
+  .qr-container { display: inline-block; margin-bottom: 10px; }
+  .qr-code { width: 110px; height: 110px; border: 3px solid var(--wood-brown); border-radius: 6px; background: white; padding: 5px; }
+  .qr-code:hover { opacity: 0.7; transform: scale(1.05); }
+  .copyright { color: var(--leaf-green); font-size: 0.9em; margin-top: 8px; font-style: italic; }
+  .section-note { background: #e8f5e9; border-left: 4px solid var(--leaf-green); padding: 10px 14px; margin-bottom: 15px; border-radius: 4px; font-size: 1em; }
+  .context-warning { background: #fff3cd; border-left: 4px solid #ffc107; padding: 12px 16px; margin-bottom: 15px; border-radius: 4px; font-size: 0.95em; color: #856404; }
+  .technique-group { background: var(--cream); border-left: 4px solid var(--wood-brown); padding: 14px 20px; margin: 14px 0; border-radius: 4px; }
+  .technique-group h4 { margin: 0 0 8px 0; color: var(--leaf-green); }
+  .technique-group ul { margin: 8px 0 0 0; padding-left: 22px; }
+  .technique-group li { margin-bottom: 8px; }
+  .example-inline { color: var(--leaf-green); font-style: italic; display: block; margin-left: 18px; margin-top: 3px; }
+  .flagged-panel { background: #fef2f2; border: 2px solid #dc2626; border-radius: 8px; padding: 15px; margin-top: 20px; }
+  .flagged-panel h3 { color: #dc2626; margin-top: 0; }
+  .flagged-item { background: white; border-left: 4px solid #dc2626; padding: 10px 14px; margin-bottom: 10px; border-radius: 4px; font-size: 0.9em; }
+  .flagged-item .flag-question { font-weight: bold; margin-bottom: 4px; }
+  .flagged-item .flag-suggestion { font-style: italic; color: #555; margin-bottom: 6px; }
+  .flagged-item .flag-date { color: #94a3b8; font-size: 0.85em; margin-top: 4px; }
+  .flagged-empty { color: #666; font-style: italic; }
+  .clear-flags-btn, .export-flags-btn { color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+  .clear-flags-btn { background: #dc2626; }
+  .export-flags-btn { background: var(--leaf-green); margin-left: 8px; }
+  .homework-task { background: var(--cream); border-left: 4px solid var(--wood-brown); padding: 12px 18px; margin: 12px 0; border-radius: 4px; }
+  .homework-task strong { color: var(--wood-brown); }
+  .homework-task ul { margin: 8px 0 0 0; padding-left: 22px; }
+  .homework-task li { margin-bottom: 6px; }
+  .hidden-section { display: none !important; }
+</style>
+</head>
+<body>
+
+<h1>
+  <svg class="union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+    <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+    <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+    <g clip-path="url(#s)">
+      <path d="M0,0 v30 h60 v-30 z" fill="#1a3409"/>
+      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#faf8f3" stroke-width="6"/>
+      <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#c17817" stroke-width="4"/>
+      <path d="M30,0 v30 M0,15 h60" stroke="#faf8f3" stroke-width="10"/>
+      <path d="M30,0 v30 M0,15 h60" stroke="#c17817" stroke-width="6"/>
+    </g>
+  </svg>
+  <div class="title-text">IELTS Speaking: Paraphrasing 1 — Synonyms</div>
+  <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob D" alt="Teacher Avatar" class="top-logo">
+</h1>
+<p class="subtitle">Elevate lexical resource by replacing common vocabulary with advanced synonyms.</p>
+
+<div class="data-block" id="studentSection">
+  <h2>Section 1: Student Management</h2>
+  <div class="student-section-minimized" id="studentMinimized" onclick="expandStudentSection()">
+    <span class="min-label">Students:</span><span class="min-count" id="minCount">1</span><span class="min-expand">▶ Click to expand</span>
+  </div>
+  <div id="studentExpanded">
+    <p><strong>Instructions:</strong> Click any name box to edit it. Single-click the score circle to add +1. Double-click to subtract -1.</p>
+    <div class="student-count-control">
+      <label for="studentCount">Number of students:</label>
+      <select id="studentCount" onchange="updateStudentCount()" ondblclick="minimizeStudentCount()">
+        <option value="1" selected>1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option>
+        <option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
+      </select>
+    </div>
+    <div class="student-grid" id="studentGrid"></div>
+  </div>
+</div>
+
+<div class="data-block" id="roleRotationSection">
+  <h2>Section 2: Role Rotation</h2>
+  <p><strong>Instructions:</strong> Click <em>Interviewer</em> to advance both roles and swap them. Click <em>Candidate</em> to advance only the candidate.</p>
+  <div class="role-container">
+    <div class="role-box" onclick="advanceInterviewer()"><div class="role-label">Interviewer</div><div class="role-name" id="interviewerName">—</div><div class="role-hint">Click to advance & swap</div></div>
+    <div class="role-box" onclick="advanceCandidate()"><div class="role-label">Candidate</div><div class="role-name" id="candidateName">—</div><div class="role-hint">Click to advance candidate only</div></div>
+  </div>
+</div>
+
+<div class="data-block">
+  <h2>Section 3: Practice</h2>
+  <div class="section-note">Note: The questions in this exercise are exclusively from IELTS Speaking Part 1 and Part 2.</div>
+  <div class="game-box" onclick="randomizeQuestion()">
+    <span class="q-tag" id="qTag">P1</span>
+    <div class="q-text" id="qText">Click to reveal a random question</div>
+    <div class="box-hint">↻ Click to randomize question</div>
+  </div>
+  <div class="game-box suggestion-box" id="suggestionBox" onclick="handleSuggestionClick(event)">
+    <div class="q-text" id="suggestionText">Click to see a suggested answer using advanced synonyms</div>
+    <div class="vocab-used" id="vocabUsed" style="display: none;">
+      <div class="vocab-used-title">📚 Vocabulary Used in This Suggestion:</div>
+      <div class="vocab-used-list" id="vocabUsedList"></div>
+    </div>
+    <a class="flag-link" id="flagLink" onclick="event.stopPropagation(); flagCurrentSuggestion()">flag this suggestion</a>
+    <div class="box-hint" style="margin-top: 10px;">↻ Single-click to cycle | Double-click to hide/show</div>
+    <div class="box-hint" style="margin-top: 6px; color: #93c5fd;">💡 Going through alternate uses of the vocabulary will help you improve your skill.</div>
+  </div>
+  <div class="timer-placeholder" id="timerPlaceholder" ondblclick="showTimer()">⏱ Double-click to show timer</div>
+  <div class="timer-container hidden" id="timerContainer">
+    <div class="timer-display" id="timerDisplay" onclick="toggleTimer()" ondblclick="hideTimer()">02:00</div>
+    <button class="timer-btn" onclick="resetTimer()">Reset</button>
+  </div>
+</div>
+
+<div class="data-block">
+  <h2>Section 4: The Synonym Bank</h2>
+  <div class="context-warning"><strong>⚠️ Context Matters:</strong> Vocabulary usage depends heavily on context. Synonyms must only be used when you are certain they are correct in that specific situation.</div>
+  <p><strong>Words with a yellow glow are currently being used in the suggestion above.</strong></p>
+  <div class="legend">
+    <div class="legend-item"><span class="syn-tag base">brown</span> = common word to replace</div>
+    <div class="legend-item"><span class="syn-tag adv">green</span> = advanced synonym</div>
+    <div class="legend-item"><span class="syn-tag adv in-use">glowing</span> = used now</div>
+  </div>
+  <div class="syn-grid">
+    <div class="syn-card">
+      <h4>Common Verbs</h4>
+      <div class="syn-list">
+        <span class="syn-tag base" data-word="like">like</span><span class="syn-tag adv" data-word="be fond of">be fond of</span><span class="syn-tag adv" data-word="be keen on">be keen on</span><span class="syn-tag adv" data-word="relish">relish</span><span class="syn-tag adv" data-word="appreciate">appreciate</span><span class="syn-tag adv" data-word="adore">adore</span><span class="syn-tag adv" data-word="cherish">cherish</span>
+        <span class="syn-tag base" data-word="want">want</span><span class="syn-tag adv" data-word="desire">desire</span><span class="syn-tag adv" data-word="wish for">wish for</span><span class="syn-tag adv" data-word="aspire to">aspire to</span><span class="syn-tag adv" data-word="yearn for">yearn for</span>
+        <span class="syn-tag base" data-word="think">think</span><span class="syn-tag adv" data-word="reckon">reckon</span><span class="syn-tag adv" data-word="suppose">suppose</span><span class="syn-tag adv" data-word="presume">presume</span><span class="syn-tag adv" data-word="contend">contend</span>
+        <span class="syn-tag base" data-word="say">say</span><span class="syn-tag adv" data-word="state">state</span><span class="syn-tag adv" data-word="mention">mention</span><span class="syn-tag adv" data-word="remark">remark</span><span class="syn-tag adv" data-word="assert">assert</span>
+        <span class="syn-tag base" data-word="go">go</span><span class="syn-tag adv" data-word="proceed">proceed</span><span class="syn-tag adv" data-word="venture">venture</span><span class="syn-tag adv" data-word="commute">commute</span>
+        <span class="syn-tag base" data-word="make">make</span><span class="syn-tag adv" data-word="create">create</span><span class="syn-tag adv" data-word="construct">construct</span><span class="syn-tag adv" data-word="craft">craft</span>
+        <span class="syn-tag base" data-word="get">get</span><span class="syn-tag adv" data-word="acquire">acquire</span><span class="syn-tag adv" data-word="obtain">obtain</span><span class="syn-tag adv" data-word="receive">receive</span>
+        <span class="syn-tag base" data-word="use">use</span><span class="syn-tag adv" data-word="utilize">utilize</span><span class="syn-tag adv" data-word="employ">employ</span><span class="syn-tag adv" data-word="leverage">leverage</span>
+        <span class="syn-tag base" data-word="help">help</span><span class="syn-tag adv" data-word="assist">assist</span><span class="syn-tag adv" data-word="aid">aid</span><span class="syn-tag adv" data-word="facilitate">facilitate</span>
+        <span class="syn-tag base" data-word="give">give</span><span class="syn-tag adv" data-word="provide">provide</span><span class="syn-tag adv" data-word="offer">offer</span><span class="syn-tag adv" data-word="bestow">bestow</span>
+        <span class="syn-tag base" data-word="find">find</span><span class="syn-tag adv" data-word="discover">discover</span><span class="syn-tag adv" data-word="locate">locate</span><span class="syn-tag adv" data-word="uncover">uncover</span>
+        <span class="syn-tag base" data-word="know">know</span><span class="syn-tag adv" data-word="recognize">recognize</span><span class="syn-tag adv" data-word="comprehend">comprehend</span><span class="syn-tag adv" data-word="grasp">grasp</span>
+        <span class="syn-tag base" data-word="see">see</span><span class="syn-tag adv" data-word="observe">observe</span><span class="syn-tag adv" data-word="notice">notice</span><span class="syn-tag adv" data-word="witness">witness</span>
+        <span class="syn-tag base" data-word="start">start</span><span class="syn-tag adv" data-word="commence">commence</span><span class="syn-tag adv" data-word="initiate">initiate</span><span class="syn-tag adv" data-word="launch">launch</span>
+        <span class="syn-tag base" data-word="stop">stop</span><span class="syn-tag adv" data-word="cease">cease</span><span class="syn-tag adv" data-word="halt">halt</span><span class="syn-tag adv" data-word="terminate">terminate</span>
+        <span class="syn-tag base" data-word="change">change</span><span class="syn-tag adv" data-word="alter">alter</span><span class="syn-tag adv" data-word="modify">modify</span><span class="syn-tag adv" data-word="transform">transform</span>
+        <span class="syn-tag base" data-word="try">try</span><span class="syn-tag adv" data-word="attempt">attempt</span><span class="syn-tag adv" data-word="endeavor">endeavor</span><span class="syn-tag adv" data-word="strive">strive</span>
+        <span class="syn-tag base" data-word="live">live</span><span class="syn-tag adv" data-word="reside">reside</span><span class="syn-tag adv" data-word="dwell">dwell</span><span class="syn-tag adv" data-word="inhabit">inhabit</span>
+        <span class="syn-tag base" data-word="study">study</span><span class="syn-tag adv" data-word="examine">examine</span><span class="syn-tag adv" data-word="investigate">investigate</span><span class="syn-tag adv" data-word="explore">explore</span>
+        <span class="syn-tag base" data-word="learn">learn</span><span class="syn-tag adv" data-word="master">master</span><span class="syn-tag adv" data-word="absorb">absorb</span>
+        <span class="syn-tag base" data-word="buy">buy</span><span class="syn-tag adv" data-word="purchase">purchase</span><span class="syn-tag adv" data-word="acquire">acquire</span>
+        <span class="syn-tag base" data-word="improve">improve</span><span class="syn-tag adv" data-word="enhance">enhance</span><span class="syn-tag adv" data-word="refine">refine</span>
+      </div>
+    </div>
+    <div class="syn-card">
+      <h4>Common Adjectives</h4>
+      <div class="syn-list">
+        <span class="syn-tag base" data-word="good">good</span><span class="syn-tag adv" data-word="excellent">excellent</span><span class="syn-tag adv" data-word="superb">superb</span><span class="syn-tag adv" data-word="outstanding">outstanding</span><span class="syn-tag adv" data-word="beneficial">beneficial</span>
+        <span class="syn-tag base" data-word="bad">bad</span><span class="syn-tag adv" data-word="detrimental">detrimental</span><span class="syn-tag adv" data-word="adverse">adverse</span><span class="syn-tag adv" data-word="inferior">inferior</span><span class="syn-tag adv" data-word="harmful">harmful</span>
+        <span class="syn-tag base" data-word="big">big</span><span class="syn-tag adv" data-word="massive">massive</span><span class="syn-tag adv" data-word="substantial">substantial</span><span class="syn-tag adv" data-word="vast">vast</span><span class="syn-tag adv" data-word="enormous">enormous</span>
+        <span class="syn-tag base" data-word="small">small</span><span class="syn-tag adv" data-word="minor">minor</span><span class="syn-tag adv" data-word="negligible">negligible</span><span class="syn-tag adv" data-word="modest">modest</span><span class="syn-tag adv" data-word="trivial">trivial</span>
+        <span class="syn-tag base" data-word="happy">happy</span><span class="syn-tag adv" data-word="elated">elated</span><span class="syn-tag adv" data-word="thrilled">thrilled</span><span class="syn-tag adv" data-word="ecstatic">ecstatic</span><span class="syn-tag adv" data-word="overjoyed">overjoyed</span>
+        <span class="syn-tag base" data-word="sad">sad</span><span class="syn-tag adv" data-word="melancholy">melancholy</span><span class="syn-tag adv" data-word="devastated">devastated</span><span class="syn-tag adv" data-word="despondent">despondent</span><span class="syn-tag adv" data-word="gloomy">gloomy</span>
+        <span class="syn-tag base" data-word="hard">hard</span><span class="syn-tag adv" data-word="challenging">challenging</span><span class="syn-tag adv" data-word="demanding">demanding</span><span class="syn-tag adv" data-word="arduous">arduous</span>
+        <span class="syn-tag base" data-word="easy">easy</span><span class="syn-tag adv" data-word="effortless">effortless</span><span class="syn-tag adv" data-word="straightforward">straightforward</span><span class="syn-tag adv" data-word="manageable">manageable</span>
+        <span class="syn-tag base" data-word="beautiful">beautiful</span><span class="syn-tag adv" data-word="breathtaking">breathtaking</span><span class="syn-tag adv" data-word="picturesque">picturesque</span><span class="syn-tag adv" data-word="stunning">stunning</span><span class="syn-tag adv" data-word="exquisite">exquisite</span>
+        <span class="syn-tag base" data-word="important">important</span><span class="syn-tag adv" data-word="crucial">crucial</span><span class="syn-tag adv" data-word="vital">vital</span><span class="syn-tag adv" data-word="essential">essential</span><span class="syn-tag adv" data-word="paramount">paramount</span>
+        <span class="syn-tag base" data-word="interesting">interesting</span><span class="syn-tag adv" data-word="fascinating">fascinating</span><span class="syn-tag adv" data-word="captivating">captivating</span><span class="syn-tag adv" data-word="intriguing">intriguing</span>
+        <span class="syn-tag base" data-word="new">new</span><span class="syn-tag adv" data-word="modern">modern</span><span class="syn-tag adv" data-word="contemporary">contemporary</span><span class="syn-tag adv" data-word="innovative">innovative</span>
+        <span class="syn-tag base" data-word="old">old</span><span class="syn-tag adv" data-word="ancient">ancient</span><span class="syn-tag adv" data-word="vintage">vintage</span><span class="syn-tag adv" data-word="traditional">traditional</span>
+        <span class="syn-tag base" data-word="fast">fast</span><span class="syn-tag adv" data-word="rapid">rapid</span><span class="syn-tag adv" data-word="swift">swift</span><span class="syn-tag adv" data-word="prompt">prompt</span>
+        <span class="syn-tag base" data-word="expensive">expensive</span><span class="syn-tag adv" data-word="costly">costly</span><span class="syn-tag adv" data-word="pricey">pricey</span><span class="syn-tag adv" data-word="exorbitant">exorbitant</span>
+        <span class="syn-tag base" data-word="cheap">cheap</span><span class="syn-tag adv" data-word="affordable">affordable</span><span class="syn-tag adv" data-word="inexpensive">inexpensive</span><span class="syn-tag adv" data-word="economical">economical</span>
+      </div>
+    </div>
+    <div class="syn-card">
+      <h4>Common Nouns</h4>
+      <div class="syn-list">
+        <span class="syn-tag base" data-word="people">people</span><span class="syn-tag adv" data-word="individuals">individuals</span><span class="syn-tag adv" data-word="citizens">citizens</span><span class="syn-tag adv" data-word="residents">residents</span>
+        <span class="syn-tag base" data-word="place">place</span><span class="syn-tag adv" data-word="location">location</span><span class="syn-tag adv" data-word="destination">destination</span><span class="syn-tag adv" data-word="vicinity">vicinity</span>
+        <span class="syn-tag base" data-word="thing">thing</span><span class="syn-tag adv" data-word="item">item</span><span class="syn-tag adv" data-word="object">object</span><span class="syn-tag adv" data-word="aspect">aspect</span>
+        <span class="syn-tag base" data-word="problem">problem</span><span class="syn-tag adv" data-word="issue">issue</span><span class="syn-tag adv" data-word="dilemma">dilemma</span><span class="syn-tag adv" data-word="obstacle">obstacle</span>
+        <span class="syn-tag base" data-word="idea">idea</span><span class="syn-tag adv" data-word="concept">concept</span><span class="syn-tag adv" data-word="notion">notion</span><span class="syn-tag adv" data-word="perspective">perspective</span>
+        <span class="syn-tag base" data-word="job">job</span><span class="syn-tag adv" data-word="profession">profession</span><span class="syn-tag adv" data-word="occupation">occupation</span><span class="syn-tag adv" data-word="career">career</span>
+        <span class="syn-tag base" data-word="house">house</span><span class="syn-tag adv" data-word="residence">residence</span><span class="syn-tag adv" data-word="dwelling">dwelling</span><span class="syn-tag adv" data-word="accommodation">accommodation</span>
+        <span class="syn-tag base" data-word="food">food</span><span class="syn-tag adv" data-word="cuisine">cuisine</span><span class="syn-tag adv" data-word="sustenance">sustenance</span><span class="syn-tag adv" data-word="diet">diet</span>
+        <span class="syn-tag base" data-word="friend">friend</span><span class="syn-tag adv" data-word="companion">companion</span><span class="syn-tag adv" data-word="acquaintance">acquaintance</span><span class="syn-tag adv" data-word="confidant">confidant</span>
+        <span class="syn-tag base" data-word="family">family</span><span class="syn-tag adv" data-word="relatives">relatives</span><span class="syn-tag adv" data-word="kin">kin</span><span class="syn-tag adv" data-word="household">household</span>
+        <span class="syn-tag base" data-word="book">book</span><span class="syn-tag adv" data-word="publication">publication</span><span class="syn-tag adv" data-word="literary work">literary work</span><span class="syn-tag adv" data-word="volume">volume</span>
+        <span class="syn-tag base" data-word="movie">movie</span><span class="syn-tag adv" data-word="film">film</span><span class="syn-tag adv" data-word="motion picture">motion picture</span>
+        <span class="syn-tag base" data-word="music">music</span><span class="syn-tag adv" data-word="melodies">melodies</span><span class="syn-tag adv" data-word="compositions">compositions</span>
+        <span class="syn-tag base" data-word="weather">weather</span><span class="syn-tag adv" data-word="climate">climate</span><span class="syn-tag adv" data-word="atmospheric conditions">atmospheric conditions</span>
+        <span class="syn-tag base" data-word="time">time</span><span class="syn-tag adv" data-word="period">period</span><span class="syn-tag adv" data-word="moment">moment</span><span class="syn-tag adv" data-word="occasion">occasion</span>
+        <span class="syn-tag base" data-word="way">way</span><span class="syn-tag adv" data-word="method">method</span><span class="syn-tag adv" data-word="approach">approach</span><span class="syn-tag adv" data-word="technique">technique</span>
+        <span class="syn-tag base" data-word="reason">reason</span><span class="syn-tag adv" data-word="justification">justification</span><span class="syn-tag adv" data-word="motive">motive</span><span class="syn-tag adv" data-word="rationale">rationale</span>
+        <span class="syn-tag base" data-word="result">result</span><span class="syn-tag adv" data-word="outcome">outcome</span><span class="syn-tag adv" data-word="consequence">consequence</span>
+        <span class="syn-tag base" data-word="chance">chance</span><span class="syn-tag adv" data-word="opportunity">opportunity</span><span class="syn-tag adv" data-word="prospect">prospect</span>
+      </div>
+    </div>
+    <div class="syn-card">
+      <h4>Adverbs & Connectors</h4>
+      <div class="syn-list">
+        <span class="syn-tag base" data-word="very">very</span><span class="syn-tag adv" data-word="exceedingly">exceedingly</span><span class="syn-tag adv" data-word="immensely">immensely</span><span class="syn-tag adv" data-word="profoundly">profoundly</span><span class="syn-tag adv" data-word="exceptionally">exceptionally</span>
+        <span class="syn-tag base" data-word="really">really</span><span class="syn-tag adv" data-word="genuinely">genuinely</span><span class="syn-tag adv" data-word="truly">truly</span><span class="syn-tag adv" data-word="particularly">particularly</span>
+        <span class="syn-tag base" data-word="also">also</span><span class="syn-tag adv" data-word="furthermore">furthermore</span><span class="syn-tag adv" data-word="moreover">moreover</span><span class="syn-tag adv" data-word="additionally">additionally</span>
+        <span class="syn-tag base" data-word="but">but</span><span class="syn-tag adv" data-word="however">however</span><span class="syn-tag adv" data-word="nevertheless">nevertheless</span><span class="syn-tag adv" data-word="conversely">conversely</span>
+        <span class="syn-tag base" data-word="so">so</span><span class="syn-tag adv" data-word="therefore">therefore</span><span class="syn-tag adv" data-word="consequently">consequently</span><span class="syn-tag adv" data-word="thus">thus</span>
+        <span class="syn-tag base" data-word="because">because</span><span class="syn-tag adv" data-word="since">since</span><span class="syn-tag adv" data-word="given that">given that</span>
+        <span class="syn-tag base" data-word="maybe">maybe</span><span class="syn-tag adv" data-word="perhaps">perhaps</span><span class="syn-tag adv" data-word="possibly">possibly</span><span class="syn-tag adv" data-word="arguably">arguably</span>
+        <span class="syn-tag base" data-word="always">always</span><span class="syn-tag adv" data-word="consistently">consistently</span><span class="syn-tag adv" data-word="invariably">invariably</span><span class="syn-tag adv" data-word="routinely">routinely</span>
+        <span class="syn-tag base" data-word="often">often</span><span class="syn-tag adv" data-word="frequently">frequently</span><span class="syn-tag adv" data-word="regularly">regularly</span>
+        <span class="syn-tag base" data-word="sometimes">sometimes</span><span class="syn-tag adv" data-word="occasionally">occasionally</span><span class="syn-tag adv" data-word="periodically">periodically</span>
+        <span class="syn-tag base" data-word="usually">usually</span><span class="syn-tag adv" data-word="typically">typically</span><span class="syn-tag adv" data-word="generally">generally</span>
+        <span class="syn-tag base" data-word="quickly">quickly</span><span class="syn-tag adv" data-word="rapidly">rapidly</span><span class="syn-tag adv" data-word="swiftly">swiftly</span><span class="syn-tag adv" data-word="promptly">promptly</span>
+        <span class="syn-tag base" data-word="first">first</span><span class="syn-tag adv" data-word="initially">initially</span><span class="syn-tag adv" data-word="primarily">primarily</span>
+        <span class="syn-tag base" data-word="finally">finally</span><span class="syn-tag adv" data-word="ultimately">ultimately</span><span class="syn-tag adv" data-word="lastly">lastly</span>
+        <span class="syn-tag base" data-word="now">now</span><span class="syn-tag adv" data-word="currently">currently</span><span class="syn-tag adv" data-word="nowadays">nowadays</span>
+        <span class="syn-tag base" data-word="before">before</span><span class="syn-tag adv" data-word="previously">previously</span><span class="syn-tag adv" data-word="formerly">formerly</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="data-block">
+  <h2>Section 5: Question Bank</h2>
+  <h3 style="color: var(--leaf-green); font-size: 1.2em;">Part 1 Questions</h3>
+  <div class="qb-grid" id="part1BankGrid"></div>
+  <h3 style="color: var(--leaf-green); font-size: 1.2em; margin-top: 20px;">Part 2 Questions</h3>
+  <div class="qb-grid" id="part2BankGrid"></div>
+</div>
+
+<div class="data-block">
+  <h2>Section 6: Grammar & Techniques Recap</h2>
+  <div class="technique-group">
+    <h4>Introductory Buffers</h4>
+    <ul><li>"So you want to know..."</li><li>"You want me to explain..."</li><li>"You would like me to tell you..."</li><li>"You are asking about..."</li></ul>
+  </div>
+  <div class="technique-group">
+    <h4>Question to Statement Conversion</h4>
+    <ul>
+      <li><strong>Yes/No:</strong> Replace helping verb with "if/whether". <span class="example-inline">Do you like X? → ...if I like X.</span></li>
+      <li><strong>Wh- Questions:</strong> Retain question word, use Subject + Verb order. <span class="example-inline">Where do you live? → ...where I live.</span></li>
+    </ul>
+  </div>
+  <div class="technique-group">
+    <h4>Pronoun Shift</h4>
+    <ul><li>Shift you/your → I/my when restating about yourself. <span class="example-inline">What is your name? → ...what my name is.</span></li></ul>
+  </div>
+</div>
+
+<div class="data-block">
+  <h2>Section 7: Homework</h2>
+  <div class="section-note">After class, check the meanings of the new vocabulary you encountered today.</div>
+  <div class="homework-task"><strong>Task 1: Dictionary Check</strong><ul><li>Choose 5 new synonyms. Look each up in a learner's dictionary. Write the definition in your own words.</li></ul></div>
+  <div class="homework-task"><strong>Task 2: Context Examples</strong><ul><li>For each word, write 2 original sentences using it correctly. Bring them to the next class.</li></ul></div>
+  <div class="homework-task"><strong>Task 3: Collocation Hunt</strong><ul><li>Find 3 authentic examples (news, podcasts, books) of your chosen words. Note which words they appear with.</li></ul></div>
+  <div class="homework-task"><strong>Task 4: Reflection</strong><ul><li>Write an 80-100 word paragraph using at least 5 new synonyms. Check that each fits naturally.</li></ul></div>
+</div>
+
+<div class="data-block">
+  <h2>Section 8: Flagged Items for Review</h2>
+  <p>Items flagged as incorrect or unnatural. Removed from the active pool.</p>
+  <div class="flagged-panel">
+    <h3>🚩 Flagged Suggestions</h3>
+    <div id="flaggedList"><p class="flagged-empty">No items have been flagged yet.</p></div>
+    <button class="export-flags-btn" onclick="exportFlags()">📋 Export Flags</button>
+    <button class="clear-flags-btn" onclick="clearAllFlags()">🗑 Clear All</button>
+  </div>
+</div>
+
+<div class="bottom-footer">
+  <div class="qr-container">
+    <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" title="Line ID: snow.duck" alt="QR Code" class="qr-code">
+  </div>
+  <div class="copyright">For educational purposes only</div>
+</div>
+
+<script>
+  let students = [];
+  for (let i = 0; i < 12; i++) { students.push({ name: `Student ${i+1}`, score: 0 }); }
+  let studentCount = 1;
+  let clickTimers = {};
+
+  function renderStudents() {
+    const grid = document.getElementById('studentGrid');
+    grid.innerHTML = '';
+    if (studentCount === 1) { grid.innerHTML = '<p style="color: #666; font-style: italic; grid-column: 1/-1; font-size: 0.9em;">Solo practice mode — increase student count for group rotation.</p>'; return; }
+    for (let i = 0; i < studentCount; i++) {
+      const card = document.createElement('div'); card.className = 'student-card';
+      const nameInput = document.createElement('input'); nameInput.type = 'text'; nameInput.className = 'student-name-input'; nameInput.value = students[i].name;
+      nameInput.addEventListener('input', (e) => { students[i].name = e.target.value; if (studentCount >= 2) updateRoles(); });
+      const score = document.createElement('div'); score.className = 'student-score'; score.textContent = students[i].score;
+      score.addEventListener('click', () => {
+        if (clickTimers[i]) { clearTimeout(clickTimers[i]); clickTimers[i] = null; students[i].score = Math.max(0, students[i].score - 1); renderStudents(); } 
+        else { clickTimers[i] = setTimeout(() => { students[i].score += 1; clickTimers[i] = null; renderStudents(); }, 250); }
+      });
+      card.appendChild(nameInput); card.appendChild(score); grid.appendChild(card);
+    }
+  }
+
+  function updateStudentCount() {
+    studentCount = parseInt(document.getElementById('studentCount').value);
+    renderStudents();
+    const roleSection = document.getElementById('roleRotationSection');
+    if (studentCount === 1) { roleSection.classList.add('hidden-section'); collapseStudentSection(); } 
+    else { roleSection.classList.remove('hidden-section'); updateRoles(); expandStudentSection(); }
+    updateMinimizedView();
+  }
+
+  function minimizeStudentCount() { document.getElementById('studentCount').value = "1"; updateStudentCount(); }
+  function collapseStudentSection() { document.getElementById('studentExpanded').style.display = 'none'; document.getElementById('studentMinimized').style.display = 'flex'; updateMinimizedView(); }
+  function expandStudentSection() { document.getElementById('studentExpanded').style.display = 'block'; document.getElementById('studentMinimized').style.display = 'none'; }
+  function updateMinimizedView() { document.getElementById('minCount').textContent = studentCount; }
+
+  let interviewerIdx = 0, candidateIdx = 1;
+  function updateRoles() {
+    if (studentCount < 2) return;
+    document.getElementById('interviewerName').textContent = students[interviewerIdx].name || '—';
+    document.getElementById('candidateName').textContent = students[candidateIdx].name || '—';
+  }
+  function advanceInterviewer() {
+    if (studentCount < 2) return;
+    let nextInterviewer = candidateIdx;
+    let nextCandidate = (candidateIdx + 1) % studentCount;
+    if (nextCandidate === nextInterviewer) nextCandidate = (nextCandidate + 1) % studentCount;
+    interviewerIdx = nextInterviewer; candidateIdx = nextCandidate;
+    updateRoles(); randomizeQuestion();
+  }
+  function advanceCandidate() {
+    if (studentCount < 2) return;
+    let nextCandidate = (candidateIdx + 1) % studentCount;
+    while (nextCandidate === interviewerIdx) nextCandidate = (nextCandidate + 1) % studentCount;
+    candidateIdx = nextCandidate; updateRoles();
+  }
+
+  const questions = [
+    { type: "P1", text: "Do you like reading books?", suggestions: ["I am quite <strong>fond of</strong> <strong>perusing</strong> <strong>literature</strong> in my spare time.", "I absolutely <strong>relish</strong> the <strong>opportunity</strong> to <strong>devour novels</strong>.", "I am <strong>keen on</strong> <strong>exploring written works</strong>, particularly historical fiction.", "I <strong>cherish</strong> the experience of <strong>perusing</strong> a good <strong>publication</strong>.", "I <strong>adore</strong> <strong>immersing myself</strong> in <strong>captivating literary works</strong>."] },
+    { type: "P1", text: "What is your favorite food?", suggestions: ["My <strong>preferred cuisine</strong> is definitely authentic Italian pasta.", "I have a <strong>profound appreciation</strong> for spicy Thai <strong>culinary delights</strong>.", "I <strong>relish</strong> home-cooked seafood <strong>dishes</strong> above all others.", "I <strong>cherish</strong> traditional <strong>culinary</strong> experiences from my homeland.", "I am particularly <strong>keen on</strong> <strong>exquisite</strong> Mediterranean <strong>cuisine</strong>."] },
+    { type: "P1", text: "Where do you live?", suggestions: ["I currently <strong>reside</strong> in a bustling metropolitan <strong>vicinity</strong>.", "I <strong>make my home</strong> in the quiet suburbs.", "I am currently <strong>based</strong> in a charming coastal town.", "I <strong>dwell</strong> in a vibrant urban <strong>location</strong>.", "I <strong>inhabit</strong> a peaceful residential <strong>setting</strong>."] },
+    { type: "P1", text: "Do you have any hobbies?", suggestions: ["I <strong>engage in</strong> several <strong>pastimes</strong>, mainly photography.", "I <strong>pursue</strong> various <strong>leisure activities</strong>, such as playing the guitar.", "I am quite <strong>passionate about</strong> hiking and nature walks.", "I <strong>dedicate</strong> my free time to <strong>exploring</strong> creative writing.", "I <strong>participate in</strong> <strong>leisure</strong> activities like cycling and swimming."] },
+    { type: "P1", text: "Do you like travelling?", suggestions: ["I am <strong>passionate about</strong> <strong>exploring new destinations</strong>.", "I <strong>relish</strong> the <strong>opportunity</strong> to <strong>travel</strong> abroad.", "I <strong>adore</strong> <strong>visiting foreign countries</strong> and experiencing different cultures.", "I have a <strong>profound desire</strong> to <strong>venture</strong> to new countries.", "I am <strong>keen on</strong> <strong>exploring</strong> distant <strong>locations</strong>."] },
+    { type: "P1", text: "What is your favorite season?", suggestions: ["I have a <strong>profound preference</strong> for autumn.", "I <strong>favour</strong> the crisp, cool <strong>climate</strong> of winter.", "I <strong>hold</strong> the spring blooms in the highest <strong>regard</strong>.", "I am particularly <strong>fond of</strong> the mild <strong>meteorological conditions</strong> of spring.", "I <strong>relish</strong> the vibrant <strong>atmospheric conditions</strong> of autumn."] },
+    { type: "P1", text: "Do you prefer mornings or nights?", suggestions: ["I am more <strong>inclined towards</strong> <strong>the dawn</strong> rather than <strong>the dusk</strong>.", "I have a strong <strong>penchant</strong> for the quiet of the night.", "I <strong>favour</strong> the <strong>early hours</strong> for deep thought.", "I <strong>lean towards</strong> the <strong>late hours</strong> as they are more <strong>conducive</strong> to productivity.", "I <strong>relish</strong> the tranquility of the morning <strong>period</strong>."] },
+    { type: "P1", text: "Do you like music?", suggestions: ["I am an <strong>aficionado of melodies</strong>, particularly classical <strong>compositions</strong>.", "I <strong>relish</strong> jazz and blues <strong>audio tracks</strong>.", "I have a <strong>profound appreciation</strong> for indie rock <strong>musical genres</strong>.", "I <strong>adore</strong> <strong>immersing myself</strong> in captivating <strong>melodies</strong>.", "I am <strong>keen on</strong> <strong>exploring</strong> diverse <strong>compositions</strong> from around the world."] },
+    { type: "P1", text: "Do you enjoy cooking?", suggestions: ["I <strong>relish</strong> the <strong>culinary arts</strong> and experimenting with spices.", "I take great <strong>delight</strong> in <strong>crafting</strong> complex recipes.", "I am <strong>passionate about</strong> <strong>culinary endeavors</strong> like baking.", "I <strong>find pleasure in</strong> <strong>preparing meals</strong> for my <strong>household</strong>.", "I <strong>adore</strong> <strong>whipping up dishes</strong> that are both <strong>beneficial</strong> and delicious."] },
+    { type: "P1", text: "Do you have any pets?", suggestions: ["I <strong>share my home</strong> with a golden retriever, a wonderful <strong>companion animal</strong>.", "I <strong>care for</strong> two rescue cats, my beloved <strong>domesticated animals</strong>.", "I am the proud <strong>owner of</strong> a parrot, a fascinating <strong>creature</strong>.", "I <strong>keep</strong> a rabbit as a <strong>companion</strong> in my <strong>residence</strong>.", "I <strong>possess</strong> a turtle, which is a low-maintenance <strong>pet</strong>."] },
+    { type: "P2", text: "Describe a place you visited.", suggestions: ["I would like to <strong>recount</strong> my experience at a <strong>breathtaking</strong> coastal <strong>destination</strong> I <strong>explored</strong>.", "I will <strong>elaborate on</strong> a <strong>picturesque</strong> <strong>location</strong> I recently <strong>toured</strong>.", "I would like to <strong>depict</strong> a <strong>stunning</strong> <strong>setting</strong> I have <strong>traveled to</strong>.", "I will <strong>recall</strong> my <strong>unforgettable</strong> visit to a <strong>magnificent</strong> <strong>venue</strong>.", "I would like to <strong>discuss</strong> an <strong>exquisite</strong> <strong>spot</strong> I had the <strong>opportunity</strong> to <strong>venture</strong> to."] },
+    { type: "P2", text: "Describe a person you admire.", suggestions: ["I would like to <strong>characterize</strong> an <strong>individual</strong> I <strong>hold in high esteem</strong>.", "I will <strong>portray</strong> a <strong>renowned figure</strong> I <strong>look up to</strong>.", "I would like to <strong>elaborate on</strong> an <strong>exceptional</strong> <strong>personality</strong> I <strong>revere</strong>.", "I will <strong>discuss</strong> a <strong>prominent</strong> <strong>figure</strong> who <strong>inspires</strong> me greatly.", "I would like to <strong>detail</strong> the qualities of a <strong>vital</strong> <strong>mentor</strong> I <strong>cherish</strong>."] },
+    { type: "P2", text: "Describe a time you were happy.", suggestions: ["I would like to <strong>recollect</strong> an <strong>occasion</strong> when I felt <strong>elated</strong>.", "I will <strong>recall</strong> a <strong>moment</strong> when I was <strong>overjoyed</strong>.", "I would like to <strong>recount</strong> an <strong>instance</strong> where I was <strong>thrilled</strong>.", "I will <strong>reminisce about</strong> a <strong>period</strong> of <strong>profound</strong> <strong>contentment</strong>.", "I would like to <strong>discuss</strong> an <strong>event</strong> that brought me <strong>immense</strong> <strong>joy</strong>."] },
+    { type: "P2", text: "Describe a skill you learned.", suggestions: ["I would like to <strong>detail</strong> a <strong>valuable</strong> <strong>aptitude</strong> I have <strong>acquired</strong>.", "I will <strong>discuss</strong> a <strong>complex</strong> <strong>capability</strong> I <strong>dedicated</strong> time to <strong>mastering</strong>.", "I would like to <strong>recount</strong> the process of <strong>cultivating</strong> a new <strong>proficiency</strong>.", "I will <strong>explain</strong> a <strong>beneficial</strong> <strong>talent</strong> I have <strong>developed</strong>.", "I would like to <strong>describe</strong> a <strong>vital</strong> <strong>technique</strong> I successfully <strong>attained</strong>."] },
+    { type: "P2", text: "Describe a beautiful view.", suggestions: ["I would like to <strong>depict</strong> a <strong>breathtaking panorama</strong> I <strong>witnessed</strong>.", "I will <strong>elaborate on</strong> a <strong>mesmerizing vista</strong> that left me in <strong>awe</strong>.", "I would like to <strong>recount</strong> a <strong>magnificent spectacle</strong> of nature.", "I will <strong>characterize</strong> <strong>picturesque scenery</strong> that was truly <strong>exquisite</strong>.", "I would like to <strong>recall</strong> my <strong>observation</strong> of a <strong>stunning</strong> <strong>landscape</strong>."] },
+    { type: "P2", text: "Describe a time you helped someone.", suggestions: ["I would like to <strong>recount</strong> a time I <strong>provided crucial aid</strong> to a stranger.", "I will <strong>elaborate on</strong> a <strong>moment</strong> I <strong>offered a helping hand</strong>.", "I would like to <strong>recall</strong> when I <strong>stepped in to assist</strong> a colleague.", "I will <strong>discuss</strong> an <strong>occasion</strong> where I <strong>facilitated</strong> a solution for a friend.", "I would like to <strong>describe</strong> an <strong>instance</strong> where I <strong>supported</strong> someone in <strong>need</strong>."] }
+  ];
+
+  let currentQuestionIdx = -1, currentSuggestionIdx = 0, suggestionHidden = false;
+  function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+
+  function extractAndHighlightVocab(suggestion) {
+    const plainText = suggestion.replace(/<[^>]*>/g, '').toLowerCase();
+    const allTags = document.querySelectorAll('.syn-tag[data-word]');
+    allTags.forEach(tag => tag.classList.remove('in-use'));
+    const usedWords = [];
+    allTags.forEach(tag => {
+      const word = tag.getAttribute('data-word').toLowerCase();
+      if (new RegExp('\\b' + escapeRegExp(word) + '\\b', 'i').test(plainText)) {
+        tag.classList.add('in-use');
+        usedWords.push({ word: tag.getAttribute('data-word'), isBase: tag.classList.contains('base') });
+      }
+    });
+    const vocabUsedDiv = document.getElementById('vocabUsed');
+    const vocabListDiv = document.getElementById('vocabUsedList');
+    if (usedWords.length > 0) {
+      vocabUsedDiv.style.display = 'block';
+      vocabListDiv.innerHTML = usedWords.map(w => `<span class="vocab-chip ${w.isBase ? 'vocab-chip-base' : ''}">${w.word}</span>`).join('');
+    } else { vocabUsedDiv.style.display = 'none'; }
+  }
+
+  function randomizeQuestion() {
+    let newIdx;
+    do { newIdx = Math.floor(Math.random() * questions.length); } while (newIdx === currentQuestionIdx && questions.length > 1);
+    currentQuestionIdx = newIdx; currentSuggestionIdx = 0;
+    const q = questions[currentQuestionIdx];
+    document.getElementById('qTag').textContent = q.type;
+    document.getElementById('qText').textContent = q.text;
+    suggestionHidden = false;
+    document.getElementById('suggestionBox').style.display = 'flex';
+    updateSuggestionDisplay(); updateFlagLink();
+  }
+
+  function updateSuggestionDisplay() {
+    const q = questions[currentQuestionIdx];
+    if (!q || q.suggestions.length === 0) {
+      document.getElementById('suggestionText').innerHTML = '<em>All suggestions flagged. Click question box for a new one.</em>';
+      document.getElementById('vocabUsed').style.display = 'none'; return;
+    }
+    if (currentSuggestionIdx >= q.suggestions.length) currentSuggestionIdx = 0;
+    document.getElementById('suggestionText').innerHTML = q.suggestions[currentSuggestionIdx];
+    extractAndHighlightVocab(q.suggestions[currentSuggestionIdx]);
+  }
+
+  function updateFlagLink() {
+    const link = document.getElementById('flagLink');
+    const q = questions[currentQuestionIdx];
+    if (!q || q.suggestions.length === 0) { link.style.display = 'none'; } 
+    else { link.style.display = 'inline-block'; link.textContent = 'flag this suggestion'; link.classList.remove('flagged'); }
+  }
+
+  function handleSuggestionClick(event) {
+    if (currentQuestionIdx < 0) { randomizeQuestion(); return; }
+    if (event.detail === 2) {
+      suggestionHidden = !suggestionHidden;
+      document.getElementById('suggestionBox').style.display = suggestionHidden ? 'none' : 'flex';
+    } else if (event.detail === 1 && !suggestionHidden) {
+      setTimeout(() => {
+        if (event.detail === 1) {
+          const q = questions[currentQuestionIdx];
+          if (!q || q.suggestions.length === 0) return;
+          currentSuggestionIdx = (currentSuggestionIdx + 1) % q.suggestions.length;
+          updateSuggestionDisplay(); updateFlagLink();
+        }
+      }, 250);
+    }
+  }
+
+  function flagCurrentSuggestion() {
+    if (currentQuestionIdx < 0) { alert("Select a question first."); return; }
+    const q = questions[currentQuestionIdx];
+    if (!q || q.suggestions.length === 0) return;
+    const plainSuggestion = q.suggestions[currentSuggestionIdx].replace(/<[^>]*>/g, '');
+    const flag = { id: Date.now(), question: q.text, questionType: q.type, suggestion: plainSuggestion, date: new Date().toLocaleString() };
+    const existing = JSON.parse(localStorage.getItem('ieltsFlaggedItems') || '[]');
+    existing.push(flag);
+    localStorage.setItem('ieltsFlaggedItems', JSON.stringify(existing));
+    q.suggestions.splice(currentSuggestionIdx, 1);
+    if (currentSuggestionIdx >= q.suggestions.length) currentSuggestionIdx = Math.max(0, q.suggestions.length - 1);
+    updateSuggestionDisplay(); updateFlagLink(); renderFlaggedItems();
+    const link = document.getElementById('flagLink');
+    link.textContent = '✓ flagged & removed'; link.classList.add('flagged');
+    setTimeout(updateFlagLink, 1500);
+  }
+
+  function renderFlaggedItems() {
+    const flags = JSON.parse(localStorage.getItem('ieltsFlaggedItems') || '[]');
+    const list = document.getElementById('flaggedList');
+    if (flags.length === 0) { list.innerHTML = '<p class="flagged-empty">No items flagged yet.</p>'; return; }
+    list.innerHTML = flags.map(f => `<div class="flagged-item"><div class="flag-question">[${f.questionType}] ${f.question}</div><div class="flag-suggestion">"${f.suggestion}"</div><div class="flag-date">Flagged: ${f.date}</div></div>`).join('');
+  }
+
+  function clearAllFlags() { if (confirm("Clear all flagged items?")) { localStorage.removeItem('ieltsFlaggedItems'); renderFlaggedItems(); } }
+  function exportFlags() {
+    const flags = JSON.parse(localStorage.getItem('ieltsFlaggedItems') || '[]');
+    if (flags.length === 0) { alert("No flags to export."); return; }
+    let text = "IELTS PARAPHRASING 1 — FLAGGED ITEMS\n============================================\n\n";
+    flags.forEach((f, i) => { text += `FLAG #${i+1} [${f.date}]\nQuestion (${f.questionType}): ${f.question}\nRemoved: "${f.suggestion}"\n--------------------------------------------\n\n`; });
+    const blob = new Blob([text], { type: 'text/plain' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `flagged-${new Date().toISOString().split('T')[0]}.txt`; a.click();
+  }
+
+  let timeLeft = 120, timerInterval = null, timerRunning = false;
+  function updateTimerDisplay() { document.getElementById('timerDisplay').textContent = `${Math.floor(timeLeft / 60).toString().padStart(2, '0')}:${(timeLeft % 60).toString().padStart(2, '0')}`; }
+  function toggleTimer() {
+    if (timerRunning) { clearInterval(timerInterval); timerRunning = false; } 
+    else { timerRunning = true; timerInterval = setInterval(() => { if (timeLeft > 0) { timeLeft--; updateTimerDisplay(); } else { clearInterval(timerInterval); timerRunning = false; } }, 1000); }
+  }
+  function resetTimer() { clearInterval(timerInterval); timerRunning = false; timeLeft = 120; updateTimerDisplay(); }
+  function showTimer() { document.getElementById('timerContainer').classList.remove('hidden'); document.getElementById('timerPlaceholder').classList.add('hidden'); }
+  function hideTimer() { document.getElementById('timerContainer').classList.add('hidden'); document.getElementById('timerPlaceholder').classList.remove('hidden'); }
+
+  function renderQuestionBanks() {
+    const p1 = questions.filter(q => q.type === "P1");
+    const p2 = questions.filter(q => q.type === "P2");
+    document.getElementById('part1BankGrid').innerHTML = p1.map((q,i) => `<div class="qb-item"><span class="qb-number">${i+1}.</span> ${q.text}</div>`).join('');
+    document.getElementById('part2BankGrid').innerHTML = p2.map((q,i) => `<div class="qb-item"><span class="qb-number">${i+1}.</span> ${q.text}</div>`).join('');
+  }
+
+  renderStudents(); updateTimerDisplay(); renderQuestionBanks(); renderFlaggedItems();
+  collapseStudentSection();
+  document.getElementById('timerContainer').classList.add('hidden');
+  document.getElementById('timerPlaceholder').classList.remove('hidden');
+  document.getElementById('roleRotationSection').classList.add('hidden-section');
+</script>
+</body>
+</html>
