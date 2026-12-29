@@ -117,6 +117,17 @@
     border-color: var(--wood-brown);
   }
 
+  .filter-btn.parent-category {
+    border-color: var(--wood-brown);
+    font-weight: 900;
+  }
+
+  .filter-btn.sub-category {
+    font-size: 0.6em;
+    padding: 2px 8px;
+    border-style: dashed;
+  }
+
   .activity-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
@@ -347,11 +358,12 @@
 
 <div class="filter-bar" id="filterBar">
   <button class="filter-btn active" data-category="all">All</button>
-  <button class="filter-btn" data-category="ielts-speaking">IELTS Speaking</button>
-  <button class="filter-btn" data-category="ielts-listening">IELTS Listening</button>
-  <button class="filter-btn" data-category="ielts-reading">IELTS Reading</button>
-  <button class="filter-btn" data-category="ielts-writing">IELTS Writing</button>
-  <button class="filter-btn" data-category="ielts-misc">IELTS Misc</button>
+  <button class="filter-btn parent-category" data-category="ielts">IELTS</button>
+  <button class="filter-btn sub-category" data-category="ielts-speaking">Speaking</button>
+  <button class="filter-btn sub-category" data-category="ielts-listening">Listening</button>
+  <button class="filter-btn sub-category" data-category="ielts-reading">Reading</button>
+  <button class="filter-btn sub-category" data-category="ielts-writing">Writing</button>
+  <button class="filter-btn sub-category" data-category="ielts-misc">IELTS Misc</button>
   <button class="filter-btn" data-category="general">General English</button>
   <button class="filter-btn" data-category="business">Business English</button>
   <button class="filter-btn" data-category="testprep">Test Prep</button>
@@ -434,10 +446,24 @@
 
         const category = btn.dataset.category;
         const cards = document.querySelectorAll('.activity-card');
+        
         cards.forEach(card => {
-          if (category === 'all' || card.dataset.category === category) {
+          const cardCategory = card.dataset.category;
+          
+          // If "all" is selected, show everything
+          if (category === 'all') {
             card.classList.remove('hidden');
-          } else {
+          }
+          // If "ielts" parent category is selected, show all ielts-* categories
+          else if (category === 'ielts' && cardCategory.startsWith('ielts-')) {
+            card.classList.remove('hidden');
+          }
+          // If a specific category is selected, show only exact matches
+          else if (category === cardCategory) {
+            card.classList.remove('hidden');
+          }
+          // Otherwise hide
+          else {
             card.classList.add('hidden');
           }
         });
