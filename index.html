@@ -16,8 +16,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   html, body {
-    height: 100vh;
-    overflow: hidden;
+    min-height: 100vh;
     font-family: 'Arial', 'Helvetica', sans-serif;
     background-color: var(--cream);
     color: var(--forest-dark);
@@ -200,6 +199,7 @@
     margin-top: 8px;
     flex-shrink: 0;
     gap: 10px;
+    flex-wrap: wrap;
   }
 
   .qr-section {
@@ -384,11 +384,6 @@
 <div class="toast" id="toast">✓ Link copied!</div>
 
 <script>
-  // ============================================================
-  // 🎯 ADD YOUR ACTIVITIES HERE
-  // To add a new activity, just add a new line to this array.
-  // The landing page updates automatically!
-  // ============================================================
   const ACTIVITIES = [
     {
       name: "Paraphrasing 1: Synonyms",
@@ -396,19 +391,7 @@
       folder: "activity-1-paraphrasing",
       icon: "🎤"
     },
-    // 👇 ADD NEW ACTIVITIES BELOW 👇
-    // {
-    //   name: "My New Activity",
-    //   category: "ielts",          // options: ielts | general | business | testprep | misc
-    //   folder: "activity-2-name", // the folder name on GitHub
-    //   icon: "📚"                 // any emoji
-    // },
   ];
-
-  // ============================================================
-  // The rest of the code renders everything automatically.
-  // You don't need to touch anything below this line.
-  // ============================================================
 
   const CATEGORY_LABELS = {
     ielts: "IELTS",
@@ -473,7 +456,6 @@
     });
   }
 
-  // Initialize
   renderActivities();
   setupFilters();
   setupShareButtons();
