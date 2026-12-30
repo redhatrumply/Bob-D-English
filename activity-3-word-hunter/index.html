@@ -371,15 +371,23 @@
     cursor: pointer;
     text-transform: uppercase;
     user-select: none;
+    transition: all 0.2s;
   }
 
-  .key:hover { background: var(--cream-dark); border-color: var(--forest-mid); }
-  .key:active { background: var(--wood-light); color: var(--cream); }
+  .key:hover:not(.absent) { background: var(--cream-dark); border-color: var(--forest-mid); }
+  .key:active:not(.absent) { background: var(--wood-light); color: var(--cream); }
 
   .key.wide { flex: 1.5; font-size: 0.9em; }
   .key.correct { background: var(--correct); border-color: var(--correct); color: var(--cream); }
   .key.present { background: var(--present); border-color: var(--present); color: var(--cream); }
-  .key.absent { background: var(--absent); border-color: var(--absent); color: var(--cream); opacity: 0.7; }
+  .key.absent { 
+    background: var(--absent); 
+    border-color: var(--absent); 
+    color: var(--cream); 
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
 
   /* ===== CONTROLS ===== */
   .controls {
@@ -839,16 +847,23 @@
     if (gameOver) return;
     if (key === '⌫' || key === 'BACKSPACE') deleteLetter();
     else if (key === 'ENTER') submitGuess();
-    else if (/^[A-Z]$/.test(key)) addLetter(key);
+    else if (/^[A-Z]$/.test(key)) {
+      // Check if letter is already marked as absent
+      if (keyStatus[key] === 'absent') {
+        showToast('Letter already eliminated!');
+        return;
+      }
+      addLetter(key);
+    }
   }
 
   function handleKeyPress(e) {
     if (!document.getElementById('startScreen').classList.contains('hidden')) return;
     if (document.getElementById('helpOverlay').classList.contains('visible')) return;
     const key = e.key.toUpperCase();
-    if (key === 'ENTER') handleKey('ENTER');
-    else if (key === 'BACKSPACE') handleKey('⌫');
-    else if (/^[A-Z]$/.test(key)) handleKey(key);
+    if (key === 'ENTER' || key === 'BACKSPACE' || /^[A-Z]$/.test(key)) {
+      handleKey(key);
+    }
   }
 
   function addLetter(letter) {
