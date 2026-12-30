@@ -465,6 +465,7 @@
     <div class="player-info">
       <span>Hunter: <strong id="currentPlayer">—</strong></span>
       <span>Wins: <strong id="playerWins">0</strong></span>
+      <span>Games: <strong id="playerGames">0</strong></span>
     </div>
     <div class="status" id="status">Attempt 1 of 5 — Type a letter</div>
     <div class="grid" id="grid"></div>
@@ -473,6 +474,7 @@
       <button class="ctrl-btn" id="enterBtn" onclick="submitGuess()" disabled>Enter ↵</button>
       <button class="ctrl-btn" onclick="deleteLetter()">⌫ Delete</button>
       <button class="ctrl-btn" onclick="newGame()">🔄 New</button>
+      <button class="ctrl-btn" id="menuBtn" onclick="backToMenu()" style="display: none;">📋 Menu</button>
     </div>
   </div>
 </div>
@@ -543,8 +545,14 @@
     document.getElementById('startScreen').classList.add('hidden');
     document.getElementById('gameArea').classList.remove('hidden');
     document.getElementById('currentPlayer').textContent = playerName;
-    document.getElementById('playerWins').textContent = getPlayerStats(playerName).wins;
+    updatePlayerStats();
     newGame();
+  }
+
+  function updatePlayerStats() {
+    const stats = getPlayerStats(playerName);
+    document.getElementById('playerWins').textContent = stats.wins;
+    document.getElementById('playerGames').textContent = stats.games;
   }
 
   function newGame() {
@@ -558,6 +566,7 @@
     updateStatus(`Attempt 1 of ${MAX_ATTEMPTS} — Type a letter`);
     document.getElementById('status').className = 'status';
     document.getElementById('enterBtn').disabled = true;
+    document.getElementById('menuBtn').style.display = 'none';
     highlightCurrentRow();
   }
 
@@ -668,6 +677,7 @@
         gameOver = true;
         updateStatus('🎉 YOU WIN! 🎉', 'win');
         recordWin(playerName);
+        document.getElementById('menuBtn').style.display = 'block';
         return;
       }
       currentRow++;
@@ -675,6 +685,8 @@
       if (currentRow >= MAX_ATTEMPTS) {
         gameOver = true;
         updateStatus(`The word was: ${targetWord}`, 'lose');
+        recordGame(playerName);
+        document.getElementById('menuBtn').style.display = 'block';
       } else {
         highlightCurrentRow();
         updateStatus(`Attempt ${currentRow + 1} of ${MAX_ATTEMPTS} — Type a letter`);
@@ -735,6 +747,7 @@
     setTimeout(() => toast.classList.remove('show'), 2000);
   }
 
+  // ===== HIGH SCORES =====
   function getPlayerStats(name) {
     const allScores = JSON.parse(localStorage.getItem('wordHunterScores') || '{}');
     return allScores[name] || { wins: 0, games: 0 };
@@ -746,8 +759,16 @@
     allScores[name].wins++;
     allScores[name].games++;
     localStorage.setItem('wordHunterScores', JSON.stringify(allScores));
-    document.getElementById('playerWins').textContent = allScores[name].wins;
+    updatePlayerStats();
     loadHighScores();
+  }
+
+  function recordGame(name) {
+    const allScores = JSON.parse(localStorage.getItem('wordHunterScores') || '{}');
+    if (!allScores[name]) allScores[name] = { wins: 0, games: 0 };
+    allScores[name].games++;
+    localStorage.setItem('wordHunterScores', JSON.stringify(allScores));
+    updatePlayerStats();
   }
 
   function loadHighScores() {
@@ -765,6 +786,12 @@
       sorted.map(([name, stats]) => 
         `<li><span class="score-name">${name}</span><span class="score-value">${stats.wins} win${stats.wins !== 1 ? 's' : ''}</span></li>`
       ).join('') + '</ul>';
+  }
+
+  function backToMenu() {
+    document.getElementById('gameArea').classList.add('hidden');
+    document.getElementById('startScreen').classList.remove('hidden');
+    loadHighScores();
   }
 
   function setupShareButtons() {
