@@ -521,7 +521,7 @@
     <a href="../" class="back-btn" title="Back to Landing Page">← back</a>
   </div>
   <div class="title-text">IELTS Speaking: Paraphrasing 1 — Synonyms</div>
-  <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob D" alt="Teacher Avatar" class="top-logo">
+  <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob English" alt="Teacher Bob English" class="top-logo">
 </h1>
 
 <p class="subtitle">Elevate lexical resource by replacing common vocabulary with advanced synonyms.</p>
@@ -1041,12 +1041,15 @@
     allTags.forEach(tag => tag.classList.remove('in-use'));
     
     const usedWords = [];
+    const seenWords = new Set();
+    
     allTags.forEach(tag => {
-      const word = tag.getAttribute('data-group').toLowerCase();
+      const word = tag.textContent.trim().toLowerCase();
       const regex = new RegExp('\\b' + escapeRegExp(word) + '\\b', 'i');
-      if (regex.test(plainText)) {
+      if (regex.test(plainText) && !seenWords.has(word)) {
         tag.classList.add('in-use');
-        usedWords.push({ word: tag.getAttribute('data-group'), isBase: tag.classList.contains('base') });
+        usedWords.push({ word: tag.textContent.trim(), isBase: tag.classList.contains('base') });
+        seenWords.add(word);
       }
     });
     
@@ -1247,7 +1250,5 @@
   setupClickableSynonyms();
 </script>
 
-</body>
-</html>
 </body>
 </html>
