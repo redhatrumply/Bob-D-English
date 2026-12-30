@@ -1,1 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Word Hunter - Vocabulary Game</title>
+<link id="favicon" rel="icon" type="image/png" href="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG">
+<style>
+  :root {
+    --forest-dark: #1a3409;
+    --forest-mid: #2d5a14;
+    --forest-light: #4a7c2a;
+    --wood-mid: #8b5a2b;
+    --wood-light: #c17817;
+    --cream: #faf8f3;
+    --cream-dark: #e8e4d8;
+    --parchment: #f4e8d0;
+    --ink-dark: #2c1810;
+    --correct: #4a7c2a;
+    --present: #c17817;
+    --absent: #8b7355;
+  }
 
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    background: linear-gradient(180deg, #e8e4d8 0%, #d4c8a8 100%);
+    color: var(--ink-dark);
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 16px;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--parchment);
+    border: 3px solid var(--wood-mid);
+    border-radius: 8px;
+    padding: 8px 16px;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .header-union-jack {
+    width: 50px;
+    height: 25px;
+    border: 2px solid var(--wood-mid);
+    border-radius: 3px;
+  }
+
+  .back-btn {
+    background: transparent;
+    color: var(--forest-mid);
+    border: none;
+    font-family: 'Arial', sans-serif;
+    font-size: 0.5em;
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--forest-mid);
+    line-height: 1;
+  }
+
+  .title-area { flex: 1; text-align: center; }
+  .title-area h1 { font-size: 1.5em; color: var(--forest-dark); letter-spacing: 2px; }
+  .title-area .subtitle { color: var(--wood-mid); font-style: italic; font-size: 0.8em; }
+
+  .top-logo {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    border: 3px solid var(--wood-mid);
+    background: var(--cream);
+    object-fit: cover;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* ===== START SCREEN ===== */
+  .start-screen {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .start-screen.hidden { display: none; }
+
+  .start-title { font-size: 2em; color: var(--forest-dark); }
+  .start-subtitle { font-size: 1em; color: var(--wood-mid); font-style: italic; }
+
+  .name-input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .name-label { font-size: 1em; color: var(--forest-dark); }
+
+  .name-input {
+    width: 100%;
+    padding: 10px 16px;
+    border: 3px solid var(--wood-mid);
+    border-radius: 8px;
+    background: var(--cream);
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    font-size: 1.2em;
+    color: var(--ink-dark);
+    text-align: center;
+    outline: none;
+  }
+
+  .name-input:focus { border-color: var(--forest-mid); }
+
+  .start-btn {
+    background: var(--forest-mid);
+    color: var(--cream);
+    border: 3px solid var(--wood-light);
+    padding: 10px 30px;
+    border-radius: 8px;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    font-size: 1.2em;
+    font-weight: 900;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+
+  .start-btn:hover { background: var(--forest-dark); }
+
+  .high-scores {
+    background: var(--parchment);
+    border: 3px solid var(--wood-mid);
+    border-radius: 8px;
+    padding: 12px 16px;
+    width: 100%;
+    max-width: 350px;
+  }
+
+  .high-scores h3 {
+    font-size: 1.1em;
+    color: var(--forest-dark);
+    text-align: center;
+    margin-bottom: 8px;
+    border-bottom: 2px solid var(--wood-light);
+    padding-bottom: 4px;
+  }
+
+  .score-list { list-style: none; font-size: 0.9em; }
+  .score-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px dotted var(--wood-mid);
+  }
+  .score-list li:last-child { border-bottom: none; }
+  .score-name { color: var(--forest-dark); font-weight: bold; }
+  .score-value { color: var(--wood-mid); }
+
+  .no-scores {
+    text-align: center;
+    font-size: 0.9em;
+    color: var(--wood-mid);
+    font-style: italic;
+    padding: 8px;
+  }
+
+  /* ===== GAME AREA ===== */
+  .game-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .game-area.hidden { display: none; }
+
+  .player-info {
+    background: var(--parchment);
+    border: 3px solid var(--wood-mid);
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 1em;
+    color: var(--forest-dark);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .player-info strong { color: var(--wood-light); }
+
+  .status {
+    background: var(--parchment);
+    border: 3px solid var(--wood-mid);
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 1.1em;
+    text-align: center;
+    color: var(--forest-dark);
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .status.win { border-color: var(--correct); color: var(--correct); font-weight: bold; }
+  .status.lose { border-color: var(--present); color: var(--present); font-weight: bold; }
+
+  /* ===== GRID ===== */
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+
+  .row { display: flex; gap: 8px; }
+
+  .tile {
+    width: 65px;
+    height: 65px;
+    border: 3px solid var(--wood-mid);
+    border-radius: 8px;
+    background: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2em;
+    font-weight: 900;
+    color: var(--ink-dark);
+    text-transform: uppercase;
+  }
+
+  .tile.filled { border-color: var(--forest-mid); background: var(--cream-dark); }
+  .tile.correct { background: var(--correct); border-color: var(--correct); color: var(--cream); }
+  .tile.present { background: var(--present); border-color: var(--present); color: var(--cream); }
+  .tile.absent { background: var(--absent); border-color: var(--absent); color: var(--cream); opacity: 0.6; }
+  .tile.current-row { border-color: var(--forest-light); border-width: 4px; }
+
+  /* ===== KEYBOARD ===== */
+  .keyboard {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    max-width: 600px;
+    flex-shrink: 0;
+  }
+
+  .kb-row { display: flex; gap: 6px; justify-content: center; }
+
+  .key {
+    background: var(--cream);
+    border: 3px solid var(--wood-mid);
+    border-radius: 8px;
+    color: var(--ink-dark);
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    font-size: 1.1em;
+    font-weight: 900;
+    padding: 12px 0;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  .key:hover { background: var(--cream-dark); border-color: var(--forest-mid); }
+  .key:active { background: var(--wood-light); color: var(--cream); }
+
+  .key.wide { flex: 1.5; font-size: 0.9em; }
+  .key.correct { background: var(--correct); border-color: var(--correct); color: var(--cream); }
+  .key.present { background: var(--present); border-color: var(--present); color: var(--cream); }
+  .key.absent { background: var(--absent); border-color: var(--absent); color: var(--cream); opacity: 0.7; }
+
+  /* ===== CONTROLS ===== */
+  .controls {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 600px;
+  }
+
+  .ctrl-btn {
+    background: var(--cream);
+    border: 3px solid var(--wood-mid);
+    color: var(--forest-dark);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-family: 'Arial Black', 'Arial', sans-serif;
+    font-size: 0.9em;
+    font-weight: 900;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    flex: 1;
+  }
+
+  .ctrl-btn:hover { background: var(--forest-mid); color: var(--cream); border-color: var(--forest-dark); }
+  .ctrl-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--parchment);
+    border-top: 3px solid var(--wood-mid);
+    padding: 8px 16px;
+    gap: 12px;
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  .qr-section { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .qr-section:hover { transform: scale(1.05); }
+  .qr-code {
+    width: 55px;
+    height: 55px;
+    border: 3px solid var(--wood-mid);
+    border-radius: 6px;
+    background: white;
+    padding: 3px;
+  }
+  .qr-label {
+    font-size: 0.8em;
+    color: var(--forest-mid);
+    font-style: italic;
+    line-height: 1.3;
+    font-weight: bold;
+  }
+  .qr-label strong {
+    display: block;
+    color: var(--forest-dark);
+    font-style: normal;
+    font-size: 1.2em;
+  }
+  .qr-label .talk-label {
+    display: block;
+    color: var(--wood-mid);
+    font-size: 0.95em;
+    margin-top: 2px;
+  }
+
+  .share-section { display: flex; gap: 6px; align-items: center; }
+  .share-btn {
+    background: var(--cream);
+    border: 3px solid var(--forest-mid);
+    color: var(--forest-dark);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+  }
+  .share-btn:hover { background: var(--forest-mid); color: var(--cream); }
+
+  .copyright {
+    font-size: 0.75em;
+    color: var(--forest-mid);
+    font-style: italic;
+    text-align: right;
+    line-height: 1.3;
+    font-weight: bold;
+  }
+  .copyright strong { display: block; color: var(--forest-dark); font-style: normal; }
+
+  .toast {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: var(--parchment);
+    color: var(--forest-dark);
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: bold;
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 1000;
+    pointer-events: none;
+    border: 3px solid var(--wood-light);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <svg class="header-union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+      <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+      <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+      <g clip-path="url(#s)">
+        <path d="M0,0 v30 h60 v-30 z" fill="#1a3409"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#faf8f3" stroke-width="6"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#c17817" stroke-width="4"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#faf8f3" stroke-width="10"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#c17817" stroke-width="6"/>
+      </g>
+    </svg>
+    <a href="../" class="back-btn" title="Back to Landing Page">← back</a>
+  </div>
+  <div class="title-area">
+    <h1>🏹 WORD HUNTER 🏹</h1>
+    <div class="subtitle">Hunt the hidden word in Sherwood Forest!</div>
+  </div>
+  <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob English" alt="Teacher Bob English" class="top-logo">
+</div>
+
+<div class="main-content">
+  <div class="start-screen" id="startScreen">
+    <div class="start-title">🏹 Word Hunter 🏹</div>
+    <div class="start-subtitle">Enter your name to begin the hunt</div>
+    <div class="name-input-container">
+      <label class="name-label" for="playerName">Hunter Name:</label>
+      <input type="text" id="playerName" class="name-input" placeholder="Enter your name" maxlength="20" autocomplete="off">
+      <button class="start-btn" onclick="startGame()">Begin Hunt</button>
+    </div>
+    <div class="high-scores">
+      <h3>🏆 Top Hunters</h3>
+      <div id="scoresList"></div>
+    </div>
+  </div>
+
+  <div class="game-area hidden" id="gameArea">
+    <div class="player-info">
+      <span>Hunter: <strong id="currentPlayer">—</strong></span>
+      <span>Wins: <strong id="playerWins">0</strong></span>
+    </div>
+    <div class="status" id="status">Attempt 1 of 5 — Type a letter</div>
+    <div class="grid" id="grid"></div>
+    <div class="keyboard" id="keyboard"></div>
+    <div class="controls">
+      <button class="ctrl-btn" id="enterBtn" onclick="submitGuess()" disabled>Enter ↵</button>
+      <button class="ctrl-btn" onclick="deleteLetter()">⌫ Delete</button>
+      <button class="ctrl-btn" onclick="newGame()">🔄 New</button>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="qr-section" onclick="window.open('https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png', '_blank')" title="Talk to Bob on Line">
+    <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" alt="QR Code" class="qr-code">
+    <div class="qr-label">
+      <strong>Line: snow.duck</strong>
+      Scan to connect
+      <span class="talk-label">💬 Talk to Bob</span>
+    </div>
+  </div>
+  <div class="share-section">
+    <a class="share-btn" onclick="event.preventDefault(); copyLink();" title="Copy link">🔗</a>
+    <a class="share-btn" id="waShare" title="WhatsApp" target="_blank" rel="noopener">💬</a>
+    <a class="share-btn" id="twShare" title="X / Twitter" target="_blank" rel="noopener">𝕏</a>
+    <a class="share-btn" id="fbShare" title="Facebook" target="_blank" rel="noopener">f</a>
+    <a class="share-btn" id="liShare" title="LinkedIn" target="_blank" rel="noopener">in</a>
+  </div>
+  <div class="copyright">
+    <strong>Teacher Bob D</strong>
+    For educational purposes only
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const WORDS = [
+    "APPLE", "BRAIN", "CHAIR", "DANCE", "EARTH",
+    "FLAME", "GRAPE", "HEART", "IMAGE", "JUICE",
+    "KNIFE", "LEMON", "MUSIC", "NIGHT", "OCEAN",
+    "PAINT", "QUEEN", "RIVER", "STONE", "TRAIN",
+    "UNITY", "VOICE", "WATER", "YOUTH", "ZEBRA",
+    "BEACH", "CLOUD", "DREAM", "FIELD", "GLASS",
+    "HOUSE", "LIGHT", "MONEY", "PLANT", "SMILE",
+    "TABLE", "WORLD", "BRAVE", "CLEAN", "DRIVE",
+    "FLASH", "GREEN", "HAPPY", "JUMPY", "KINDS",
+    "LUCKY", "MAGIC", "NOISE", "PEACE", "QUICK"
+  ];
+
+  const MAX_ATTEMPTS = 5;
+  const WORD_LENGTH = 5;
+
+  let playerName = '';
+  let targetWord = '';
+  let currentRow = 0;
+  let currentCol = 0;
+  let grid = [];
+  let gameOver = false;
+  let keyStatus = {};
+
+  function init() {
+    loadHighScores();
+    document.getElementById('playerName').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') startGame();
+    });
+    document.addEventListener('keydown', handleKeyPress);
+    setupShareButtons();
+  }
+
+  function startGame() {
+    const nameInput = document.getElementById('playerName');
+    const name = nameInput.value.trim();
+    if (!name) { showToast('Please enter your name!'); nameInput.focus(); return; }
+    playerName = name;
+    document.getElementById('startScreen').classList.add('hidden');
+    document.getElementById('gameArea').classList.remove('hidden');
+    document.getElementById('currentPlayer').textContent = playerName;
+    document.getElementById('playerWins').textContent = getPlayerStats(playerName).wins;
+    newGame();
+  }
+
+  function newGame() {
+    targetWord = WORDS[Math.floor(Math.random() * WORDS.length)];
+    currentRow = 0;
+    currentCol = 0;
+    gameOver = false;
+    keyStatus = {};
+    buildGrid();
+    buildKeyboard();
+    updateStatus(`Attempt 1 of ${MAX_ATTEMPTS} — Type a letter`);
+    document.getElementById('status').className = 'status';
+    document.getElementById('enterBtn').disabled = true;
+    highlightCurrentRow();
+  }
+
+  function buildGrid() {
+    const gridEl = document.getElementById('grid');
+    gridEl.innerHTML = '';
+    grid = [];
+    for (let r = 0; r < MAX_ATTEMPTS; r++) {
+      const row = document.createElement('div');
+      row.className = 'row';
+      const rowArr = [];
+      for (let c = 0; c < WORD_LENGTH; c++) {
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+        tile.id = `tile-${r}-${c}`;
+        row.appendChild(tile);
+        rowArr.push('');
+      }
+      gridEl.appendChild(row);
+      grid.push(rowArr);
+    }
+  }
+
+  function buildKeyboard() {
+    const kbEl = document.getElementById('keyboard');
+    kbEl.innerHTML = '';
+    const rows = [
+      ['Q','W','E','R','T','Y','U','I','O','P'],
+      ['A','S','D','F','G','H','J','K','L'],
+      ['ENTER','Z','X','C','V','B','N','M','⌫']
+    ];
+    rows.forEach(row => {
+      const rowEl = document.createElement('div');
+      rowEl.className = 'kb-row';
+      row.forEach(key => {
+        const keyEl = document.createElement('button');
+        keyEl.type = 'button';
+        keyEl.className = 'key';
+        keyEl.textContent = key;
+        keyEl.dataset.key = key;
+        if (key === 'ENTER' || key === '⌫') keyEl.classList.add('wide');
+        keyEl.addEventListener('click', (e) => { e.preventDefault(); handleKey(key); });
+        rowEl.appendChild(keyEl);
+      });
+      kbEl.appendChild(rowEl);
+    });
+  }
+
+  function highlightCurrentRow() {
+    for (let r = 0; r < MAX_ATTEMPTS; r++) {
+      for (let c = 0; c < WORD_LENGTH; c++) {
+        const tile = document.getElementById(`tile-${r}-${c}`);
+        if (r === currentRow && !gameOver) tile.classList.add('current-row');
+        else tile.classList.remove('current-row');
+      }
+    }
+  }
+
+  function handleKey(key) {
+    if (gameOver) return;
+    if (key === '⌫' || key === 'BACKSPACE') deleteLetter();
+    else if (key === 'ENTER') submitGuess();
+    else if (/^[A-Z]$/.test(key)) addLetter(key);
+  }
+
+  function handleKeyPress(e) {
+    if (!document.getElementById('startScreen').classList.contains('hidden')) return;
+    const key = e.key.toUpperCase();
+    if (key === 'ENTER') handleKey('ENTER');
+    else if (key === 'BACKSPACE') handleKey('⌫');
+    else if (/^[A-Z]$/.test(key)) handleKey(key);
+  }
+
+  function addLetter(letter) {
+    if (currentCol >= WORD_LENGTH) return;
+    grid[currentRow][currentCol] = letter;
+    const tile = document.getElementById(`tile-${currentRow}-${currentCol}`);
+    tile.textContent = letter;
+    tile.classList.add('filled');
+    currentCol++;
+    document.getElementById('enterBtn').disabled = currentCol < WORD_LENGTH;
+  }
+
+  function deleteLetter() {
+    if (currentCol <= 0) return;
+    currentCol--;
+    grid[currentRow][currentCol] = '';
+    const tile = document.getElementById(`tile-${currentRow}-${currentCol}`);
+    tile.textContent = '';
+    tile.classList.remove('filled');
+    document.getElementById('enterBtn').disabled = true;
+  }
+
+  function submitGuess() {
+    if (currentCol < WORD_LENGTH) { showToast('Not enough letters!'); return; }
+    const guess = grid[currentRow].join('');
+    const result = evaluateGuess(guess);
+    for (let c = 0; c < WORD_LENGTH; c++) {
+      const tile = document.getElementById(`tile-${currentRow}-${c}`);
+      setTimeout(() => {
+        tile.classList.add(result[c]);
+        tile.classList.remove('current-row', 'filled');
+      }, c * 150);
+    }
+    setTimeout(() => {
+      updateKeyboard(guess, result);
+      if (guess === targetWord) {
+        gameOver = true;
+        updateStatus('🎉 YOU WIN! 🎉', 'win');
+        recordWin(playerName);
+        return;
+      }
+      currentRow++;
+      currentCol = 0;
+      if (currentRow >= MAX_ATTEMPTS) {
+        gameOver = true;
+        updateStatus(`The word was: ${targetWord}`, 'lose');
+      } else {
+        highlightCurrentRow();
+        updateStatus(`Attempt ${currentRow + 1} of ${MAX_ATTEMPTS} — Type a letter`);
+      }
+    }, WORD_LENGTH * 150 + 100);
+    document.getElementById('enterBtn').disabled = true;
+  }
+
+  function evaluateGuess(guess) {
+    const result = [];
+    const targetArr = targetWord.split('');
+    const used = new Array(WORD_LENGTH).fill(false);
+    for (let i = 0; i < WORD_LENGTH; i++) {
+      if (guess[i] === targetArr[i]) { result[i] = 'correct'; used[i] = true; }
+      else result[i] = null;
+    }
+    for (let i = 0; i < WORD_LENGTH; i++) {
+      if (result[i] === 'correct') continue;
+      let found = false;
+      for (let j = 0; j < WORD_LENGTH; j++) {
+        if (!used[j] && guess[i] === targetArr[j]) {
+          result[i] = 'present'; used[j] = true; found = true; break;
+        }
+      }
+      if (!found) result[i] = 'absent';
+    }
+    return result;
+  }
+
+  function updateKeyboard(guess, result) {
+    for (let i = 0; i < WORD_LENGTH; i++) {
+      const letter = guess[i];
+      const status = result[i];
+      const current = keyStatus[letter];
+      if (status === 'correct') keyStatus[letter] = 'correct';
+      else if (status === 'present' && current !== 'correct') keyStatus[letter] = 'present';
+      else if (status === 'absent' && !current) keyStatus[letter] = 'absent';
+    }
+    document.querySelectorAll('.key').forEach(keyEl => {
+      const key = keyEl.dataset.key;
+      if (keyStatus[key]) {
+        keyEl.classList.remove('correct', 'present', 'absent');
+        keyEl.classList.add(keyStatus[key]);
+      }
+    });
+  }
+
+  function updateStatus(text, className = '') {
+    const status = document.getElementById('status');
+    status.textContent = text;
+    status.className = 'status ' + className;
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }
+
+  function getPlayerStats(name) {
+    const allScores = JSON.parse(localStorage.getItem('wordHunterScores') || '{}');
+    return allScores[name] || { wins: 0, games: 0 };
+  }
+
+  function recordWin(name) {
+    const allScores = JSON.parse(localStorage.getItem('wordHunterScores') || '{}');
+    if (!allScores[name]) allScores[name] = { wins: 0, games: 0 };
+    allScores[name].wins++;
+    allScores[name].games++;
+    localStorage.setItem('wordHunterScores', JSON.stringify(allScores));
+    document.getElementById('playerWins').textContent = allScores[name].wins;
+    loadHighScores();
+  }
+
+  function loadHighScores() {
+    const allScores = JSON.parse(localStorage.getItem('wordHunterScores') || '{}');
+    const scoresList = document.getElementById('scoresList');
+    const sorted = Object.entries(allScores)
+      .filter(([_, stats]) => stats.wins > 0)
+      .sort((a, b) => b[1].wins - a[1].wins)
+      .slice(0, 5);
+    if (sorted.length === 0) {
+      scoresList.innerHTML = '<div class="no-scores">No hunters yet. Be the first!</div>';
+      return;
+    }
+    scoresList.innerHTML = '<ul class="score-list">' + 
+      sorted.map(([name, stats]) => 
+        `<li><span class="score-name">${name}</span><span class="score-value">${stats.wins} win${stats.wins !== 1 ? 's' : ''}</span></li>`
+      ).join('') + '</ul>';
+  }
+
+  function setupShareButtons() {
+    const url = window.location.href.split('?')[0].split('#')[0];
+    const text = "Can you hunt the word in Word Hunter? 🏹";
+    document.getElementById('waShare').href = `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`;
+    document.getElementById('twShare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+    document.getElementById('fbShare').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+    document.getElementById('liShare').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+  }
+
+  function copyLink() {
+    const cleanUrl = window.location.href.split('?')[0].split('#')[0];
+    navigator.clipboard.writeText(cleanUrl).then(() => {
+      showToast('✓ Link copied!');
+    }).catch(() => {
+      showToast('Could not copy link');
+    });
+  }
+
+  init();
+</script>
+
+</body>
+</html>
