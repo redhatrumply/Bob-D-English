@@ -188,9 +188,9 @@
   .timesup .frog-mini{font-size:clamp(70px,13vw,140px); line-height:1; filter:drop-shadow(0 8px 8px rgba(0,0,0,.4)); animation:timesupFrog 1.8s ease-in-out infinite;}
   @keyframes timesupFrog{0%,100%{transform:rotate(-5deg);}50%{transform:rotate(5deg);}}
 
-  .end-game{position:fixed; inset:0; z-index:1000; display:grid; place-items:center; background:radial-gradient(circle, rgba(255,214,10,.3), rgba(0,0,0,.88)); opacity:0; pointer-events:none; transition:opacity .6s; overflow-y:auto; padding:20px;}
+  .end-game{position:fixed; inset:0; z-index:1000; display:grid; place-items:center; background:radial-gradient(circle, rgba(255,214,10,.3), rgba(0,0,0,.88)); opacity:0; pointer-events:none; transition:opacity .6s; overflow-y:auto; padding:20px 20px 80px 20px;}
   .end-game.show{opacity:1; pointer-events:auto;}
-  .end-inner{text-align:center; max-width:92%;}
+  .end-inner{text-align:center; max-width:92%; margin: auto 0;}
   .end-inner .big-frog{font-size:clamp(110px,18vw,200px); line-height:1; filter:drop-shadow(0 15px 15px rgba(0,0,0,.5)); animation:endFrog 2s ease-in-out infinite;}
   @keyframes endFrog{0%,100%{transform:scale(1) rotate(-5deg);}50%{transform:scale(1.1) rotate(5deg);}}
   .end-inner .congrats{font-family:'Baloo 2'; font-weight:800; font-size:clamp(32px,6.5vw,68px); color:#fff; text-shadow:5px 5px 0 rgba(0,0,0,.4); margin-top:10px; background:linear-gradient(90deg,#ff006e,#ffd60a,#2fbf71,#00b4d8,#9b5de5); -webkit-background-clip:text; background-clip:text; color:transparent; animation:rainbowText 3s linear infinite; background-size:300% 100%;}
@@ -211,11 +211,11 @@
   .hof-list li.me .hof-score{color:#7a0d15;}
   .hof-empty{text-align:center; color:#fff; font-family:'Baloo 2'; font-size:clamp(15px,2.2vw,20px); padding:10px; opacity:.8;}
 
-  .end-btns{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:14px;}
-  .play-again, .download-hof{font-family:'Baloo 2'; font-weight:800; font-size:clamp(18px,3.2vw,28px); padding:14px 30px; border-radius:999px; border:0; color:#fff; cursor:pointer; box-shadow:0 6px 0 rgba(0,0,0,.3); transition:transform .15s;}
+  .end-btns{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:12px;}
+  .play-again, .download-hof{font-family:'Baloo 2'; font-weight:800; font-size:clamp(16px,2.8vw,25px); padding:12px 26px; border-radius:999px; border:0; color:#fff; cursor:pointer; box-shadow:0 5px 0 rgba(0,0,0,.3); transition:transform .15s;}
   .play-again{background:linear-gradient(135deg,#2fbf71,#06d6a0);}
   .download-hof{background:linear-gradient(135deg,#4361ee,#3a86ff);}
-  .play-again:active, .download-hof:active{transform:translateY(4px); box-shadow:0 2px 0 rgba(0,0,0,.3);}
+  .play-again:active, .download-hof:active{transform:translateY(3px); box-shadow:0 2px 0 rgba(0,0,0,.3);}
 
   .dialog-mask{position:fixed; inset:0; z-index:1100; background:rgba(0,0,0,.65); backdrop-filter:blur(6px); display:grid; place-items:center; opacity:0; pointer-events:none; transition:opacity .3s; padding:20px;}
   .dialog-mask.show{opacity:1; pointer-events:auto;}
