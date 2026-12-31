@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,8 +23,8 @@
     touch-action:none;
     position:relative;
     transition:background 1s;
-    font-size:24px;
-    zoom: 1.75;
+    font-size:18px;
+    zoom: 1.15;
   }
   @keyframes bgShift{0%,100%{background-position:0% 50%;}50%{background-position:100% 50%;}}
 
@@ -146,7 +145,7 @@
   .points-popup.show{animation:pointsPop 1.6s ease-out forwards;}
   @keyframes pointsPop{0%{opacity:0; transform:translate(-50%,-50%) scale(.5);}20%{opacity:1; transform:translate(-50%,-70%) scale(1.2);}70%{opacity:1; transform:translate(-50%,-120%) scale(1);}100%{opacity:0; transform:translate(-50%,-180%) scale(.8);}}
 
-  .timer{position:fixed; bottom:75px; left:20px; z-index:20; width:clamp(90px,13vw,130px); height:clamp(90px,13vw,130px); display:grid; place-items:center; cursor:pointer; transition:transform .15s;}
+  .timer{position:fixed; bottom:85px; left:20px; z-index:20; width:clamp(90px,13vw,130px); height:clamp(90px,13vw,130px); display:grid; place-items:center; cursor:pointer; transition:transform .15s;}
   .timer:active{transform:scale(.92);}
   .timer svg{width:100%; height:100%; transform:rotate(-90deg);}
   .timer-bg{fill:none; stroke:rgba(255,255,255,.25); stroke-width:8;}
@@ -158,7 +157,7 @@
   @keyframes angryFlash{0%,100%{filter:brightness(1) drop-shadow(0 0 0 transparent);}50%{filter:brightness(1.4) drop-shadow(0 0 20px #ff3b3b);}}
   @keyframes urgentPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
 
-  .qr-ph{position:fixed; bottom:75px; left:calc(20px + clamp(90px,13vw,130px) + 16px); width:78px; height:78px; border-radius:16px; background:rgba(255,255,255,.3); object-fit:contain; border:3px solid rgba(255,255,255,.5); z-index:20; transition: opacity 0.3s ease;}
+  .qr-ph{position:fixed; bottom:85px; left:calc(20px + clamp(90px,13vw,130px) + 16px); width:78px; height:78px; border-radius:16px; background:rgba(255,255,255,.3); object-fit:contain; border:3px solid rgba(255,255,255,.5); z-index:20; transition: opacity 0.3s ease;}
   .qr-ph:hover { opacity: 1; }
   .qr-ph.is-empty{visibility:hidden;}
 
@@ -234,21 +233,11 @@
   .btn-no{background:linear-gradient(135deg,#888,#555);}
   .btn-go{background:linear-gradient(135deg,#ff006e,#fb5607);}
 
-  /* ===== PRESERVED FOOTER ===== */
   .standard-footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(13, 13, 13, 0.95);
-    border-top: 2px solid var(--accent, #ff006e);
-    padding: 8px 16px;
-    gap: 12px;
-    z-index: 1000;
-    backdrop-filter: blur(8px);
+    position: fixed; bottom: 0; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(13, 13, 13, 0.95); border-top: 2px solid var(--accent, #ff006e);
+    padding: 8px 16px; gap: 12px; z-index: 1000; backdrop-filter: blur(8px);
   }
   .standard-footer .qr-section { display: flex; align-items: center; gap: 8px; cursor: pointer; transition: transform 0.2s; }
   .standard-footer .qr-section:hover { transform: scale(1.05); }
@@ -416,7 +405,6 @@
   </div>
 </div>
 
-<!-- ===== PRESERVED FOOTER ===== -->
 <div class="standard-footer">
   <div class="qr-section" onclick="window.open('https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png', '_blank')" title="Talk to Bob on Line">
     <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" alt="QR Code" class="qr-code" title="Line ID: snow.duck">
@@ -440,86 +428,25 @@
 </div>
 
 <script>
-/* =========================================================
-   OXFORD PHONICS WORLD 1 — THE ALPHABET
-   ========================================================= */
 const ROUNDS = [
-  {
-    name:'Round One', subtitle:'Letters A - E!',
-    theme:{bg1:'#ff9a9e', bg2:'#fad0c4', bg3:'#ffcf9d', bg4:'#ffe5b4', accent:'#ff5a5f'},
-    letters:['a','b','c','d','e'],
-    words:[
-      {pic:'🍎', word:'apple'}, {pic:'🐜', word:'ant'}, {pic:'🐊', word:'alligator'}, {pic:'🎨', word:'art'},
-      {pic:'🐻', word:'bear'}, {pic:'⚽', word:'ball'}, {pic:'🚌', word:'bus'}, {pic:'🐝', word:'bee'},
-      {pic:'🐱', word:'cat'}, {pic:'🚗', word:'car'}, {pic:'🎂', word:'cake'}, {pic:'🥤', word:'cup'},
-      {pic:'🐶', word:'dog'}, {pic:'🦆', word:'duck'}, {pic:'🚪', word:'door'}, {pic:'🐉', word:'dragon'},
-      {pic:'🥚', word:'egg'}, {pic:'🐘', word:'elephant'}, {pic:'💪', word:'elbow'}, {pic:'📧', word:'email'}
-    ]
-  },
-  {
-    name:'Round Two', subtitle:'Letters F - J!',
-    theme:{bg1:'#a8e6cf', bg2:'#dcedc1', bg3:'#b5ead7', bg4:'#c7f0bd', accent:'#2fbf71'},
-    letters:['f','g','h','i','j'],
-    words:[
-      {pic:'🐟', word:'fish'}, {pic:'🐸', word:'frog'}, {pic:'🌸', word:'flower'}, {pic:'🌬️', word:'fan'}, {pic:'🦶', word:'foot'},
-      {pic:'🐐', word:'goat'}, {pic:'👧', word:'girl'}, {pic:'🍇', word:'grapes'}, {pic:'🥛', word:'glass'}, {pic:'🎩', word:'hat'},
-      {pic:'🐔', word:'hen'}, {pic:'🐴', word:'horse'}, {pic:'🏠', word:'house'}, {pic:'🖐️', word:'hand'}, {pic:'🏔️', word:'igloo'},
-      {pic:'🍦', word:'icecream'}, {pic:'🐛', word:'insect'}, {pic:'🧲', word:'iron'}, {pic:'🍓', word:'jam'}, {pic:'🛩️', word:'jet'},
-      {pic:'🧃', word:'juice'}, {pic:'🥫', word:'jar'}
-    ]
-  },
-  {
-    name:'Round Three', subtitle:'Letters K - O!',
-    theme:{bg1:'#a1c4fd', bg2:'#c2e9fb', bg3:'#b8d4f0', bg4:'#d4ecf7', accent:'#00b4d8'},
-    letters:['k','l','m','n','o'],
-    words:[
-      {pic:'🪁', word:'kite'}, {pic:'🔑', word:'key'}, {pic:'🤴', word:'king'}, {pic:'🦁', word:'lion'}, {pic:'🦵', word:'leg'},
-      {pic:'💡', word:'lamp'}, {pic:'🍃', word:'leaf'}, {pic:'🌙', word:'moon'}, {pic:'🐒', word:'monkey'}, {pic:'🐭', word:'mouse'},
-      {pic:'🥛', word:'milk'}, {pic:'🪹', word:'nest'}, {pic:'🥅', word:'net'}, {pic:'👃', word:'nose'}, {pic:'🥜', word:'nut'},
-      {pic:'🐙', word:'octopus'}, {pic:'🍊', word:'orange'}, {pic:'🧅', word:'onion'}, {pic:'🦉', word:'owl'}
-    ]
-  },
-  {
-    name:'Round Four', subtitle:'Letters P - T!',
-    theme:{bg1:'#c3aed6', bg2:'#e6b0d6', bg3:'#d5b8e8', bg4:'#e8c5e0', accent:'#9b5de5'},
-    letters:['p','q','r','s','t'],
-    words:[
-      {pic:'🐷', word:'pig'}, {pic:'🖊️', word:'pen'}, {pic:'🍐', word:'pear'}, {pic:'🍕', word:'pizza'}, {pic:'👸', word:'queen'},
-      {pic:'🛏️', word:'quilt'}, {pic:'💰', word:'quarter'}, {pic:'🐰', word:'rabbit'}, {pic:'💍', word:'ring'}, {pic:'🌧️', word:'rain'},
-      {pic:'🤖', word:'robot'}, {pic:'☀️', word:'sun'}, {pic:'🐍', word:'snake'}, {pic:'⭐', word:'star'}, {pic:'🚢', word:'ship'},
-      {pic:'🌳', word:'tree'}, {pic:'🚂', word:'train'}, {pic:'🐯', word:'tiger'}, {pic:'🪑', word:'table'}
-    ]
-  },
-  {
-    name:'Round Five', subtitle:'Letters U - Z!',
-    theme:{bg1:'#ff9a9e', bg2:'#fbc2eb', bg3:'#ffb3d9', bg4:'#ffd6ec', accent:'#f15bb5'},
-    letters:['u','v','w','x','y','z'],
-    words:[
-      {pic:'☂️', word:'umbrella'}, {pic:'🦄', word:'unicorn'}, {pic:'🚐', word:'van'}, {pic:'🎻', word:'violin'}, {pic:'🏺', word:'vase'},
-      {pic:'💧', word:'water'}, {pic:'🐳', word:'whale'}, {pic:'🏡', word:'window'}, {pic:'🐺', word:'wolf'}, {pic:'📦', word:'box'},
-      {pic:'🦊', word:'fox'}, {pic:'🔢', word:'six'}, {pic:'🧶', word:'yarn'}, {pic:'💛', word:'yellow'}, {pic:'🐄', word:'yak'},
-      {pic:'🦓', word:'zebra'}, {pic:'🦓', word:'zoo'}, {pic:'🤐', word:'zip'}
-    ]
-  }
+  { name:'Round One', subtitle:'Letters A - E!', theme:{bg1:'#ff9a9e', bg2:'#fad0c4', bg3:'#ffcf9d', bg4:'#ffe5b4', accent:'#ff5a5f'}, letters:['a','b','c','d','e'], words:[ {pic:'🍎', word:'apple'}, {pic:'🐜', word:'ant'}, {pic:'🐊', word:'alligator'}, {pic:'🎨', word:'art'}, {pic:'🐻', word:'bear'}, {pic:'⚽', word:'ball'}, {pic:'🚌', word:'bus'}, {pic:'🐝', word:'bee'}, {pic:'🐱', word:'cat'}, {pic:'🚗', word:'car'}, {pic:'🎂', word:'cake'}, {pic:'🥤', word:'cup'}, {pic:'🐶', word:'dog'}, {pic:'🦆', word:'duck'}, {pic:'🚪', word:'door'}, {pic:'🐉', word:'dragon'}, {pic:'🥚', word:'egg'}, {pic:'🐘', word:'elephant'}, {pic:'💪', word:'elbow'}, {pic:'📧', word:'email'} ] },
+  { name:'Round Two', subtitle:'Letters F - J!', theme:{bg1:'#a8e6cf', bg2:'#dcedc1', bg3:'#b5ead7', bg4:'#c7f0bd', accent:'#2fbf71'}, letters:['f','g','h','i','j'], words:[ {pic:'🐟', word:'fish'}, {pic:'🐸', word:'frog'}, {pic:'🌸', word:'flower'}, {pic:'🌬️', word:'fan'}, {pic:'🦶', word:'foot'}, {pic:'🐐', word:'goat'}, {pic:'👧', word:'girl'}, {pic:'🍇', word:'grapes'}, {pic:'🥛', word:'glass'}, {pic:'🎩', word:'hat'}, {pic:'🐔', word:'hen'}, {pic:'🐴', word:'horse'}, {pic:'🏠', word:'house'}, {pic:'🖐️', word:'hand'}, {pic:'🏔️', word:'igloo'}, {pic:'🍦', word:'icecream'}, {pic:'🐛', word:'insect'}, {pic:'🧲', word:'iron'}, {pic:'🍓', word:'jam'}, {pic:'🛩️', word:'jet'}, {pic:'🧃', word:'juice'}, {pic:'🥫', word:'jar'} ] },
+  { name:'Round Three', subtitle:'Letters K - O!', theme:{bg1:'#a1c4fd', bg2:'#c2e9fb', bg3:'#b8d4f0', bg4:'#d4ecf7', accent:'#00b4d8'}, letters:['k','l','m','n','o'], words:[ {pic:'🪁', word:'kite'}, {pic:'🔑', word:'key'}, {pic:'🤴', word:'king'}, {pic:'🦁', word:'lion'}, {pic:'🦵', word:'leg'}, {pic:'💡', word:'lamp'}, {pic:'🍃', word:'leaf'}, {pic:'🌙', word:'moon'}, {pic:'🐒', word:'monkey'}, {pic:'🐭', word:'mouse'}, {pic:'🥛', word:'milk'}, {pic:'🪹', word:'nest'}, {pic:'🥅', word:'net'}, {pic:'👃', word:'nose'}, {pic:'🥜', word:'nut'}, {pic:'🐙', word:'octopus'}, {pic:'🍊', word:'orange'}, {pic:'🧅', word:'onion'}, {pic:'🦉', word:'owl'} ] },
+  { name:'Round Four', subtitle:'Letters P - T!', theme:{bg1:'#c3aed6', bg2:'#e6b0d6', bg3:'#d5b8e8', bg4:'#e8c5e0', accent:'#9b5de5'}, letters:['p','q','r','s','t'], words:[ {pic:'🐷', word:'pig'}, {pic:'🖊️', word:'pen'}, {pic:'🍐', word:'pear'}, {pic:'🍕', word:'pizza'}, {pic:'👸', word:'queen'}, {pic:'🛏️', word:'quilt'}, {pic:'💰', word:'quarter'}, {pic:'🐰', word:'rabbit'}, {pic:'💍', word:'ring'}, {pic:'🌧️', word:'rain'}, {pic:'🤖', word:'robot'}, {pic:'☀️', word:'sun'}, {pic:'🐍', word:'snake'}, {pic:'⭐', word:'star'}, {pic:'🚢', word:'ship'}, {pic:'🌳', word:'tree'}, {pic:'🚂', word:'train'}, {pic:'🐯', word:'tiger'}, {pic:'🪑', word:'table'} ] },
+  { name:'Round Five', subtitle:'Letters U - Z!', theme:{bg1:'#ff9a9e', bg2:'#fbc2eb', bg3:'#ffb3d9', bg4:'#ffd6ec', accent:'#f15bb5'}, letters:['u','v','w','x','y','z'], words:[ {pic:'☂️', word:'umbrella'}, {pic:'🦄', word:'unicorn'}, {pic:'🚐', word:'van'}, {pic:'🎻', word:'violin'}, {pic:'🏺', word:'vase'}, {pic:'💧', word:'water'}, {pic:'🐳', word:'whale'}, {pic:'🏡', word:'window'}, {pic:'🐺', word:'wolf'}, {pic:'📦', word:'box'}, {pic:'🦊', word:'fox'}, {pic:'🔢', word:'six'}, {pic:'🧶', word:'yarn'}, {pic:'💛', word:'yellow'}, {pic:'🐄', word:'yak'}, {pic:'🦓', word:'zebra'}, {pic:'🦓', word:'zoo'}, {pic:'🤐', word:'zip'} ] }
 ];
 
 const QUESTIONS_PER_ROUND = 15;
-
 function generateQuestions(round){
-  const pool = [...round.words];
-  const letters = round.letters;
-  const questions = [];
-  const usedWords = new Set();
+  const pool = [...round.words]; const letters = round.letters; const questions = []; const usedWords = new Set();
   for (let i=pool.length-1; i>0; i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-  const letterUsed = {};
-  letters.forEach(l => letterUsed[l] = 0);
+  const letterUsed = {}; letters.forEach(l => letterUsed[l] = 0);
   for (const w of pool){
     if (questions.length >= QUESTIONS_PER_ROUND) break;
     if (usedWords.has(w.word)) continue;
     const firstLetter = w.word[0].toLowerCase();
     if (!letters.includes(firstLetter)) continue;
-    usedWords.add(w.word);
-    letterUsed[firstLetter]++;
+    usedWords.add(w.word); letterUsed[firstLetter]++;
     questions.push({pic:w.pic, word:w.word, letter:firstLetter});
   }
   for (const letter of letters){
@@ -527,8 +454,7 @@ function generateQuestions(round){
       const candidates = pool.filter(w => w.word[0].toLowerCase() === letter && !usedWords.has(w.word));
       if (candidates.length > 0 && questions.length < QUESTIONS_PER_ROUND){
         const pick = candidates[Math.floor(Math.random()*candidates.length)];
-        usedWords.add(pick.word);
-        questions.push({pic:pick.pic, word:pick.word, letter});
+        usedWords.add(pick.word); questions.push({pic:pick.pic, word:pick.word, letter});
       }
     }
   }
@@ -536,35 +462,26 @@ function generateQuestions(round){
   return questions;
 }
 
-const HOF_KEY = 'froggy_phonics1_hall_of_fame_v1';
-const NAME_KEY = 'froggy_player_name_v1';
+const HOF_KEY = 'froggy_phonics1_hall_of_fame_v1'; const NAME_KEY = 'froggy_player_name_v1';
 function loadHallOfFame(){try{const d=JSON.parse(localStorage.getItem(HOF_KEY));return Array.isArray(d)?d:[];}catch{return[];}}
 function saveHallOfFame(hof){try{localStorage.setItem(HOF_KEY, JSON.stringify(hof));}catch{}}
 function loadPlayerName(){try{return localStorage.getItem(NAME_KEY)||'';}catch{return'';}}
 function savePlayerName(name){try{localStorage.setItem(NAME_KEY, name);}catch{}}
 function addToHallOfFame(name, score){
-  const hof = loadHallOfFame();
-  hof.push({name:name||'Anonymous', score:score, date:new Date().toLocaleDateString()});
-  hof.sort((a,b)=>b.score-a.score);
-  const top10 = hof.slice(0,10);
-  saveHallOfFame(top10);
-  return top10;
+  const hof = loadHallOfFame(); hof.push({name:name||'Anonymous', score:score, date:new Date().toLocaleDateString()});
+  hof.sort((a,b)=>b.score-a.score); const top10 = hof.slice(0,10); saveHallOfFame(top10); return top10;
 }
 function renderHallOfFame(currentPlayer, currentScore){
-  const hof = loadHallOfFame();
-  const list = document.getElementById('hofList');
-  list.innerHTML = '';
+  const hof = loadHallOfFame(); const list = document.getElementById('hofList'); list.innerHTML = '';
   if (hof.length === 0){list.innerHTML = '<li class="hof-empty">No scores yet — be the first!</li>';return;}
-  const medals = ['🥇','🥈','🥉'];
-  let meMarked = false;
+  const medals = ['🥇','🥈','🥉']; let meMarked = false;
   hof.forEach((entry, i)=>{
     const li = document.createElement('li');
     if (!meMarked && entry.name === currentPlayer && entry.score === currentScore){li.classList.add('me'); meMarked = true;}
     const rank = document.createElement('span'); rank.className='hof-rank'; rank.textContent = medals[i] || (i+1)+'.';
     const name = document.createElement('span'); name.className='hof-name'; name.textContent = entry.name;
     const score = document.createElement('span'); score.className='hof-score'; score.textContent = entry.score + ' pts';
-    li.appendChild(rank); li.appendChild(name); li.appendChild(score);
-    list.appendChild(li);
+    li.appendChild(rank); li.appendChild(name); li.appendChild(score); list.appendChild(li);
   });
 }
 function buildHallOfFameText(){
@@ -581,16 +498,8 @@ async function saveHallOfFameToFile(){
   const content = buildHallOfFameText();
   if ('showSaveFilePicker' in window){
     try{
-      if (!fileHandle){
-        fileHandle = await window.showSaveFilePicker({
-          suggestedName:'froggy_phonics1_hall_of_fame.txt',
-          types:[{description:'Text file', accept:{'text/plain':['.txt']}}],
-        });
-      }
-      const writable = await fileHandle.createWritable();
-      await writable.write(content);
-      await writable.close();
-      return;
+      if (!fileHandle){ fileHandle = await window.showSaveFilePicker({ suggestedName:'froggy_phonics1_hall_of_fame.txt', types:[{description:'Text file', accept:{'text/plain':['.txt']}}] }); }
+      const writable = await fileHandle.createWritable(); await writable.write(content); await writable.close(); return;
     }catch(e){fileHandle = null;}
   }
   downloadHallOfFame();
@@ -598,41 +507,27 @@ async function saveHallOfFameToFile(){
 function downloadHallOfFame(){
   const content = buildHallOfFameText();
   const blob = new Blob([content], {type:'text/plain;charset=utf-8'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'froggy_phonics1_hall_of_fame.txt';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  URL.revokeObjectURL(url);
+  const url = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = url; a.download = 'froggy_phonics1_hall_of_fame.txt'; document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
 }
 
-const BG_EMOJIS = ['🍎','🐜','🐊','🎨','🐻','⚽','🚌','🐝','🐱','🚗','🎂','🥤','🐶','🦆','🚪','🐉','🥚','🐘','💪','📧',
-                   '🐟','🐸','🌸','🌬️','🦶','🐐','👧','🍇','🥛','🎩','🐔','🐴','🏠','🖐️','🏔️','🍦','🐛','🧲','🍓','🛩️','🧃','🥫',
-                   '🪁','🔑','🤴','🦁','🦵','💡','🍃','🌙','🐒','🐭','🥛','🪹','🥅','👃','🥜','🐙','🍊','🧅','🦉',
-                   '🐷','🖊️','🍐','🍕','👸','🛏️','💰','🐰','💍','🌧️','🤖','☀️','🐍','⭐','🚢','🌳','🚂','🐯','🪑',
-                   '☂️','🦄','🚐','🎻','🏺','💧','🐳','🏡','🐺','📦','🦊','🔢','🧶','💛','🐄','🦓','🤐'];
+const BG_EMOJIS = ['🍎','🐜','🐊','🎨','🐻','⚽','🚌','🐝','🐱','🚗','🎂','🥤','🐶','🦆','🚪','🐉','🥚','🐘','💪','📧','🐟','🐸','🌸','🌬️','🦶','🐐','👧','🍇','🥛','🎩','🐔','🐴','🏠','🖐️','🏔️','🍦','🐛','🧲','🍓','🛩️','🧃','🥫','🪁','🔑','🤴','🦁','🦵','💡','🍃','🌙','🐒','🐭','🥛','🪹','🥅','👃','🥜','🐙','🍊','🧅','🦉','🐷','🖊️','🍐','🍕','👸','🛏️','💰','🐰','💍','🌧️','🤖','☀️','🐍','⭐','🚢','🌳','🚂','🐯','🪑','☂️','🦄','🚐','🎻','🏺','💧','🐳','🏡','🐺','📦','🦊','🔢','🧶','💛','🐄','🦓','🤐'];
 const BG_SOUNDS_TEXT = ['ribbit!','A!','B!','pop!','boing!','woo!','yip!','beep!','zing!','whoosh!','ding!','plop!','blip!','zoom!'];
 let bgFloaters = [];
 function spawnBgFloaters(){
-  document.querySelectorAll('.bg-float').forEach(e=>e.remove());
-  bgFloaters = [];
+  document.querySelectorAll('.bg-float').forEach(e=>e.remove()); bgFloaters = [];
   const count = 14;
   for (let i=0; i<count; i++){
-    const el = document.createElement('div');
-    el.className = 'bg-float';
+    const el = document.createElement('div'); el.className = 'bg-float';
     el.textContent = BG_EMOJIS[Math.floor(Math.random()*BG_EMOJIS.length)];
-    const duration = 18 + Math.random()*22;
-    const delay = -Math.random()*duration;
-    const top = 10 + Math.random()*80;
-    const size = 40 + Math.random()*40;
+    const duration = 18 + Math.random()*22; const delay = -Math.random()*duration;
+    const top = 10 + Math.random()*80; const size = 40 + Math.random()*40;
     const reverse = Math.random() > 0.5;
-    el.style.top = top + '%';
-    el.style.fontSize = size + 'px';
-    el.style.animationDuration = duration + 's';
-    el.style.animationDelay = delay + 's';
+    el.style.top = top + '%'; el.style.fontSize = size + 'px';
+    el.style.animationDuration = duration + 's'; el.style.animationDelay = delay + 's';
     el.style.animationName = reverse ? 'floatAcrossRev' : 'floatAcross';
     el.style.opacity = 0.2 + Math.random()*0.2;
-    document.body.appendChild(el);
-    bgFloaters.push(el);
+    document.body.appendChild(el); bgFloaters.push(el);
   }
 }
 spawnBgFloaters();
@@ -640,15 +535,11 @@ function triggerBgChatter(){
   if (bgFloaters.length === 0) return;
   const f = bgFloaters[Math.floor(Math.random()*bgFloaters.length)];
   const freq = 600 + Math.random()*1200;
-  beep(freq, 0.06, 'sine', 0.06);
-  setTimeout(()=>beep(freq*1.5, 0.05, 'sine', 0.05), 70);
-  const existing = f.querySelector('.bg-bubble');
-  if (existing) existing.remove();
-  const b = document.createElement('div');
-  b.className = 'bg-bubble';
+  beep(freq, 0.06, 'sine', 0.06); setTimeout(()=>beep(freq*1.5, 0.05, 'sine', 0.05), 70);
+  const existing = f.querySelector('.bg-bubble'); if (existing) existing.remove();
+  const b = document.createElement('div'); b.className = 'bg-bubble';
   b.textContent = BG_SOUNDS_TEXT[Math.floor(Math.random()*BG_SOUNDS_TEXT.length)];
-  f.appendChild(b);
-  setTimeout(()=>b.remove(), 1900);
+  f.appendChild(b); setTimeout(()=>b.remove(), 1900);
 }
 setInterval(triggerBgChatter, 5500 + Math.random()*3000);
 
@@ -656,14 +547,10 @@ let audioCtx = null;
 function getAudio(){if(!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)(); return audioCtx;}
 function beep(freq, dur=0.15, type='sine', vol=0.2){
   try{
-    const ctx = getAudio();
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
+    const ctx = getAudio(); const o = ctx.createOscillator(); const g = ctx.createGain();
     o.type = type; o.frequency.value = freq;
-    g.gain.setValueAtTime(vol, ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+dur);
-    o.connect(g); g.connect(ctx.destination);
-    o.start(); o.stop(ctx.currentTime+dur);
+    g.gain.setValueAtTime(vol, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+dur);
+    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+dur);
   }catch(e){}
 }
 function soundCorrect(){beep(523,0.12); setTimeout(()=>beep(659,0.12),100); setTimeout(()=>beep(784,0.2),200);}
@@ -677,287 +564,135 @@ function soundTimesUp(){beep(440,0.2,'sawtooth',0.2); setTimeout(()=>beep(330,0.
 function soundPoints(){beep(1047,0.08,'triangle',0.15); setTimeout(()=>beep(1319,0.08,'triangle',0.15),70); setTimeout(()=>beep(1568,0.12,'triangle',0.18),140);}
 function soundBuzz(){
   try{
-    const ctx = getAudio();
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    o.type = 'sawtooth';
-    o.frequency.setValueAtTime(180, ctx.currentTime);
-    o.frequency.linearRampToValueAtTime(240, ctx.currentTime+0.15);
-    o.frequency.linearRampToValueAtTime(160, ctx.currentTime+0.3);
-    g.gain.setValueAtTime(0.04, ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.4);
-    o.connect(g); g.connect(ctx.destination);
-    o.start(); o.stop(ctx.currentTime+0.4);
+    const ctx = getAudio(); const o = ctx.createOscillator(); const g = ctx.createGain();
+    o.type = 'sawtooth'; o.frequency.setValueAtTime(180, ctx.currentTime);
+    o.frequency.linearRampToValueAtTime(240, ctx.currentTime+0.15); o.frequency.linearRampToValueAtTime(160, ctx.currentTime+0.3);
+    g.gain.setValueAtTime(0.04, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+0.4);
+    o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime+0.4);
   }catch(e){}
 }
 
 const PRAISE = ["Well done!","Amazing!","Great job!","You're a star!","Fantastic!","Brilliant!","Super!","Wonderful!","Way to go!","You rock!","Perfect!","Awesome!","High five!","You did it!","So clever!","Wow!","Top notch!","Splendid!","Marvelous!","Stellar!","Keep it up!","Phenomenal!","Outstanding!","Smashing!"];
 function randomPraise(){return PRAISE[Math.floor(Math.random()*PRAISE.length)];}
 
-const bubble = document.getElementById('bubble');
-const bubbleText = document.getElementById('bubbleText');
-const flyCloud = document.getElementById('flyCloud');
-let flyCloudTimeout = null;
-
+const bubble = document.getElementById('bubble'); const bubbleText = document.getElementById('bubbleText'); const flyCloud = document.getElementById('flyCloud'); let flyCloudTimeout = null;
 function spawnFlyCloud(){
-  flyCloud.innerHTML = '';
-  flyCloud.classList.remove('fade');
-  flyCloud.style.opacity = '1';
-  clearTimeout(flyCloudTimeout);
-
-  const fog = document.createElement('div');
-  fog.className = 'fly-fog';
-  flyCloud.appendChild(fog);
-
-  const cols = 8;
-  const rows = 5;
+  flyCloud.innerHTML = ''; flyCloud.classList.remove('fade'); flyCloud.style.opacity = '1'; clearTimeout(flyCloudTimeout);
+  const fog = document.createElement('div'); fog.className = 'fly-fog'; flyCloud.appendChild(fog);
+  const cols = 8; const rows = 5;
   for (let r=0; r<rows; r++){
     for (let c=0; c<cols; c++){
-      const fly = document.createElement('span');
-      fly.className = 'fly';
-      fly.textContent = '🪰';
-      const baseX = (c + 0.5) / cols * 100;
-      const baseY = (r + 0.5) / rows * 100;
-      const jitterX = (Math.random() - 0.5) * (100/cols) * 0.85;
-      const jitterY = (Math.random() - 0.5) * (100/rows) * 0.85;
-      fly.style.left = (baseX + jitterX) + '%';
-      fly.style.top = (baseY + jitterY) + '%';
-      const angle = Math.random() * Math.PI * 2;
-      const distance = 100 + Math.random() * 160;
-      const dx = Math.cos(angle) * distance;
-      const dy = Math.sin(angle) * distance - 40;
-      const rot = (Math.random() - 0.5) * 720;
-      fly.style.setProperty('--dx', dx + 'px');
-      fly.style.setProperty('--dy', dy + 'px');
-      fly.style.setProperty('--rot', rot + 'deg');
-      fly.style.animationDelay = `0s, 3s`;
-      fly.style.fontSize = (26 + Math.random() * 16) + 'px';
-      fly.style.animationDuration = `${0.22 + Math.random()*0.18}s, 2s`;
-      flyCloud.appendChild(fly);
+      const fly = document.createElement('span'); fly.className = 'fly'; fly.textContent = '🪰';
+      const baseX = (c + 0.5) / cols * 100; const baseY = (r + 0.5) / rows * 100;
+      const jitterX = (Math.random() - 0.5) * (100/cols) * 0.85; const jitterY = (Math.random() - 0.5) * (100/rows) * 0.85;
+      fly.style.left = (baseX + jitterX) + '%'; fly.style.top = (baseY + jitterY) + '%';
+      const angle = Math.random() * Math.PI * 2; const distance = 100 + Math.random() * 160;
+      const dx = Math.cos(angle) * distance; const dy = Math.sin(angle) * distance - 40; const rot = (Math.random() - 0.5) * 720;
+      fly.style.setProperty('--dx', dx + 'px'); fly.style.setProperty('--dy', dy + 'px'); fly.style.setProperty('--rot', rot + 'deg');
+      fly.style.animationDelay = `0s, 3s`; fly.style.fontSize = (26 + Math.random() * 16) + 'px';
+      fly.style.animationDuration = `${0.22 + Math.random()*0.18}s, 2s`; flyCloud.appendChild(fly);
     }
   }
-  soundBuzz();
-  
-  flyCloudTimeout = setTimeout(()=>{
-    flyCloud.classList.add('fade');
-  }, 3000);
+  soundBuzz(); flyCloudTimeout = setTimeout(()=>{ flyCloud.classList.add('fade'); }, 3000);
 }
-
 function clearFlyCloud(){
-  clearTimeout(flyCloudTimeout);
-  flyCloud.classList.add('fade');
+  clearTimeout(flyCloudTimeout); flyCloud.classList.add('fade');
   setTimeout(()=>{ flyCloud.innerHTML = ''; flyCloud.style.opacity = '0'; }, 1600);
 }
 
-const froggy = document.getElementById('froggy');
-const pic = document.getElementById('pic');
-const wordDisplay = document.getElementById('wordDisplay');
-const bank = document.getElementById('bank');
-const feedback = document.getElementById('feedback');
-const feedbackText = document.getElementById('feedbackText');
-const scoreEl = document.getElementById('score');
-const scoreBox = document.getElementById('scoreBox');
-const progEl = document.getElementById('prog');
-const progBox = document.getElementById('progBox');
-const totalEl = document.getElementById('total');
-const timerNum = document.getElementById('timerNum');
-const timerFg = document.getElementById('timerFg');
-const timerEl = document.getElementById('timer');
-const roundPill = document.getElementById('roundPill');
-const playerPill = document.getElementById('playerPill');
-const helpWrap = document.getElementById('helpWrap');
-const helpBtn = document.getElementById('helpBtn');
-const roundIntro = document.getElementById('roundIntro');
-const introText = document.getElementById('introText');
-const introSub = document.getElementById('introSub');
-const timesupEl = document.getElementById('timesup');
-const timesupSub = document.getElementById('timesupSub');
-const endGame = document.getElementById('endGame');
-const finalScore = document.getElementById('finalScore');
-const endPlayerName = document.getElementById('endPlayerName');
-const playAgain = document.getElementById('playAgain');
-const downloadHofBtn = document.getElementById('downloadHof');
-const dialogMask = document.getElementById('dialogMask');
-const dlgYes = document.getElementById('dlgYes');
-const dlgNo = document.getElementById('dlgNo');
-const nameDialogMask = document.getElementById('nameDialogMask');
-const nameInput = document.getElementById('nameInput');
-const nameGo = document.getElementById('nameGo');
-const pointsPopup = document.getElementById('pointsPopup');
-const restartBtn = document.getElementById('restartBtn');
-const restartDialogMask = document.getElementById('restartDialogMask');
-const restartYes = document.getElementById('restartYes');
-const restartNo = document.getElementById('restartNo');
+const froggy = document.getElementById('froggy'); const pic = document.getElementById('pic'); const wordDisplay = document.getElementById('wordDisplay');
+const bank = document.getElementById('bank'); const feedback = document.getElementById('feedback'); const feedbackText = document.getElementById('feedbackText');
+const scoreEl = document.getElementById('score'); const scoreBox = document.getElementById('scoreBox'); const progEl = document.getElementById('prog');
+const progBox = document.getElementById('progBox'); const totalEl = document.getElementById('total'); const timerNum = document.getElementById('timerNum');
+const timerFg = document.getElementById('timerFg'); const timerEl = document.getElementById('timer'); const roundPill = document.getElementById('roundPill');
+const playerPill = document.getElementById('playerPill'); const helpWrap = document.getElementById('helpWrap'); const helpBtn = document.getElementById('helpBtn');
+const roundIntro = document.getElementById('roundIntro'); const introText = document.getElementById('introText'); const introSub = document.getElementById('introSub');
+const timesupEl = document.getElementById('timesup'); const timesupSub = document.getElementById('timesupSub'); const endGame = document.getElementById('endGame');
+const finalScore = document.getElementById('finalScore'); const endPlayerName = document.getElementById('endPlayerName'); const playAgain = document.getElementById('playAgain');
+const downloadHofBtn = document.getElementById('downloadHof'); const dialogMask = document.getElementById('dialogMask'); const dlgYes = document.getElementById('dlgYes');
+const dlgNo = document.getElementById('dlgNo'); const nameDialogMask = document.getElementById('nameDialogMask'); const nameInput = document.getElementById('nameInput');
+const nameGo = document.getElementById('nameGo'); const pointsPopup = document.getElementById('pointsPopup'); const restartBtn = document.getElementById('restartBtn');
+const restartDialogMask = document.getElementById('restartDialogMask'); const restartYes = document.getElementById('restartYes'); const restartNo = document.getElementById('restartNo');
 
-const CIRC = 2 * Math.PI * 44;
-timerFg.setAttribute('stroke-dasharray', CIRC);
-
-const ROUND_TIME = 15;
-const MAX_POINTS_PER_Q = 100;
-let timeLeft = ROUND_TIME, timerInterval = null, helpTimeout = null;
-let questionStartTime = 0;
-let currentRoundIdx = 0, currentQueue = [], qIdx = 0, score = 0, locked = false;
-let correctLetterColor = null;
-let wanderInterval = null;
-let playerName = '';
+const CIRC = 2 * Math.PI * 44; timerFg.setAttribute('stroke-dasharray', CIRC);
+const ROUND_TIME = 15; const MAX_POINTS_PER_Q = 100;
+let timeLeft = ROUND_TIME, timerInterval = null, helpTimeout = null, questionStartTime = 0;
+let currentRoundIdx = 0, currentQueue = [], qIdx = 0, score = 0, locked = false, correctLetterColor = null, wanderInterval = null, playerName = '';
 
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-
 function applyTheme(theme){
   const r = document.documentElement;
-  r.style.setProperty('--bg1', theme.bg1);
-  r.style.setProperty('--bg2', theme.bg2);
-  r.style.setProperty('--bg3', theme.bg3);
-  r.style.setProperty('--bg4', theme.bg4);
+  r.style.setProperty('--bg1', theme.bg1); r.style.setProperty('--bg2', theme.bg2);
+  r.style.setProperty('--bg3', theme.bg3); r.style.setProperty('--bg4', theme.bg4);
   r.style.setProperty('--accent', theme.accent);
 }
-
 function showRoundIntro(roundIdx, cb){
-  const r = ROUNDS[roundIdx];
-  applyTheme(r.theme);
-  introText.textContent = r.name;
-  introSub.textContent = r.subtitle;
+  const r = ROUNDS[roundIdx]; applyTheme(r.theme);
+  introText.textContent = r.name; introSub.textContent = r.subtitle;
   roundIntro.classList.add('show');
   roundIntro.querySelector('.round-intro-inner').style.animation = 'none';
   void roundIntro.querySelector('.round-intro-inner').offsetWidth;
   roundIntro.querySelector('.round-intro-inner').style.animation = '';
   setTimeout(()=>{roundIntro.classList.remove('show'); if(cb)cb();}, 2800);
 }
-
 function showTimesUp(letter){
   timesupSub.textContent = `The answer was "${letter.toUpperCase()}". Let's try the next one!`;
-  timesupEl.classList.add('show');
-  soundTimesUp();
+  timesupEl.classList.add('show'); soundTimesUp();
   setTimeout(()=>{timesupEl.classList.remove('show');}, 2200);
 }
-
 function showPoints(points){
-  pointsPopup.textContent = '+' + points;
-  pointsPopup.classList.remove('show');
-  void pointsPopup.offsetWidth;
-  pointsPopup.classList.add('show');
-  soundPoints();
+  pointsPopup.textContent = '+' + points; pointsPopup.classList.remove('show');
+  void pointsPopup.offsetWidth; pointsPopup.classList.add('show'); soundPoints();
   setTimeout(()=>pointsPopup.classList.remove('show'), 1600);
 }
-
 function buildRoundQueue(){
-  const r = ROUNDS[currentRoundIdx];
-  currentQueue = generateQuestions(r);
-  totalEl.textContent = currentQueue.length;
-  roundPill.textContent = `Round ${currentRoundIdx+1}`;
+  const r = ROUNDS[currentRoundIdx]; currentQueue = generateQuestions(r);
+  totalEl.textContent = currentQueue.length; roundPill.textContent = `Round ${currentRoundIdx+1}`;
 }
-
 function startTimer(){
-  clearInterval(timerInterval);
-  timeLeft = ROUND_TIME;
-  questionStartTime = Date.now();
-  timerNum.textContent = timeLeft;
-  timerFg.style.strokeDashoffset = 0;
-  timerFg.style.stroke = '';
-  timerEl.classList.remove('urgent','angry');
-  pic.classList.remove('vibrate');
+  clearInterval(timerInterval); timeLeft = ROUND_TIME; questionStartTime = Date.now();
+  timerNum.textContent = timeLeft; timerFg.style.strokeDashoffset = 0; timerFg.style.stroke = '';
+  timerEl.classList.remove('urgent','angry'); pic.classList.remove('vibrate');
   timerInterval = setInterval(()=>{
-    timeLeft--;
-    timerNum.textContent = timeLeft;
-    const offset = CIRC * (1 - timeLeft/ROUND_TIME);
-    timerFg.style.strokeDashoffset = offset;
+    timeLeft--; timerNum.textContent = timeLeft;
+    const offset = CIRC * (1 - timeLeft/ROUND_TIME); timerFg.style.strokeDashoffset = offset;
     if (timeLeft <= 5 && timeLeft > 0){
       if (timeLeft === 5){soundOminous(); pic.classList.add('vibrate');}
-      timerEl.classList.add('urgent','angry');
-      soundTick();
+      timerEl.classList.add('urgent','angry'); soundTick();
     }
     if (timeLeft <= 0){clearInterval(timerInterval); if(!locked) timeUp();}
   }, 1000);
 }
 function stopTimer(){clearInterval(timerInterval); pic.classList.remove('vibrate');}
-
 function timeUp(){
-  locked = true;
-  stopTimer();
-  clearTimeout(helpTimeout);
-  helpWrap.classList.remove('visible');
-  clearFlyCloud();
-  const q = currentQueue[qIdx];
-  showTimesUp(q.letter);
-  froggyAnim('shake');
+  locked = true; stopTimer(); clearTimeout(helpTimeout); helpWrap.classList.remove('visible'); clearFlyCloud();
+  const q = currentQueue[qIdx]; showTimesUp(q.letter); froggyAnim('shake');
   setTimeout(()=>{qIdx++; loadQuestion();}, 2400);
 }
-
-timerEl.addEventListener('click', ()=>{
-  if (locked) return;
-  dialogMask.classList.add('show');
-  beep(660,0.08,'sine',0.15);
-});
-dlgYes.addEventListener('click', ()=>{
-  dialogMask.classList.remove('show');
-  startTimer();
-  beep(880,0.1,'sine',0.15);
-  froggySpeak("Timer reset! Let's go!", false);
-});
-dlgNo.addEventListener('click', ()=>{
-  dialogMask.classList.remove('show');
-  beep(440,0.08,'sine',0.15);
-});
-
-function scheduleHelp(){
-  clearTimeout(helpTimeout);
-  helpWrap.classList.remove('visible');
-  helpTimeout = setTimeout(()=>{if(!locked) helpWrap.classList.add('visible');}, 3000);
-}
+timerEl.addEventListener('click', ()=>{ if (locked) return; dialogMask.classList.add('show'); beep(660,0.08,'sine',0.15); });
+dlgYes.addEventListener('click', ()=>{ dialogMask.classList.remove('show'); startTimer(); beep(880,0.1,'sine',0.15); froggySpeak("Timer reset! Let's go!", false); });
+dlgNo.addEventListener('click', ()=>{ dialogMask.classList.remove('show'); beep(440,0.08,'sine',0.15); });
+function scheduleHelp(){ clearTimeout(helpTimeout); helpWrap.classList.remove('visible'); helpTimeout = setTimeout(()=>{if(!locked) helpWrap.classList.add('visible');}, 3000); }
 helpBtn.addEventListener('click', ()=>{
-  if (!correctLetterColor) return;
-  helpWrap.classList.remove('visible');
-  soundHelp();
-  froggyAnim('peek');
+  if (!correctLetterColor) return; helpWrap.classList.remove('visible'); soundHelp(); froggyAnim('peek');
   froggySpeak(`Try the ${correctLetterColor} chip!`, false);
 });
-
-restartBtn.addEventListener('click', ()=>{
-  restartDialogMask.classList.add('show');
-  beep(660,0.08,'sine',0.15);
-});
-restartYes.addEventListener('click', ()=>{
-  restartDialogMask.classList.remove('show');
-  doFullRestart();
-});
-restartNo.addEventListener('click', ()=>{
-  restartDialogMask.classList.remove('show');
-  beep(440,0.08,'sine',0.15);
-});
+restartBtn.addEventListener('click', ()=>{ restartDialogMask.classList.add('show'); beep(660,0.08,'sine',0.15); });
+restartYes.addEventListener('click', ()=>{ restartDialogMask.classList.remove('show'); doFullRestart(); });
+restartNo.addEventListener('click', ()=>{ restartDialogMask.classList.remove('show'); beep(440,0.08,'sine',0.15); });
 function doFullRestart(){
-  stopTimer();
-  stopWandering();
-  clearFlyCloud();
-  currentRoundIdx = 0;
-  currentQueue = [];
-  qIdx = 0;
-  score = 0;
-  scoreEl.textContent = 0;
-  locked = false;
-  endGame.classList.remove('show');
-  timesupEl.classList.remove('show');
-  roundIntro.classList.remove('show');
-  showNameDialog();
+  stopTimer(); stopWandering(); clearFlyCloud(); currentRoundIdx = 0; currentQueue = []; qIdx = 0; score = 0;
+  scoreEl.textContent = 0; locked = false; endGame.classList.remove('show'); timesupEl.classList.remove('show');
+  roundIntro.classList.remove('show'); showNameDialog();
 }
-
 const WANDER_CLASSES = ['wander-left','wander-right','wander-up','wander-down'];
 function startWandering(){
-  stopWandering();
-  wanderInterval = setInterval(()=>{
+  stopWandering(); wanderInterval = setInterval(()=>{
     if (locked) return;
-    if (Math.random() < 0.4){
-      WANDER_CLASSES.forEach(c=>froggy.classList.remove(c));
-      const pick = WANDER_CLASSES[Math.floor(Math.random()*WANDER_CLASSES.length)];
-      froggy.classList.add(pick);
-      setTimeout(()=>froggy.classList.remove(pick), 2000);
-    }
+    if (Math.random() < 0.4){ WANDER_CLASSES.forEach(c=>froggy.classList.remove(c)); const pick = WANDER_CLASSES[Math.floor(Math.random()*WANDER_CLASSES.length)]; froggy.classList.add(pick); setTimeout(()=>froggy.classList.remove(pick), 2000); }
   }, 3500);
 }
-function stopWandering(){
-  if (wanderInterval) clearInterval(wanderInterval);
-  wanderInterval = null;
-  WANDER_CLASSES.forEach(c=>froggy.classList.remove(c));
-}
+function stopWandering(){ if (wanderInterval) clearInterval(wanderInterval); wanderInterval = null; WANDER_CLASSES.forEach(c=>froggy.classList.remove(c)); }
 
 const CHIP_COLORS = ['c-red','c-blue','c-green','c-yellow','c-orange','c-purple','c-pink','c-cyan'];
 const COLOR_NAMES = {'c-red':'RED','c-blue':'BLUE','c-green':'GREEN','c-yellow':'YELLOW','c-orange':'ORANGE','c-purple':'PURPLE','c-pink':'PINK','c-cyan':'CYAN'};
@@ -965,291 +700,121 @@ const COLOR_NAMES = {'c-red':'RED','c-blue':'BLUE','c-green':'GREEN','c-yellow':
 function loadQuestion(){
   if (qIdx >= currentQueue.length){endOfRound(); return;}
   if (currentRoundIdx >= ROUNDS.length){endGameSequence(); return;}
-
-  locked = false;
-  const q = currentQueue[qIdx];
-  pic.textContent = q.pic;
-  pic.classList.remove('vibrate');
-
+  locked = false; const q = currentQueue[qIdx]; pic.textContent = q.pic; pic.classList.remove('vibrate');
   wordDisplay.innerHTML = '';
-  const dropZone = document.createElement('div');
-  dropZone.className = 'drop-zone';
-  dropZone.id = 'dropZone';
-  dropZone.dataset.answer = q.letter;
-  wordDisplay.appendChild(dropZone);
-
+  const dropZone = document.createElement('div'); dropZone.className = 'drop-zone'; dropZone.id = 'dropZone';
+  dropZone.dataset.answer = q.letter; wordDisplay.appendChild(dropZone);
   const rest = q.word.slice(1);
-  if (rest){
-    const r = document.createElement('span');
-    r.className = 'letter';
-    r.textContent = rest;
-    wordDisplay.appendChild(r);
-  }
-
+  if (rest){ const r = document.createElement('span'); r.className = 'letter'; r.textContent = rest; wordDisplay.appendChild(r); }
   const roundLetters = ROUNDS[currentRoundIdx].letters;
   const otherLetters = roundLetters.filter(l => l !== q.letter);
   const allOtherLetters = [];
   ROUNDS.forEach((r,i) => {if(i !== currentRoundIdx){r.letters.forEach(l => {if(!allOtherLetters.includes(l)) allOtherLetters.push(l);});}});
-
   const distractors = shuffle([...otherLetters, ...shuffle(allOtherLetters).slice(0, 3)]);
   const uniqueDist = [...new Set(distractors)].slice(0, 5);
   const letterPool = shuffle([q.letter, ...uniqueDist]);
   const colorPool = shuffle([...CHIP_COLORS]).slice(0, letterPool.length);
-
-  bank.innerHTML = '';
-  correctLetterColor = null;
+  bank.innerHTML = ''; correctLetterColor = null;
   letterPool.forEach((l,i)=>{
-    const c = document.createElement('div');
-    c.className = 'chip ' + colorPool[i];
-    c.textContent = l;
-    c.dataset.letter = l;
-    c.dataset.colorName = COLOR_NAMES[colorPool[i]];
+    const c = document.createElement('div'); c.className = 'chip ' + colorPool[i]; c.textContent = l;
+    c.dataset.letter = l; c.dataset.colorName = COLOR_NAMES[colorPool[i]];
     if (l === q.letter) correctLetterColor = COLOR_NAMES[colorPool[i]];
-    bank.appendChild(c);
-    attachDrag(c);
+    bank.appendChild(c); attachDrag(c);
   });
-
-  progEl.textContent = qIdx+1;
-  progBox.classList.remove('flash'); void progBox.offsetWidth;
-  progBox.classList.add('flash');
-
-  froggyAnim('peek');
-  froggySpeak(`What letter does "${q.word}" start with?`, true);
-  scheduleHelp();
-  startTimer();
+  progEl.textContent = qIdx+1; progBox.classList.remove('flash'); void progBox.offsetWidth; progBox.classList.add('flash');
+  froggyAnim('peek'); froggySpeak(`What letter does "${q.word}" start with?`, true);
+  scheduleHelp(); startTimer();
 }
 
 function attachDrag(chip){
   let ghost = null, isDragging=false;
   chip.addEventListener('pointerdown', e=>{
-    if (chip.classList.contains('used') || locked) return;
-    e.preventDefault();
-    chip.setPointerCapture(e.pointerId);
-    ghost = chip.cloneNode(true);
-    ghost.classList.add('ghost');
-    ghost.style.left = e.clientX+'px';
-    ghost.style.top = e.clientY+'px';
-    document.body.appendChild(ghost);
-    chip.classList.add('dragging');
-    isDragging = true;
+    if (chip.classList.contains('used') || locked) return; e.preventDefault(); chip.setPointerCapture(e.pointerId);
+    ghost = chip.cloneNode(true); ghost.classList.add('ghost'); ghost.style.left = e.clientX+'px'; ghost.style.top = e.clientY+'px';
+    document.body.appendChild(ghost); chip.classList.add('dragging'); isDragging = true;
   });
   chip.addEventListener('pointermove', e=>{
-    if (!isDragging) return;
-    ghost.style.left = e.clientX+'px';
-    ghost.style.top = e.clientY+'px';
+    if (!isDragging) return; ghost.style.left = e.clientX+'px'; ghost.style.top = e.clientY+'px';
     const dz = document.getElementById('dropZone');
-    if (dz && pointInRect(e.clientX, e.clientY, dz)) dz.classList.add('hover');
-    else if (dz) dz.classList.remove('hover');
+    if (dz && pointInRect(e.clientX, e.clientY, dz)) dz.classList.add('hover'); else if (dz) dz.classList.remove('hover');
   });
   chip.addEventListener('pointerup', e=>{
-    if (!isDragging) return;
-    isDragging = false;
-    chip.classList.remove('dragging');
-    if (ghost) ghost.remove();
-    const dz = document.getElementById('dropZone');
-    if (dz) dz.classList.remove('hover');
+    if (!isDragging) return; isDragging = false; chip.classList.remove('dragging'); if (ghost) ghost.remove();
+    const dz = document.getElementById('dropZone'); if (dz) dz.classList.remove('hover');
     if (dz && pointInRect(e.clientX, e.clientY, dz)) handleDrop(chip, dz);
   });
-  chip.addEventListener('pointercancel', ()=>{
-    isDragging = false;
-    chip.classList.remove('dragging');
-    if (ghost) ghost.remove();
-  });
+  chip.addEventListener('pointercancel', ()=>{ isDragging = false; chip.classList.remove('dragging'); if (ghost) ghost.remove(); });
 }
-
-function pointInRect(x,y,el){
-  const r = el.getBoundingClientRect();
-  return x>=r.left && x<=r.right && y>=r.top && y<=r.bottom;
-}
+function pointInRect(x,y,el){ const r = el.getBoundingClientRect(); return x>=r.left && x<=r.right && y>=r.top && y<=r.bottom; }
 
 function handleDrop(chip, dz){
   if (locked || dz.classList.contains('filled')) return;
-  const chosen = chip.dataset.letter;
-  const answer = dz.dataset.answer;
-
-  dz.textContent = chosen;
-  dz.classList.add('filled');
-  chip.classList.add('used');
-  soundJump();
-
+  const chosen = chip.dataset.letter; const answer = dz.dataset.answer;
+  dz.textContent = chosen; dz.classList.add('filled'); chip.classList.add('used'); soundJump();
   if (chosen === answer){
-    locked = true;
-    stopTimer();
-    clearTimeout(helpTimeout);
-    helpWrap.classList.remove('visible');
-    clearFlyCloud();
-    dz.classList.add('correct');
-    froggyAnim('jump');
-    setTimeout(()=>{froggyAnim('smile'); froggyAnim('lick');}, 400);
-    soundCorrect();
-
+    locked = true; stopTimer(); clearTimeout(helpTimeout); helpWrap.classList.remove('visible'); clearFlyCloud();
+    dz.classList.add('correct'); froggyAnim('jump'); setTimeout(()=>{froggyAnim('smile'); froggyAnim('lick');}, 400); soundCorrect();
     const elapsed = (Date.now() - questionStartTime) / 1000;
     const timeRatio = Math.max(0, Math.min(1, 1 - elapsed/ROUND_TIME));
-    const points = Math.round(MAX_POINTS_PER_Q * timeRatio);
-    const finalPoints = Math.max(10, points);
-
-    score += finalPoints;
-    scoreEl.textContent = score;
-    scoreBox.classList.remove('flash'); void scoreBox.offsetWidth;
-    scoreBox.classList.add('flash');
-    showPoints(finalPoints);
-
-    const q = currentQueue[qIdx];
-    const praise = randomPraise();
-    froggySpeak(`${praise} ${q.word.toUpperCase()}!`, false);
-    showFeedback('✅','var(--good)');
-    confettiBurst();
+    const points = Math.round(MAX_POINTS_PER_Q * timeRatio); const finalPoints = Math.max(10, points);
+    score += finalPoints; scoreEl.textContent = score;
+    scoreBox.classList.remove('flash'); void scoreBox.offsetWidth; scoreBox.classList.add('flash');
+    showPoints(finalPoints); const q = currentQueue[qIdx];
+    froggySpeak(`${randomPraise()} ${q.word.toUpperCase()}!`, false); showFeedback('✅','var(--good)'); confettiBurst();
     setTimeout(()=>{qIdx++; loadQuestion();}, 2400);
   } else {
-    locked = true;
-    stopTimer();
-    clearTimeout(helpTimeout);
-    helpWrap.classList.remove('visible');
-    clearFlyCloud();
-    dz.classList.add('wrong');
-    froggyAnim('shake');
-    soundWrong();
-    const q = currentQueue[qIdx];
-    froggySpeak(`Oops! The answer was "${q.letter.toUpperCase()}".`, false);
-    showFeedback('❌','var(--bad)');
-    setTimeout(()=>{qIdx++; loadQuestion();}, 2200);
+    locked = true; stopTimer(); clearTimeout(helpTimeout); helpWrap.classList.remove('visible'); clearFlyCloud();
+    dz.classList.add('wrong'); froggyAnim('shake'); soundWrong();
+    const q = currentQueue[qIdx]; froggySpeak(`Oops! The answer was "${q.letter.toUpperCase()}".`, false);
+    showFeedback('❌','var(--bad)'); setTimeout(()=>{qIdx++; loadQuestion();}, 2200);
   }
 }
 
-function froggyAnim(name){
-  froggy.classList.remove('jump','shake','celebrate','blink','wiggle','peek','lick','smile','hop-side','spin');
-  void froggy.offsetWidth;
-  froggy.classList.add(name);
-}
-setInterval(()=>{
-  if (locked) return;
-  const r = Math.random();
-  if (r < 0.2) froggyAnim('blink');
-  else if (r < 0.35) froggyAnim('wiggle');
-  else if (r < 0.48) froggyAnim('peek');
-  else if (r < 0.6) froggyAnim('hop-side');
-  else if (r < 0.7) froggyAnim('spin');
-}, 2500);
-
+function froggyAnim(name){ froggy.classList.remove('jump','shake','celebrate','blink','wiggle','peek','lick','smile','hop-side','spin'); void froggy.offsetWidth; froggy.classList.add(name); }
+setInterval(()=>{ if (locked) return; const r = Math.random(); if (r < 0.2) froggyAnim('blink'); else if (r < 0.35) froggyAnim('wiggle'); else if (r < 0.48) froggyAnim('peek'); else if (r < 0.6) froggyAnim('hop-side'); else if (r < 0.7) froggyAnim('spin'); }, 2500);
 function froggySpeak(text, withFlies){
-  bubbleText.textContent = text;
-  bubble.classList.remove('shout'); void bubble.offsetWidth;
-  bubble.classList.add('shout');
-  if (withFlies){
-    spawnFlyCloud();
-  } else {
-    clearFlyCloud();
-  }
+  bubbleText.textContent = text; bubble.classList.remove('shout'); void bubble.offsetWidth; bubble.classList.add('shout');
+  if (withFlies) spawnFlyCloud(); else clearFlyCloud();
 }
-
-function showFeedback(emoji, color){
-  feedbackText.textContent = emoji;
-  feedbackText.style.color = color;
-  feedback.classList.remove('show'); void feedback.offsetWidth;
-  feedback.classList.add('show');
-  setTimeout(()=>feedback.classList.remove('show'), 1200);
-}
-
+function showFeedback(emoji, color){ feedbackText.textContent = emoji; feedbackText.style.color = color; feedback.classList.remove('show'); void feedback.offsetWidth; feedback.classList.add('show'); setTimeout(()=>feedback.classList.remove('show'), 1200); }
 function confettiBurst(){
   const colors = ['#ff006e','#ffbe0b','#2fbf71','#00b4d8','#9b5de5','#f15bb5','#ff3b3b','#3a86ff'];
   for (let i=0; i<30; i++){
-    const c = document.createElement('div');
-    c.className = 'confetti';
-    c.style.background = colors[Math.floor(Math.random()*colors.length)];
-    c.style.left = (50 + (Math.random()-0.5)*30) + '%';
-    c.style.top = '50%';
-    c.style.borderRadius = Math.random()>.5 ? '50%' : '2px';
-    document.body.appendChild(c);
-    const dx = (Math.random()-0.5)*600;
-    const dy = -200 - Math.random()*400;
-    const rot = Math.random()*720;
-    c.animate([
-      {transform:'translate(0,0) rotate(0)', opacity:1},
-      {transform:`translate(${dx}px,${dy}px) rotate(${rot}deg)`, opacity:0}
-    ], {duration:1200+Math.random()*600, easing:'cubic-bezier(.2,.6,.3,1)'});
+    const c = document.createElement('div'); c.className = 'confetti'; c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.left = (50 + (Math.random()-0.5)*30) + '%'; c.style.top = '50%'; c.style.borderRadius = Math.random()>.5 ? '50%' : '2px';
+    document.body.appendChild(c); const dx = (Math.random()-0.5)*600; const dy = -200 - Math.random()*400; const rot = Math.random()*720;
+    c.animate([{transform:'translate(0,0) rotate(0)', opacity:1}, {transform:`translate(${dx}px,${dy}px) rotate(${rot}deg)`, opacity:0}], {duration:1200+Math.random()*600, easing:'cubic-bezier(.2,.6,.3,1)'});
     setTimeout(()=>c.remove(), 2000);
   }
 }
-
 function endOfRound(){
-  stopTimer();
-  clearFlyCloud();
-  currentRoundIdx++;
+  stopTimer(); clearFlyCloud(); currentRoundIdx++;
   if (currentRoundIdx >= ROUNDS.length){endGameSequence(); return;}
-  froggyAnim('celebrate');
-  froggySpeak(`Round done! On to the next one!`, false);
-  soundFanfare();
+  froggyAnim('celebrate'); froggySpeak(`Round done! On to the next one!`, false); soundFanfare();
   for (let i=0; i<3; i++) setTimeout(confettiBurst, i*300);
-  setTimeout(()=>{
-    buildRoundQueue();
-    qIdx = 0;
-    showRoundIntro(currentRoundIdx, ()=>{loadQuestion();});
-  }, 2500);
+  setTimeout(()=>{ buildRoundQueue(); qIdx = 0; showRoundIntro(currentRoundIdx, ()=>{loadQuestion();}); }, 2500);
 }
-
 function endGameSequence(){
-  stopTimer();
-  stopWandering();
-  clearFlyCloud();
-  addToHallOfFame(playerName, score);
-  endPlayerName.textContent = `🌟 ${playerName} 🌟`;
-  finalScore.textContent = score;
-  renderHallOfFame(playerName, score);
-  endGame.classList.add('show');
-  froggyAnim('celebrate');
-  soundFanfare();
-  setTimeout(()=>soundFanfare(), 800);
+  stopTimer(); stopWandering(); clearFlyCloud(); addToHallOfFame(playerName, score);
+  endPlayerName.textContent = `🌟 ${playerName} 🌟`; finalScore.textContent = score;
+  renderHallOfFame(playerName, score); endGame.classList.add('show'); froggyAnim('celebrate');
+  soundFanfare(); setTimeout(()=>soundFanfare(), 800);
   for (let i=0; i<8; i++) setTimeout(confettiBurst, i*400);
   setTimeout(async ()=>{await saveHallOfFameToFile();}, 2000);
 }
+playAgain.addEventListener('click', ()=>{ endGame.classList.remove('show'); currentRoundIdx = 0; score = 0; scoreEl.textContent = 0; startFresh(); });
+downloadHofBtn.addEventListener('click', async ()=>{ await saveHallOfFameToFile(); beep(880,0.1,'sine',0.15); });
 
-playAgain.addEventListener('click', ()=>{
-  endGame.classList.remove('show');
-  currentRoundIdx = 0;
-  score = 0;
-  scoreEl.textContent = 0;
-  startFresh();
-});
-
-downloadHofBtn.addEventListener('click', async ()=>{
-  await saveHallOfFameToFile();
-  beep(880,0.1,'sine',0.15);
-});
-
-function showNameDialog(){
-  const saved = loadPlayerName();
-  nameInput.value = saved;
-  nameDialogMask.classList.add('show');
-  setTimeout(()=>nameInput.focus(), 400);
-}
-
+function showNameDialog(){ const saved = loadPlayerName(); nameInput.value = saved; nameDialogMask.classList.add('show'); setTimeout(()=>nameInput.focus(), 400); }
 function submitName(){
   const name = nameInput.value.trim();
-  if (!name){
-    nameInput.style.borderColor = '#e63946';
-    nameInput.focus();
-    beep(220,0.2,'sawtooth',0.15);
-    return;
-  }
-  playerName = name;
-  savePlayerName(name);
-  playerPill.textContent = '👤 ' + name;
-  nameDialogMask.classList.remove('show');
-  beep(880,0.1,'sine',0.15);
-  startFresh();
+  if (!name){ nameInput.style.borderColor = '#e63946'; nameInput.focus(); beep(220,0.2,'sawtooth',0.15); return; }
+  playerName = name; savePlayerName(name); playerPill.textContent = '👤 ' + name;
+  nameDialogMask.classList.remove('show'); beep(880,0.1,'sine',0.15); startFresh();
 }
+nameGo.addEventListener('click', submitName); nameInput.addEventListener('keydown', e=>{if(e.key === 'Enter') submitName();});
+function startFresh(){ buildRoundQueue(); qIdx = 0; startWandering(); showRoundIntro(0, ()=>{loadQuestion();}); }
 
-nameGo.addEventListener('click', submitName);
-nameInput.addEventListener('keydown', e=>{if(e.key === 'Enter') submitName();});
-
-function startFresh(){
-  buildRoundQueue();
-  qIdx = 0;
-  startWandering();
-  showRoundIntro(0, ()=>{loadQuestion();});
-}
-
-// ===== PRESERVED SHARE FUNCTIONS =====
 function setupShareButtons() {
   const url = window.location.href.split('?')[0].split('#')[0];
   const text = "Check out Froggy's Phonics 1 Adventure! 🐸";
@@ -1258,21 +823,16 @@ function setupShareButtons() {
   document.getElementById('fbShare').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
   document.getElementById('liShare').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
 }
-
 function copyLink() {
   const cleanUrl = window.location.href.split('?')[0].split('#')[0];
   navigator.clipboard.writeText(cleanUrl).then(() => {
     const toast = document.createElement('div');
     toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#0d0d0d;color:#2fbf71;padding:8px 18px;border-radius:20px;font-size:0.8em;font-weight:bold;z-index:1000;border:1px solid #2fbf71;';
-    toast.textContent = '✓ Link copied!';
-    document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 2000);
+    toast.textContent = '✓ Link copied!'; document.body.appendChild(toast); setTimeout(() => toast.remove(), 2000);
   });
 }
 
-showNameDialog();
-setupShareButtons();
-document.addEventListener('pointerdown', ()=>{getAudio();}, {once:true});
+showNameDialog(); setupShareButtons(); document.addEventListener('pointerdown', ()=>{getAudio();}, {once:true});
 </script>
 
 <!-- GoatCounter Tracking -->
