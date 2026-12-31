@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -166,12 +165,14 @@
       <option value="72">72</option>
     </select>
   </div>
+
   <div class="tool-group">
     <button class="tool-btn" onclick="execCmd('bold')" title="Bold (Ctrl+B)"><b>B</b></button>
     <button class="tool-btn" onclick="execCmd('italic')" title="Italic (Ctrl+I)"><i>I</i></button>
     <button class="tool-btn" onclick="execCmd('underline')" title="Underline (Ctrl+U)"><u>U</u></button>
     <button class="tool-btn" onclick="execCmd('strikeThrough')" title="Strikethrough"><s>S</s></button>
   </div>
+
   <div class="tool-group">
     <span class="tool-label">Text:</span>
     <div class="color-swatch" style="background:#000" onclick="applyTextColor('#000000')" title="Black"></div>
@@ -186,6 +187,12 @@
     <div class="color-swatch" style="background:#78350f" onclick="applyTextColor('#78350f')" title="Brown"></div>
     <div class="color-swatch" style="background:#eab308" onclick="applyTextColor('#eab308')" title="Yellow"></div>
   </div>
+
+  <!-- NEW DEFAULT BUTTON -->
+  <div class="tool-group">
+    <button class="tool-btn" onclick="clearColors()" title="Reset text and highlight to default" style="width: auto; padding: 0 6px; font-size: 0.65em; font-weight: 900;">Default</button>
+  </div>
+
   <div class="tool-group">
     <span class="tool-label">HL:</span>
     <div class="color-swatch" style="background:repeating-linear-gradient(45deg,#fff,#fff 3px,#f87171 3px,#f87171 5px)" onclick="applyHighlight('transparent')" title="No highlight"></div>
@@ -201,20 +208,23 @@
     <div class="color-swatch" style="background:#d6a770" onclick="applyHighlight('#d6a770')" title="Brown"></div>
     <div class="color-swatch" style="background:#fde047" onclick="applyHighlight('#fde047')" title="Yellow"></div>
   </div>
+
   <div class="tool-group">
     <button class="tool-btn" onclick="execCmd('justifyLeft')" title="Align Left">⬅</button>
     <button class="tool-btn" onclick="execCmd('justifyCenter')" title="Center">⬌</button>
     <button class="tool-btn" onclick="execCmd('justifyRight')" title="Align Right">➡</button>
     <button class="tool-btn" onclick="execCmd('justifyFull')" title="Justify">☰</button>
   </div>
+
   <div class="tool-group">
     <button class="tool-btn" onclick="execCmd('insertUnorderedList')" title="Bullet List">•≡</button>
     <button class="tool-btn" onclick="execCmd('insertOrderedList')" title="Numbered List">1≡</button>
     <button class="tool-btn" onclick="execCmd('outdent')" title="Decrease Indent">⇤</button>
     <button class="tool-btn" onclick="execCmd('indent')" title="Increase Indent">⇥</button>
   </div>
+
   <div class="tool-group">
-    <button class="tool-btn" onclick="execCmd('removeFormat')" title="Clear Formatting">🧹</button>
+    <button class="tool-btn" onclick="execCmd('removeFormat')" title="Clear All Formatting">🧹</button>
     <button class="tool-btn" onclick="execCmd('undo')" title="Undo (Ctrl+Z)">↶</button>
     <button class="tool-btn" onclick="execCmd('redo')" title="Redo (Ctrl+Y)">↷</button>
   </div>
@@ -330,6 +340,16 @@
     document.execCommand('styleWithCSS', false, true);
     document.execCommand(command, false, value);
     closeAllMenus();
+    scheduleStatsUpdate();
+  }
+
+  // ===== NEW: CLEAR COLORS FUNCTION =====
+  function clearColors() {
+    editor.focus();
+    restoreSelection();
+    document.execCommand('styleWithCSS', false, true);
+    document.execCommand('foreColor', false, '#000000');
+    document.execCommand('hiliteColor', false, 'transparent');
     scheduleStatsUpdate();
   }
 
