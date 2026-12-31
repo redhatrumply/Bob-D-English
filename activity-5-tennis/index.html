@@ -1,1 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Development of Tennis</title>
 
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG">
+
+<style>
+  :root {
+    --bg-primary: #f5f5f7;
+    --bg-secondary: #ffffff;
+    --bg-tertiary: #e8eef5;
+    --text-primary: #0d2847;
+    --text-secondary: #4a5f7a;
+    --accent: #1e3a5f;
+    --accent-soft: #6ba3d6;
+    --accent-white: #ffffff;
+    --border-color: #b8c5d6;
+    --frame-color: #0d2847;
+    --frame-inner: #6ba3d6;
+    --panel-border: #1e3a5f;
+    --icon-grey: #4a5f7a;
+    --highlight-bg: #dbe7f3;
+    --wrong-red: #c0392b;
+    --correct-green: #27ae60;
+  }
+
+  body {
+    font-family: 'Baskerville', 'Book Antiqua', Georgia, serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 15px;
+    line-height: 1.5;
+    border: 18px solid var(--frame-color);
+    outline: 4px solid var(--frame-inner);
+    outline-offset: -22px;
+    box-sizing: border-box;
+    min-height: 100vh;
+    zoom: 1.75;
+  }
+
+  h1, h2, h3, h4 { 
+    font-family: 'Baskerville', Georgia, serif; 
+    font-weight: 700; 
+    margin: 0 0 8px 0;
+  }
+
+  h1 { 
+    color: var(--accent); 
+    text-align: center; 
+    font-size: 1.6rem; 
+    font-style: italic;
+    letter-spacing: 0.5px;
+    margin-top: 70px;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--accent-soft);
+    font-size: 1.1rem;
+    font-style: italic;
+    margin-top: -4px;
+    margin-bottom: 15px;
+  }
+
+  h2 { 
+    color: var(--accent); 
+    border-bottom: 2px solid var(--accent-soft); 
+    padding-bottom: 4px; 
+    margin-top: 15px; 
+    font-size: 1.15rem;
+  }
+
+  h3 { 
+    color: var(--accent-soft); 
+    margin-bottom: 6px; 
+    font-style: italic;
+    font-size: 1rem;
+  }
+
+  h4 { font-size: 0.95rem; }
+
+  .container { max-width: 1000px; margin: 0 auto; position: relative; }
+
+  .union-jack {
+    position: absolute;
+    top: 35px;
+    left: 70px;
+    width: 80px;
+    height: 53px;
+    z-index: 10;
+    opacity: 0.85;
+    border: 2px solid var(--accent);
+    border-radius: 3px;
+  }
+
+  .logo-icon {
+    position: absolute;
+    top: 30px;
+    right: 70px;
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background-color: transparent;
+    z-index: 11;
+    opacity: 1;
+    pointer-events: auto;
+    cursor: help;
+  }
+
+  .qr-code-wrapper {
+    display: block;
+    margin: 20px auto 0 auto;
+    width: 120px;
+    height: 120px;
+    padding: 20px;
+    background: transparent;
+    cursor: help;
+  }
+
+  .qr-code {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+    background-color: transparent;
+    opacity: 0.6;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .qr-code-wrapper:hover .qr-code {
+    opacity: 1;
+  }
+
+  .grid-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .panel {
+    background: var(--bg-secondary);
+    border: 3px solid var(--panel-border);
+    border-radius: 10px;
+    padding: 15px 20px;
+    box-shadow: 0 3px 8px rgba(13, 40, 71, 0.1);
+    position: relative;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed var(--border-color);
+  }
+
+  .section-header .section-icon {
+    width: 50px;
+    height: 50px;
+    color: var(--accent-soft);
+    flex-shrink: 0;
+  }
+
+  .section-header .section-title { flex-grow: 1; }
+
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .vocab-card {
+    background: var(--bg-tertiary);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 3px solid var(--accent-soft);
+  }
+
+  .vocab-card .vocab-word { font-weight: 700; color: var(--accent); font-size: 0.95rem; display: inline; }
+  .vocab-card .vocab-pos { color: var(--accent-soft); font-size: 0.8rem; font-style: italic; margin-left: 4px; }
+  .vocab-card .vocab-number {
+    display: inline-block; background: var(--accent); color: var(--accent-white);
+    width: 20px; height: 20px; border-radius: 50%; text-align: center;
+    line-height: 20px; font-size: 0.7rem; font-weight: 700; margin-right: 4px;
+    font-style: normal; font-family: system-ui, sans-serif;
+  }
+
+  .reading-paragraph {
+    background: var(--bg-tertiary); padding: 15px 18px; border-radius: 8px;
+    margin-bottom: 10px; border-left: 4px solid var(--accent);
+  }
+
+  .reading-text {
+    color: var(--text-primary); font-size: 0.98rem; line-height: 1.75; text-align: justify; margin: 0;
+  }
+
+  .reading-text .highlight-word {
+    color: var(--accent); font-weight: 700; background: var(--highlight-bg); padding: 1px 4px; border-radius: 3px;
+  }
+
+  .grammar-block {
+    background: var(--bg-tertiary); padding: 12px 15px; border-radius: 8px;
+    margin-bottom: 10px; border-left: 4px solid var(--accent-soft);
+  }
+
+  .grammar-block h4 { color: var(--accent); margin: 0 0 8px 0; }
+
+  .grammar-example {
+    background: var(--accent-white); padding: 8px 12px; border-radius: 5px;
+    margin-bottom: 6px; border-left: 3px solid var(--accent-soft); font-size: 0.92rem; line-height: 1.5;
+  }
+
+  .grammar-example .verb-highlight {
+    color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-color: var(--accent-soft);
+  }
+
+  .grammar-example .context-note {
+    display: block; font-size: 0.78rem; color: var(--text-secondary); font-style: italic; margin-top: 2px;
+  }
+
+  .cloze-exercise {
+    background: var(--accent-white); padding: 10px 14px; border-radius: 6px;
+    margin-bottom: 8px; border: 1px dashed var(--border-color); font-size: 0.92rem; line-height: 1.6;
+  }
+
+  .cloze-exercise .cloze-number {
+    display: inline-block; background: var(--accent-soft); color: var(--accent-white);
+    width: 20px; height: 20px; border-radius: 50%; text-align: center;
+    line-height: 20px; font-size: 0.7rem; font-weight: 700; margin-right: 6px;
+    font-family: system-ui, sans-serif;
+  }
+
+  .cloze-blank {
+    display: inline-block; min-width: 90px; border-bottom: 2px solid var(--accent);
+    margin: 0 3px; color: var(--accent); font-weight: 700;
+  }
+
+  .question-box {
+    background: var(--accent-white); padding: 14px 18px; border-radius: 8px;
+    margin: 12px 0; border: 2px solid var(--accent); text-align: center;
+    font-size: 1rem; font-weight: 600; color: var(--accent);
+  }
+
+  .question-box .question-icon { display: inline-block; margin-right: 8px; font-size: 1.2rem; }
+
+  .grammar-reference {
+    background: var(--bg-tertiary); padding: 15px 18px; border-radius: 8px;
+    margin-top: 12px; border-left: 4px solid var(--accent);
+  }
+
+  .grammar-reference h4 { color: var(--accent); margin: 0 0 10px 0; font-size: 1rem; }
+  .grammar-reference h5 { color: var(--accent-soft); margin: 12px 0 6px 0; font-size: 0.92rem; font-style: italic; }
+  .grammar-reference p { margin: 0 0 8px 0; font-size: 0.9rem; line-height: 1.6; color: var(--text-primary); }
+
+  .grammar-reference .rule-box {
+    background: var(--accent-white); padding: 8px 12px; border-radius: 5px;
+    margin: 6px 0; border-left: 3px solid var(--accent-soft); font-size: 0.88rem;
+  }
+
+  .grammar-reference .rule-box .rule-highlight { color: var(--accent); font-weight: 700; }
+
+  .grammar-reference .time-phrase-table {
+    width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 0.88rem;
+  }
+
+  .grammar-reference .time-phrase-table th {
+    background: var(--accent); color: var(--accent-white); padding: 6px 10px; text-align: left; font-weight: 600;
+  }
+
+  .grammar-reference .time-phrase-table td {
+    background: var(--accent-white); padding: 6px 10px; border-bottom: 1px solid var(--border-color);
+  }
+
+  .grammar-reference .time-phrase-table td:first-child { font-weight: 600; color: var(--accent); }
+
+  .verb-exercise {
+    background: var(--bg-tertiary); padding: 15px 18px; border-radius: 8px; margin-bottom: 10px;
+  }
+
+  .verb-exercise p.intro { color: var(--text-secondary); font-style: italic; margin: 0 0 10px 0; font-size: 0.9rem; }
+
+  .verb-item {
+    background: var(--accent-white); padding: 10px 14px; border-radius: 6px;
+    margin-bottom: 8px; border-left: 3px solid var(--accent); font-size: 0.92rem; line-height: 1.6;
+  }
+
+  .verb-item .verb-prompt { color: var(--accent); font-weight: 700; font-style: italic; }
+  .verb-item .verb-line { display: inline-block; min-width: 200px; border-bottom: 1px solid var(--border-color); margin-left: 4px; }
+
+  .further-vocab-item {
+    background: var(--bg-tertiary); padding: 10px 14px; border-radius: 6px;
+    margin-bottom: 8px; border-left: 3px solid var(--accent-soft);
+  }
+
+  .further-vocab-item .fv-word { font-weight: 700; color: var(--accent); font-size: 1rem; display: inline; }
+  .further-vocab-item .fv-pos { color: var(--accent-soft); font-size: 0.8rem; font-style: italic; margin-left: 4px; }
+  .further-vocab-item .fv-example {
+    display: block; color: var(--text-primary); font-size: 0.9rem; margin-top: 4px;
+    font-style: italic; padding-left: 10px; border-left: 2px solid var(--border-color);
+  }
+
+  /* Drag & Drop Exercise */
+  .drag-instructions {
+    background: var(--bg-tertiary); padding: 10px 14px; border-radius: 6px;
+    color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 12px;
+    border-left: 3px solid var(--accent); font-style: italic;
+  }
+
+  .word-bank {
+    background: var(--accent-white); padding: 12px 15px; border-radius: 6px;
+    margin-bottom: 12px; border: 2px dashed var(--accent-soft); min-height: 60px;
+  }
+
+  .word-bank h4 { color: var(--accent); margin: 0 0 8px 0; font-size: 0.95rem; }
+
+  .word-list { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .word-chip {
+    background: var(--accent); color: var(--accent-white); padding: 6px 14px;
+    border-radius: 14px; font-size: 0.9rem; font-weight: 600; cursor: grab;
+    user-select: none; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    box-shadow: 0 2px 4px rgba(13, 40, 71, 0.15); font-family: 'Baskerville', Georgia, serif;
+  }
+
+  .word-chip:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(13, 40, 71, 0.25);
+    background: var(--accent-soft);
+  }
+
+  .word-chip:active { cursor: grabbing; }
+  .word-chip.dragging { opacity: 0.4; }
+  .word-chip.wrong { animation: flash-wrong 0.6s ease; }
+
+  @keyframes flash-wrong {
+    0% { background: var(--accent); transform: scale(1); }
+    25% { background: var(--wrong-red); transform: scale(1.15); }
+    50% { background: var(--wrong-red); transform: scale(1); }
+    75% { background: var(--wrong-red); transform: scale(1.1); }
+    100% { background: var(--accent); transform: scale(1); }
+  }
+
+  .gap-fill-passage {
+    background: var(--bg-tertiary); padding: 18px; border-radius: 8px;
+    font-size: 0.98rem; line-height: 2.2; text-align: justify;
+  }
+
+  .gap {
+    display: inline-block; min-width: 110px; min-height: 28px;
+    border: 2px dashed var(--accent-soft); border-radius: 4px;
+    margin: 0 4px; padding: 2px 8px; color: var(--accent); font-weight: 700;
+    text-align: center; vertical-align: middle; background: var(--accent-white);
+    transition: background 0.2s ease, border 0.2s ease, transform 0.2s ease;
+  }
+
+  .gap.drag-over {
+    background: var(--highlight-bg); border: 2px dashed var(--accent); transform: scale(1.05);
+  }
+
+  .gap.filled {
+    background: var(--accent); color: var(--accent-white); border: 2px solid var(--accent);
+    border-style: solid; cursor: default; font-family: 'Baskerville', Georgia, serif;
+  }
+
+  .gap.filled-correct {
+    background: var(--correct-green); border-color: var(--correct-green); color: var(--accent-white);
+  }
+
+  .completion-message {
+    background: var(--correct-green); color: var(--accent-white); padding: 12px 18px;
+    border-radius: 8px; text-align: center; font-weight: 700; font-size: 1rem;
+    margin-top: 12px; display: none; animation: fade-in 0.5s ease;
+  }
+
+  .completion-message.show { display: block; }
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reset-btn {
+    background: var(--accent-soft); color: var(--accent-white); border: none;
+    padding: 8px 18px; border-radius: 6px; font-weight: 600; font-size: 0.9rem;
+    cursor: pointer; margin-top: 10px; font-family: 'Baskerville', Georgia, serif;
+    transition: background 0.2s ease;
+  }
+
+  .reset-btn:hover { background: var(--accent); }
+
+  .copyright {
+    text-align: center; color: var(--text-secondary); font-size: 0.7rem;
+    margin-top: 20px; padding-top: 10px; border-top: 1px solid var(--border-color);
+    opacity: 0.7; font-style: italic;
+  }
+
+  @media (max-width: 700px) {
+    .vocab-grid { grid-template-columns: 1fr; }
+    body { zoom: 1; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="union-jack" viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" title="The United Kingdom">
+  <rect width="60" height="40" fill="#0d2847"/>
+  <path d="M0,0 L60,40 M60,0 L0,40" stroke="#6ba3d6" stroke-width="6" fill="none"/>
+  <path d="M0,0 L60,40 M60,0 L0,40" stroke="#e8eef5" stroke-width="2" fill="none"/>
+  <rect x="25" y="0" width="10" height="40" fill="#6ba3d6"/>
+  <rect x="0" y="15" width="60" height="10" fill="#6ba3d6"/>
+  <rect x="27" y="0" width="6" height="40" fill="#e8eef5"/>
+  <rect x="0" y="17" width="60" height="6" fill="#e8eef5"/>
+  <rect x="28" y="0" width="4" height="40" fill="#0d2847"/>
+  <rect x="0" y="18" width="60" height="4" fill="#0d2847"/>
+</svg>
+
+<img class="logo-icon" src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" alt="Teacher Bob English" title="Teacher Bob English">
+
+<div class="container">
+  <h1>The Development of Tennis</h1>
+  <p class="subtitle">with past and present tense</p>
+
+  <div class="grid-layout">
+
+    <!-- SECTION 1: PREREADING -->
+    <div class="panel">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="22" y="8" width="16" height="44"/><rect x="26" y="14" width="8" height="8"/><circle cx="30" cy="18" r="3"/>
+          <path d="M20 52 L40 52"/><path d="M18 56 L42 56"/><path d="M26 8 L26 4 L34 4 L34 8"/><path d="M28 4 L28 0 L32 0 L32 4"/>
+          <line x1="22" y1="28" x2="38" y2="28"/><line x1="22" y1="36" x2="38" y2="36"/><line x1="22" y1="44" x2="38" y2="44"/>
+        </svg>
+        <div class="section-title">
+          <h2>Prereading</h2>
+          <h3>Do you know what these words mean?</h3>
+        </div>
+      </div>
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </div>
+
+    <!-- SECTION 2: READING -->
+    <div class="panel">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="8" y="20" width="10" height="30"/><rect x="42" y="20" width="10" height="30"/><rect x="10" y="14" width="6" height="8"/>
+          <rect x="44" y="14" width="6" height="8"/><path d="M10 14 L13 8 L16 14"/><path d="M44 14 L47 8 L50 14"/>
+          <path d="M18 25 L42 25"/><path d="M18 30 L42 30"/><line x1="0" y1="50" x2="60" y2="50"/>
+          <line x1="10" y1="50" x2="10" y2="56"/><line x1="50" y1="50" x2="50" y2="56"/>
+        </svg>
+        <div class="section-title">
+          <h2>Reading</h2>
+        </div>
+      </div>
+
+      <div class="reading-paragraph">
+        <p class="reading-text">
+          Tennis <span class="highlight-word">originated</span> in France during the 12th century. At first, players <span class="highlight-word">hit</span> the ball with their hands. Later, they <span class="highlight-word">began</span> to use simple rackets made of wood. The game <span class="highlight-word">became</span> popular among French kings and nobles. By the 14th century, tennis had <span class="highlight-word">developed</span> into a <span class="highlight-word">court</span> game played on <span class="highlight-word">lawns</span>. The name "tennis" came from the French word "tenez", which means "to receive". French monks also played an early version of the game in monastery courtyards.
+        </p>
+      </div>
+
+      <div class="reading-paragraph">
+        <p class="reading-text">
+          In the 19th century, tennis developed further in England. Major Walter Wingfield <span class="highlight-word">created</span> a new version of the game in 1873. He <span class="highlight-word">called</span> it "lawn tennis". The sport quickly <span class="highlight-word">became</span> <span class="highlight-word">popular</span> <span class="highlight-word">worldwide</span>. The first <span class="highlight-word">tournament</span> at Wimbledon <span class="highlight-word">took place</span> in 1877. Since then, Wimbledon has become the most famous tennis tournament in the world. Players from many countries now <span class="highlight-word">compete</span> in this historic event every year.
+        </p>
+      </div>
+
+      <div class="reading-paragraph">
+        <p class="reading-text">
+          Today, millions of people <span class="highlight-word">play</span> tennis worldwide. <span class="highlight-word">Professional</span> players compete in tournaments across the globe. The <span class="highlight-word">equipment</span> has <span class="highlight-word">improved</span> significantly over the years. Modern rackets are lighter and stronger than older versions. Tennis is now an Olympic sport with great prestige. Millions of fans <span class="highlight-word">watch</span> matches on television and online. The game continues to develop, and new stars <span class="highlight-word">emerge</span> every year.
+        </p>
+      </div>
+    </div>
+
+    <!-- SECTION 3: GRAMMAR -->
+    <div class="panel">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="15" y="8" width="30" height="48" rx="2"/><rect x="18" y="14" width="24" height="6"/><rect x="18" y="24" width="24" height="6"/>
+          <rect x="18" y="34" width="24" height="6"/><rect x="18" y="44" width="24" height="6"/><path d="M22 8 L22 4 Q30 0 38 4 L38 8"/>
+          <line x1="30" y1="4" x2="30" y2="8"/>
+        </svg>
+        <div class="section-title">
+          <h2>Grammar</h2>
+          <h3>Past and Present Tense</h3>
+        </div>
+      </div>
+
+      <div class="grammar-block">
+        <h4>Past Tense — Examples from the first paragraph</h4>
+        <div class="grammar-example">Tennis <span class="verb-highlight">originated</span> in France during the 12th century.<span class="context-note">— from the first paragraph</span></div>
+        <div class="grammar-example">Players <span class="verb-highlight">hit</span> the ball with their hands at first.<span class="context-note">— from the first paragraph</span></div>
+        <div class="grammar-example">The game <span class="verb-highlight">became</span> popular among French kings.<span class="context-note">— from the first paragraph</span></div>
+      </div>
+
+      <div class="grammar-block">
+        <h4>Past Tense — Cloze Exercises</h4>
+        <p style="color:var(--text-secondary); font-style:italic; margin:0 0 8px 0; font-size:0.88rem;">Complete the sentences with the correct past tense form of the verb in brackets.</p>
+        <div class="cloze-exercise"><span class="cloze-number">1</span>Major Wingfield <span class="cloze-blank">&nbsp;</span> (create) a new version of the game in 1873.</div>
+        <div class="cloze-exercise"><span class="cloze-number">2</span>He <span class="cloze-blank">&nbsp;</span> (call) it "lawn tennis".</div>
+        <div class="cloze-exercise"><span class="cloze-number">3</span>The first tournament at Wimbledon <span class="cloze-blank">&nbsp;</span> (take place) in 1877.</div>
+        <div class="cloze-exercise"><span class="cloze-number">4</span>Later, players <span class="cloze-blank">&nbsp;</span> (begin) to use simple rackets made of wood.</div>
+        <div class="cloze-exercise"><span class="cloze-number">5</span>By the 14th century, tennis <span class="cloze-blank">&nbsp;</span> (develop) into a court game.</div>
+      </div>
+
+      <div class="grammar-block">
+        <h4>Present Tense — Examples from the final paragraph</h4>
+        <div class="grammar-example">Today, millions of people <span class="verb-highlight">play</span> tennis worldwide.<span class="context-note">— from the final paragraph</span></div>
+        <div class="grammar-example">Professional players <span class="verb-highlight">compete</span> in tournaments across the globe.<span class="context-note">— from the final paragraph</span></div>
+        <div class="grammar-example">The game <span class="verb-highlight">continues</span> to develop every year.<span class="context-note">— from the final paragraph</span></div>
+      </div>
+
+      <div class="grammar-block">
+        <h4>Present Tense — Cloze Exercises</h4>
+        <p style="color:var(--text-secondary); font-style:italic; margin:0 0 8px 0; font-size:0.88rem;">Complete the sentences with the correct present tense form of the verb in brackets.</p>
+        <div class="cloze-exercise"><span class="cloze-number">1</span>Millions of fans <span class="cloze-blank">&nbsp;</span> (watch) matches on television every year.</div>
+        <div class="cloze-exercise"><span class="cloze-number">2</span>Modern equipment <span class="cloze-blank">&nbsp;</span> (improve) significantly over time.</div>
+        <div class="cloze-exercise"><span class="cloze-number">3</span>New stars <span class="cloze-blank">&nbsp;</span> (emerge) every year.</div>
+        <div class="cloze-exercise"><span class="cloze-number">4</span>Players from many countries <span class="cloze-blank">&nbsp;</span> (compete) in Wimbledon.</div>
+        <div class="cloze-exercise"><span class="cloze-number">5</span>The sport <span class="cloze-blank">&nbsp;</span> (remain) popular worldwide.</div>
+      </div>
+
+      <div class="question-box">
+        <span class="question-icon">🎾</span>
+        How many new stars of tennis can you name?
+      </div>
+
+      <div class="grammar-reference">
+        <h4>Grammar Reference</h4>
+        <h5>Using "remain" and "remains"</h5>
+        <p>The verb <strong>remain</strong> means "to stay the same" or "to continue to be". It is a regular verb, so we add <span class="rule-highlight">-s</span> for third person singular (he/she/it).</p>
+        <div class="rule-box">
+          <strong>Present tense forms:</strong><br>
+          I / you / we / they <span class="rule-highlight">remain</span><br>
+          He / she / it <span class="rule-highlight">remains</span>
+        </div>
+        <div class="rule-box">
+          <strong>Examples:</strong><br>
+          • The sport <span class="rule-highlight">remains</span> popular worldwide.<br>
+          • Wimbledon <span class="rule-highlight">remains</span> the most famous tournament.<br>
+          • Modern rackets <span class="rule-highlight">remain</span> lighter than older versions.<br>
+          • The rules of tennis <span class="rule-highlight">remain</span> almost the same.
+        </div>
+
+        <h5>Using Time Phrases to Identify Tense</h5>
+        <p>Time phrases help us choose the correct tense. Look for these clues:</p>
+        <table class="time-phrase-table">
+          <tr><th>Time Phrase</th><th>Tense</th><th>Example</th></tr>
+          <tr><td>in the 12th century</td><td>Past</td><td>Tennis originated in the 12th century.</td></tr>
+          <tr><td>in 1873</td><td>Past</td><td>Wingfield created a new version in 1873.</td></tr>
+          <tr><td>at first</td><td>Past</td><td>At first, players hit the ball with their hands.</td></tr>
+          <tr><td>later</td><td>Past</td><td>Later, they began to use rackets.</td></tr>
+          <tr><td>by the 14th century</td><td>Past</td><td>By the 14th century, tennis had developed.</td></tr>
+          <tr><td>today</td><td>Present</td><td>Today, millions of people play tennis.</td></tr>
+          <tr><td>now</td><td>Present</td><td>Players now compete in tournaments.</td></tr>
+          <tr><td>every year</td><td>Present</td><td>New stars emerge every year.</td></tr>
+        </table>
+        <p style="margin-top: 10px;"><strong>Tip:</strong> When you see past time phrases (in 1873, at first, later), use the past tense. When you see present time phrases (today, now, every year), use the present tense.</p>
+      </div>
+    </div>
+
+    <!-- SECTION 4: VERB EXERCISE -->
+    <div class="panel">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <ellipse cx="30" cy="22" rx="14" ry="18"/><line x1="30" y1="40" x2="30" y2="56"/><line x1="22" y1="22" x2="38" y2="22"/>
+          <line x1="30" y1="8" x2="30" y2="36"/><line x1="20" y1="14" x2="40" y2="14"/><line x1="20" y1="30" x2="40" y2="30"/>
+          <line x1="22" y1="10" x2="22" y2="34"/><line x1="38" y1="10" x2="38" y2="34"/>
+        </svg>
+        <div class="section-title">
+          <h2>Using the Verbs</h2>
+          <h3>Complete the sentences about tennis</h3>
+        </div>
+      </div>
+      <div class="verb-exercise">
+        <p class="intro">Use the correct form of the verb in brackets to complete each sentence.</p>
+        <div class="verb-item"><span class="verb-prompt">1.</span> Every summer, the best players <span class="verb-line">&nbsp;</span> (compete) at Wimbledon.</div>
+        <div class="verb-item"><span class="verb-prompt">2.</span> In 1877, the first tournament <span class="verb-line">&nbsp;</span> (take place) in London.</div>
+        <div class="verb-item"><span class="verb-prompt">3.</span> Today, millions of people <span class="verb-line">&nbsp;</span> (play) tennis around the world.</div>
+        <div class="verb-item"><span class="verb-prompt">4.</span> Modern rackets <span class="verb-line">&nbsp;</span> (become) much lighter over the years.</div>
+        <div class="verb-item"><span class="verb-prompt">5.</span> In the 12th century, French monks <span class="verb-line">&nbsp;</span> (play) an early version of the game.</div>
+        <div class="verb-item"><span class="verb-prompt">6.</span> New tennis stars <span class="verb-line">&nbsp;</span> (emerge) every year.</div>
+        <div class="verb-item"><span class="verb-prompt">7.</span> The equipment <span class="verb-line">&nbsp;</span> (improve) significantly since the 19th century.</div>
+        <div class="verb-item"><span class="verb-prompt">8.</span> At first, players <span class="verb-line">&nbsp;</span> (hit) the ball with their hands.</div>
+        <div class="verb-item"><span class="verb-prompt">9.</span> Fans <span class="verb-line">&nbsp;</span> (watch) the matches on television every weekend.</div>
+        <div class="verb-item"><span class="verb-prompt">10.</span> The game <span class="verb-line">&nbsp;</span> (continue) to develop with new technology.</div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: FURTHER VOCABULARY -->
+    <div class="panel">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="30" cy="30" r="22"/><path d="M14 14 Q30 24 46 14"/><path d="M14 46 Q30 36 46 46"/>
+        </svg>
+        <div class="section-title">
+          <h2>Further Vocabulary</h2>
+          <h3>More words about tennis</h3>
+        </div>
+      </div>
+      <div id="furtherVocabContainer"></div>
+    </div>
+
+    <!-- SECTION 6: DRAG & DROP GAP FILL PASSAGE -->
+    <div class="panel">
+      <div class="section-header">
+        <svg class="section-icon" viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 10 L42 10 L42 28 Q42 40 30 40 Q18 40 18 28 Z"/><path d="M18 16 Q8 16 8 24 Q8 30 18 30"/>
+          <path d="M42 16 Q52 16 52 24 Q52 30 42 30"/><line x1="30" y1="40" x2="30" y2="48"/><rect x="20" y="48" width="20" height="4" rx="1"/>
+        </svg>
+        <div class="section-title">
+          <h2>Complete the Passage</h2>
+          <h3>Drag the words into the correct gaps</h3>
+        </div>
+      </div>
+
+      <div class="drag-instructions">
+        💡 Drag each word from the box below into the correct gap in the passage. If you place a word in the wrong gap, it will flash red and return to the box. Correct words will stay in place.
+      </div>
+
+      <div class="word-bank" id="wordBank">
+        <h4>Word Bank</h4>
+        <div class="word-list" id="wordList">
+          <span class="word-chip" id="w-court" draggable="true" data-word="court">court</span>
+          <span class="word-chip" id="w-emerge" draggable="true" data-word="emerge">emerge</span>
+          <span class="word-chip" id="w-originated" draggable="true" data-word="originated">originated</span>
+          <span class="word-chip" id="w-players-1" draggable="true" data-word="players">players</span>
+          <span class="word-chip" id="w-professional" draggable="true" data-word="professional">professional</span>
+          <span class="word-chip" id="w-tournament" draggable="true" data-word="tournament">tournament</span>
+          <span class="word-chip" id="w-worldwide" draggable="true" data-word="worldwide">worldwide</span>
+          <span class="word-chip" id="w-rally" draggable="true" data-word="rally">rally</span>
+          <span class="word-chip" id="w-equipment" draggable="true" data-word="equipment">equipment</span>
+          <span class="word-chip" id="w-match" draggable="true" data-word="match">match</span>
+          <span class="word-chip" id="w-umpire" draggable="true" data-word="umpire">umpire</span>
+          <span class="word-chip" id="w-improve" draggable="true" data-word="improve">improve</span>
+          <span class="word-chip" id="w-developed" draggable="true" data-word="developed">developed</span>
+          <span class="word-chip" id="w-serves" draggable="true" data-word="serves">serves</span>
+          <span class="word-chip" id="w-players-2" draggable="true" data-word="players">players</span>
+          <span class="word-chip" id="w-racket" draggable="true" data-word="racket">racket</span>
+          <span class="word-chip" id="w-compete" draggable="true" data-word="compete">compete</span>
+        </div>
+      </div>
+
+      <div class="gap-fill-passage" id="gapPassage">
+        Tennis <span class="gap" data-answer="originated">&nbsp;</span> in France many centuries ago. At first, players used their hands, but later they began to use a <span class="gap" data-answer="racket">&nbsp;</span> made of wood. The game <span class="gap" data-answer="developed">&nbsp;</span> over time and became popular <span class="gap" data-answer="worldwide">&nbsp;</span>. Today, <span class="gap" data-answer="professional">&nbsp;</span> tennis is played by <span class="gap" data-answer="players">&nbsp;</span> who <span class="gap" data-answer="compete">&nbsp;</span> in famous events like Wimbledon, which is the most important <span class="gap" data-answer="tournament">&nbsp;</span> in the sport. Every <span class="gap" data-answer="match">&nbsp;</span>, thousands of fans watch the best <span class="gap" data-answer="players">&nbsp;</span> in the world play on the <span class="gap" data-answer="court">&nbsp;</span>. The <span class="gap" data-answer="equipment">&nbsp;</span> has also changed a lot — modern rackets are lighter and stronger. When a player <span class="gap" data-answer="serves">&nbsp;</span> the ball to start a point, a long <span class="gap" data-answer="rally">&nbsp;</span> can follow, with both players hitting the ball many times. The <span class="gap" data-answer="umpire">&nbsp;</span> watches carefully to make sure the rules are followed. Every year, new stars <span class="gap" data-answer="emerge">&nbsp;</span> and the sport continues to <span class="gap" data-answer="improve">&nbsp;</span>.
+      </div>
+
+      <div class="completion-message" id="completionMessage">
+        🏆 Excellent! You have completed the passage correctly!
+      </div>
+
+      <button class="reset-btn" id="resetBtn">↻ Reset Exercise</button>
+    </div>
+
+  </div>
+
+  <div class="copyright">For educational purposes only</div>
+
+  <div class="qr-code-wrapper" title="Line ID: snow.duck">
+    <img class="qr-code" src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" alt="QR Code">
+  </div>
+</div>
+
+<script>
+  // =====================================================================
+  // VOCABULARY DATA
+  // =====================================================================
+  const vocabulary = [
+    { word: "originated", pos: "verb" }, { word: "court", pos: "noun" },
+    { word: "racket", pos: "noun" }, { word: "lawn", pos: "noun" },
+    { word: "popular", pos: "adjective" }, { word: "equipment", pos: "noun" },
+    { word: "tournament", pos: "noun" }, { word: "professional", pos: "adjective" },
+    { word: "developed", pos: "verb" }, { word: "worldwide", pos: "adjective" }
+  ];
+
+  const furtherVocabulary = [
+    { word: "serve", pos: "verb / noun", example: "The player must serve the ball to start each point." },
+    { word: "rally", pos: "noun / verb", example: "The rally lasted for over twenty shots." },
+    { word: "ace", pos: "noun / verb", example: "She hit an ace on match point — the opponent couldn't return it." },
+    { word: "baseline", pos: "noun", example: "He stood at the baseline waiting to serve." },
+    { word: "match point", pos: "noun phrase", example: "The crowd cheered loudly at match point." },
+    { word: "grand slam", pos: "noun", example: "Winning a grand slam is every player's dream." },
+    { word: "doubles", pos: "noun", example: "They played doubles together and won the tournament." },
+    { word: "singles", pos: "noun", example: "She prefers singles matches to doubles." },
+    { word: "umpire", pos: "noun", example: "The umpire made a difficult decision about the line call." },
+    { word: "champion", pos: "noun", example: "He became the world champion after winning the final." }
+  ];
+
+  const vocabGrid = document.getElementById('vocabGrid');
+  vocabulary.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'vocab-card';
+    card.innerHTML = `<span class="vocab-number">${idx + 1}</span><span class="vocab-word">${item.word}</span><span class="vocab-pos">(${item.pos})</span>`;
+    vocabGrid.appendChild(card);
+  });
+
+  const furtherVocabContainer = document.getElementById('furtherVocabContainer');
+  furtherVocabulary.forEach((item) => {
+    const div = document.createElement('div');
+    div.className = 'further-vocab-item';
+    div.innerHTML = `<span class="fv-word">${item.word}</span><span class="fv-pos">(${item.pos})</span><span class="fv-example">"${item.example}"</span>`;
+    furtherVocabContainer.appendChild(div);
+  });
+
+  // =====================================================================
+  // DRAG & DROP EXERCISE LOGIC
+  // =====================================================================
+  let draggedWord = null;
+  let draggedChip = null;
+
+  function setupWordChips() {
+    document.querySelectorAll('.word-chip').forEach(chip => {
+      chip.addEventListener('dragstart', handleDragStart);
+      chip.addEventListener('dragend', handleDragEnd);
+    });
+  }
+
+  function setupGaps() {
+    document.querySelectorAll('.gap').forEach(gap => {
+      gap.addEventListener('dragover', handleDragOver);
+      gap.addEventListener('dragenter', handleDragEnter);
+      gap.addEventListener('dragleave', handleDragLeave);
+      gap.addEventListener('drop', handleDrop);
+    });
+  }
+
+  function handleDragStart(e) {
+    draggedWord = e.target.dataset.word;
+    draggedChip = e.target;
+    e.target.classList.add('dragging');
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', e.target.dataset.word);
+  }
+
+  function handleDragEnd(e) {
+    e.target.classList.remove('dragging');
+    draggedWord = null;
+    draggedChip = null;
+    document.querySelectorAll('.gap').forEach(gap => gap.classList.remove('drag-over'));
+  }
+
+  function handleDragOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+  }
+
+  function handleDragEnter(e) {
+    e.preventDefault();
+    const gap = e.target.closest('.gap');
+    if (gap && !gap.classList.contains('filled')) {
+      gap.classList.add('drag-over');
+    }
+  }
+
+  function handleDragLeave(e) {
+    const gap = e.target.closest('.gap');
+    if (gap) {
+      gap.classList.remove('drag-over');
+    }
+  }
+
+  function handleDrop(e) {
+    e.preventDefault();
+    const gap = e.target.closest('.gap');
+    if (!gap) return;
+
+    gap.classList.remove('drag-over');
+
+    if (gap.classList.contains('filled')) return;
+
+    const droppedWord = draggedWord || e.dataTransfer.getData('text/plain');
+    const chip = draggedChip;
+
+    if (!droppedWord || !chip) return;
+
+    const correctAnswer = gap.dataset.answer;
+
+    if (droppedWord === correctAnswer) {
+      gap.textContent = droppedWord;
+      gap.classList.add('filled', 'filled-correct');
+      gap.dataset.filledWith = chip.id;
+      chip.remove();
+      checkCompletion();
+    } else {
+      chip.classList.add('wrong');
+      setTimeout(() => {
+        chip.classList.remove('wrong');
+      }, 600);
+    }
+  }
+
+  function checkCompletion() {
+    const allGaps = document.querySelectorAll('.gap');
+    const filledGaps = document.querySelectorAll('.gap.filled');
+    if (allGaps.length === filledGaps.length) {
+      document.getElementById('completionMessage').classList.add('show');
+    }
+  }
+
+  document.getElementById('resetBtn').addEventListener('click', function() {
+    document.querySelectorAll('.gap').forEach(gap => {
+      gap.textContent = '\u00A0';
+      gap.classList.remove('filled', 'filled-correct');
+      delete gap.dataset.filledWith;
+    });
+
+    const wordList = document.getElementById('wordList');
+    wordList.innerHTML = '';
+
+    // Scrambled order
+    const words = [
+      { id: 'w-court', word: 'court' },
+      { id: 'w-emerge', word: 'emerge' },
+      { id: 'w-originated', word: 'originated' },
+      { id: 'w-players-1', word: 'players' },
+      { id: 'w-professional', word: 'professional' },
+      { id: 'w-tournament', word: 'tournament' },
+      { id: 'w-worldwide', word: 'worldwide' },
+      { id: 'w-rally', word: 'rally' },
+      { id: 'w-equipment', word: 'equipment' },
+      { id: 'w-match', word: 'match' },
+      { id: 'w-umpire', word: 'umpire' },
+      { id: 'w-improve', word: 'improve' },
+      { id: 'w-developed', word: 'developed' },
+      { id: 'w-serves', word: 'serves' },
+      { id: 'w-players-2', word: 'players' },
+      { id: 'w-racket', word: 'racket' },
+      { id: 'w-compete', word: 'compete' }
+    ];
+
+    words.forEach(w => {
+      const chip = document.createElement('span');
+      chip.className = 'word-chip';
+      chip.id = w.id;
+      chip.draggable = true;
+      chip.dataset.word = w.word;
+      chip.textContent = w.word;
+      wordList.appendChild(chip);
+    });
+
+    document.getElementById('completionMessage').classList.remove('show');
+    setupWordChips();
+  });
+
+  setupWordChips();
+  setupGaps();
+</script>
+
+<!-- GoatCounter Tracking -->
+<script data-goatcounter="https://teacherbobd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
