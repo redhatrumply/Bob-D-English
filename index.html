@@ -11,592 +11,91 @@
     --wood-brown: #c17817;
     --cream: #faf8f3;
     --cream-dark: #e8e4d8;
-    
-    --ielts-color: #ff3b6b;
-    --ielts-glow: #ff6b9b;
-    --children-color: #ff9500;
-    --children-glow: #ffb84d;
-    --games-color: #af52de;
-    --games-glow: #c77dff;
-    --general-color: #34c759;
-    --general-glow: #5dd87a;
-    --business-color: #007aff;
-    --business-glow: #409cff;
-    --testprep-color: #ff2d55;
-    --testprep-glow: #ff5e7e;
-    --misc-color: #5856d6;
-    --misc-glow: #7a78e0;
-    --all-color: #1a3409;
-    --all-glow: #2d5a14;
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html, body {
-    height: 100vh;
-    overflow: hidden;
-    font-family: 'Arial', 'Helvetica', sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: var(--forest-dark);
-  }
-
-  body {
-    zoom: 1.75;
-    display: flex;
-    flex-direction: column;
-    padding: 8px 14px;
-    padding-bottom: 70px;
-  }
-
+  html, body { height: 100vh; overflow: hidden; font-family: 'Arial', 'Helvetica', sans-serif; background-color: var(--cream); color: var(--forest-dark); }
+  body { zoom: 1.75; display: flex; flex-direction: column; padding: 8px 14px; padding-bottom: 70px; }
   h1, h2, h3 { font-family: 'Arial Black', 'Arial', sans-serif; font-weight: 900; color: var(--forest-dark); }
-
-  /* ===== FLOATING BACKGROUND ICONS ===== */
-  .floating-icons {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 0;
-    overflow: hidden;
-  }
-
-  .floating-icon {
-    position: absolute;
-    font-size: 2em;
-    opacity: 0.15;
-    animation: float-around linear infinite;
-  }
-
-  @keyframes float-around {
-    0% { transform: translate(0, 0) rotate(0deg); }
-    25% { transform: translate(30px, -40px) rotate(90deg); }
-    50% { transform: translate(-20px, -80px) rotate(180deg); }
-    75% { transform: translate(40px, -40px) rotate(270deg); }
-    100% { transform: translate(0, 0) rotate(360deg); }
-  }
-
-  .floating-icon:nth-child(1) { top: 10%; left: 5%; animation-duration: 15s; font-size: 2.5em; }
-  .floating-icon:nth-child(2) { top: 20%; left: 85%; animation-duration: 18s; animation-delay: -3s; }
-  .floating-icon:nth-child(3) { top: 40%; left: 15%; animation-duration: 20s; animation-delay: -7s; }
-  .floating-icon:nth-child(4) { top: 60%; left: 90%; animation-duration: 16s; animation-delay: -2s; font-size: 2.2em; }
-  .floating-icon:nth-child(5) { top: 75%; left: 10%; animation-duration: 22s; animation-delay: -10s; }
-  .floating-icon:nth-child(6) { top: 85%; left: 80%; animation-duration: 17s; animation-delay: -5s; font-size: 2.3em; }
-  .floating-icon:nth-child(7) { top: 30%; left: 50%; animation-duration: 19s; animation-delay: -8s; }
-  .floating-icon:nth-child(8) { top: 50%; left: 40%; animation-duration: 21s; animation-delay: -4s; font-size: 2.4em; }
-  .floating-icon:nth-child(9) { top: 15%; left: 60%; animation-duration: 14s; animation-delay: -1s; }
-  .floating-icon:nth-child(10) { top: 70%; left: 55%; animation-duration: 23s; animation-delay: -6s; }
-
-  /* ===== HEADER ===== */
-  .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 16px;
-    padding: 10px 16px;
-    margin-bottom: 10px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-    flex-shrink: 0;
-    position: relative;
-    z-index: 1;
-  }
-
-  .union-jack {
-    width: 55px;
-    height: 28px;
-    border: 3px solid var(--wood-brown);
-    border-radius: 6px;
-    background: var(--forest-dark);
-    flex-shrink: 0;
-  }
-
-  .title-area {
-    flex: 1;
-    text-align: center;
-    padding: 0 12px;
-  }
-
-  .title-area h1 {
-    font-size: 1.4em;
-    line-height: 1.1;
-    background: linear-gradient(45deg, #ff3b6b, #ff9500, #af52de);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    animation: gradient-shift 3s ease infinite;
-  }
-
-  @keyframes gradient-shift {
-    0%, 100% { filter: hue-rotate(0deg); }
-    50% { filter: hue-rotate(20deg); }
-  }
-
-  .title-area .subtitle {
-    color: var(--leaf-green);
-    font-style: italic;
-    font-size: 0.75em;
-    margin-top: 2px;
-    font-weight: bold;
-  }
-
-  .top-logo {
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    border: 4px solid var(--wood-brown);
-    background: var(--cream);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    object-fit: cover;
-    flex-shrink: 0;
-    animation: logo-pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes logo-pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-  }
-
-  /* ===== CANDY CRUSH FILTER BAR ===== */
-  .filter-container {
-    background: rgba(255, 255, 255, 0.95);
-    border-radius: 20px;
-    padding: 12px;
-    margin-bottom: 10px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-    flex-shrink: 0;
-    position: relative;
-    z-index: 2;
-  }
-
-  .filter-bar {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
-    gap: 10px;
-  }
-
-  .filter-btn {
-    background: linear-gradient(135deg, var(--btn-color) 0%, var(--btn-glow) 100%);
-    border: 4px solid white;
-    border-radius: 20px;
-    color: white;
-    padding: 12px 8px;
-    font-family: 'Arial Black', 'Arial', sans-serif;
-    font-size: 0.85em;
-    font-weight: 900;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 90px;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3), inset 0 2px 10px rgba(255, 255, 255, 0.3);
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-    overflow: hidden;
-  }
-
-  .filter-btn::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.4) 0%, transparent 70%);
-    animation: shine 3s ease-in-out infinite;
-  }
-
-  @keyframes shine {
-    0%, 100% { transform: translateX(-100%) translateY(-100%); }
-    50% { transform: translateX(100%) translateY(100%); }
-  }
-
-  .filter-btn:hover {
-    transform: translateY(-4px) scale(1.05);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), inset 0 2px 10px rgba(255, 255, 255, 0.4);
-  }
-
-  .filter-btn.active {
-    animation: active-pulse 1s ease-in-out infinite;
-  }
-
-  @keyframes active-pulse {
-    0%, 100% { box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3), inset 0 2px 10px rgba(255, 255, 255, 0.3), 0 0 20px var(--btn-glow); }
-    50% { box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3), inset 0 2px 10px rgba(255, 255, 255, 0.3), 0 0 35px var(--btn-glow); }
-  }
-
-  .filter-btn .icon {
-    font-size: 2.5em;
-    margin-bottom: 4px;
-    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
-    position: relative;
-    z-index: 1;
-  }
-
-  .filter-btn .label {
-    font-size: 0.7em;
-    line-height: 1;
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Category-specific colors */
-  .filter-btn[data-category="all"] { --btn-color: var(--all-color); --btn-glow: var(--all-glow); }
-  .filter-btn[data-category="ielts"] { --btn-color: var(--ielts-color); --btn-glow: var(--ielts-glow); }
-  .filter-btn[data-category="children"] { --btn-color: var(--children-color); --btn-glow: var(--children-glow); }
-  .filter-btn[data-category="games"] { --btn-color: var(--games-color); --btn-glow: var(--games-glow); }
-  .filter-btn[data-category="general"] { --btn-color: var(--general-color); --btn-glow: var(--general-glow); }
-  .filter-btn[data-category="business"] { --btn-color: var(--business-color); --btn-glow: var(--business-glow); }
-  .filter-btn[data-category="testprep"] { --btn-color: var(--testprep-color); --btn-glow: var(--testprep-glow); }
-  .filter-btn[data-category="misc"] { --btn-color: var(--misc-color); --btn-glow: var(--misc-glow); }
-
-  /* ===== SUB-CATEGORY POPUP (spawns near parent) ===== */
-  .subcategory-popup {
-    position: fixed;
-    background: rgba(255, 255, 255, 0.98);
-    border-radius: 20px;
-    padding: 14px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
-    z-index: 1000;
-    opacity: 0;
-    transform: scale(0);
-    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-    pointer-events: none;
-    border: 4px solid var(--popup-color, #ff3b6b);
-  }
-
-  .subcategory-popup.visible {
-    opacity: 1;
-    transform: scale(1);
-    pointer-events: auto;
-  }
-
-  .subcategory-popup h3 {
-    text-align: center;
-    margin-bottom: 10px;
-    font-size: 1em;
-    color: var(--popup-color, #ff3b6b);
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  .subcategory-grid {
-    display: grid;
-    gap: 8px;
-  }
-
-  /* Size variations based on member count */
-  .subcategory-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-  .subcategory-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
-  .subcategory-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
-  .subcategory-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
-
-  .subcategory-btn {
-    background: linear-gradient(135deg, var(--btn-color) 0%, var(--btn-glow) 100%);
-    border: 3px solid white;
-    border-radius: 14px;
-    color: white;
-    padding: 8px 6px;
-    font-family: 'Arial Black', 'Arial', sans-serif;
-    font-size: 0.65em;
-    font-weight: 900;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-transform: uppercase;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    min-height: 70px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 2px 8px rgba(255, 255, 255, 0.3);
-    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .subcategory-btn::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
-    animation: shine 3s ease-in-out infinite;
-  }
-
-  .subcategory-btn:hover {
-    transform: translateY(-3px) scale(1.08);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 2px 8px rgba(255, 255, 255, 0.4);
-  }
-
-  .subcategory-btn .icon {
-    font-size: 1.8em;
-    margin-bottom: 3px;
-    filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.3));
-    position: relative;
-    z-index: 1;
-  }
-
-  .subcategory-btn .label {
-    font-size: 0.85em;
-    line-height: 1;
-    position: relative;
-    z-index: 1;
-  }
-
-  .close-popup {
-    position: absolute;
-    top: -8px;
-    right: -8px;
-    background: #ff3b6b;
-    color: white;
-    border: 3px solid white;
-    border-radius: 50%;
-    width: 28px;
-    height: 28px;
-    font-size: 1em;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-  }
-
-  .close-popup:hover {
-    transform: scale(1.15) rotate(90deg);
-    background: #ff2d55;
-  }
-
-  /* ===== ACTIVITY GRID ===== */
-  .activity-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-    gap: 10px;
-    flex: 1;
-    overflow-y: auto;
-    padding: 4px;
-    align-content: start;
-    min-height: 0;
-    position: relative;
-    z-index: 1;
-  }
-
-  .activity-grid::-webkit-scrollbar { width: 8px; }
-  .activity-grid::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.3); border-radius: 4px; }
-  .activity-grid::-webkit-scrollbar-thumb { background: var(--wood-brown); border-radius: 4px; }
-
-  .activity-card {
-    background: white;
-    border: 3px solid var(--leaf-green);
-    border-radius: 12px;
-    padding: 10px 8px;
-    text-decoration: none;
-    color: var(--forest-dark);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    transition: all 0.2s;
-    cursor: pointer;
-    min-height: 95px;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  }
-
-  .activity-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 4px;
-    background: linear-gradient(90deg, var(--wood-brown), var(--leaf-green));
-  }
-
-  .activity-card:hover {
-    background: #fff8e1;
-    border-color: var(--wood-brown);
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(193, 120, 23, 0.35);
-  }
-
-  .activity-icon { font-size: 2em; margin-bottom: 4px; }
+  .header { display: flex; align-items: center; justify-content: space-between; background: var(--parchment, #f4e8d0); border: 2px solid var(--wood-mid, #8b5a2b); border-radius: 8px; padding: 6px 12px; margin-bottom: 6px; flex-shrink: 0; }
+  .header-left { display: flex; flex-direction: column; align-items: center; gap: 2px; flex-shrink: 0; }
+  .header-union-jack { width: 40px; height: 20px; border: 1.5px solid var(--wood-mid, #8b5a2b); border-radius: 2px; background: var(--forest-dark); }
+  .back-btn { background: transparent; color: var(--leaf-green); border: none; padding: 0; font-family: 'Arial', sans-serif; font-size: 0.32em; cursor: pointer; text-decoration: none; border-bottom: 1px dotted var(--leaf-green); line-height: 1; }
+  .back-btn:hover { color: var(--wood-brown); border-bottom-color: var(--wood-brown); }
+  .title-area { flex: 1; text-align: center; padding: 0 8px; }
+  .title-area h1 { font-size: 1.2em; line-height: 1.1; color: var(--forest-dark); letter-spacing: 1px; }
+  .title-area .subtitle { color: var(--leaf-green); font-style: italic; font-size: 0.65em; margin-top: 2px; }
+  .top-logo { width: 44px; height: 44px; border-radius: 50%; border: 3px solid var(--wood-brown); background: var(--cream); box-shadow: 0 2px 6px rgba(0,0,0,0.2); object-fit: cover; flex-shrink: 0; }
+  .filter-bar { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; margin-bottom: 6px; flex-shrink: 0; }
+  .filter-btn { background: var(--cream); border: 2px solid var(--leaf-green); color: var(--forest-dark); padding: 3px 10px; border-radius: 20px; font-family: 'Arial Black', 'Arial', sans-serif; font-size: 0.7em; font-weight: 900; cursor: pointer; transition: all 0.15s; text-transform: uppercase; letter-spacing: 0.5px; }
+  .filter-btn:hover { background: #e8f5e9; transform: translateY(-1px); }
+  .filter-btn.active { background: var(--wood-brown); color: white; border-color: var(--wood-brown); }
+  .activity-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 8px; flex: 1; overflow-y: auto; padding: 4px; align-content: start; min-height: 0; }
+  .activity-grid::-webkit-scrollbar { width: 6px; }
+  .activity-grid::-webkit-scrollbar-track { background: var(--cream-dark); border-radius: 3px; }
+  .activity-grid::-webkit-scrollbar-thumb { background: var(--leaf-green); border-radius: 3px; }
+  .activity-card { background: white; border: 2px solid var(--leaf-green); border-radius: 8px; padding: 8px 6px; text-decoration: none; color: var(--forest-dark); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: all 0.2s; cursor: pointer; min-height: 85px; position: relative; overflow: hidden; }
+  .activity-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--wood-brown); }
+  .activity-card:hover { background: #fff8e1; border-color: var(--wood-brown); transform: translateY(-3px); box-shadow: 0 4px 10px rgba(193, 120, 23, 0.25); }
+  .activity-icon { font-size: 1.8em; margin-bottom: 4px; }
   .activity-name { font-family: 'Arial Black', 'Arial', sans-serif; font-weight: 900; font-size: 0.8em; line-height: 1.2; margin-bottom: 3px; }
-  .activity-category { font-size: 0.6em; color: var(--leaf-green); font-style: italic; text-transform: uppercase; letter-spacing: 0.5px; font-weight: bold; }
+  .activity-category { font-size: 0.6em; color: var(--leaf-green); font-style: italic; text-transform: uppercase; letter-spacing: 0.5px; }
   .activity-card.hidden { display: none; }
-
-  /* ===== FOOTER ===== */
-  .footer {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(255, 255, 255, 0.98);
-    border-top: 4px solid var(--wood-brown);
-    padding: 8px 14px;
-    gap: 10px;
-    z-index: 100;
-    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.2);
-  }
-
-  .qr-section { display: flex; align-items: center; gap: 8px; cursor: pointer; transition: all 0.2s; }
+  .footer { position: fixed; bottom: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; background: var(--cream); border-top: 3px solid var(--wood-brown); padding: 6px 14px; gap: 8px; z-index: 100; box-shadow: 0 -2px 8px rgba(0,0,0,0.1); }
+  .qr-section { display: flex; align-items: center; gap: 6px; cursor: pointer; transition: all 0.2s; }
   .qr-section:hover { transform: scale(1.05); }
-  .qr-code { width: 50px; height: 50px; border: 3px solid var(--wood-brown); border-radius: 8px; background: white; padding: 3px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
-  .qr-label { font-size: 0.65em; color: var(--leaf-green); font-style: italic; line-height: 1.3; font-weight: bold; }
-  .qr-label strong { display: block; color: var(--forest-dark); font-style: normal; font-family: 'Arial Black', 'Arial', sans-serif; font-size: 1.15em; }
-  .qr-label .talk-label { display: block; color: #666; font-size: 0.95em; margin-top: 2px; }
-
-  .share-section { display: flex; gap: 6px; align-items: center; }
-  .share-btn {
-    background: linear-gradient(135deg, var(--leaf-green), var(--forest-dark));
-    border: 3px solid white;
-    color: white;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 1em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    text-decoration: none;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
-  }
-  .share-btn:hover { transform: translateY(-3px) scale(1.1); box-shadow: 0 6px 15px rgba(0, 0, 0, 0.35); }
-
-  .copyright { font-size: 0.6em; color: var(--leaf-green); font-style: italic; text-align: right; line-height: 1.3; font-weight: bold; }
-  .copyright strong { display: block; color: var(--forest-dark); font-style: normal; font-family: 'Arial Black', 'Arial', sans-serif; }
-
-  .empty-state { grid-column: 1 / -1; text-align: center; padding: 40px; color: white; font-style: italic; font-size: 1.1em; background: rgba(255, 255, 255, 0.2); border-radius: 16px; font-weight: bold; }
-
-  .toast {
-    position: fixed;
-    bottom: 90px;
-    left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: linear-gradient(135deg, var(--forest-dark), var(--leaf-green));
-    color: white;
-    padding: 10px 24px;
-    border-radius: 24px;
-    font-size: 0.9em;
-    font-weight: bold;
-    opacity: 0;
-    transition: all 0.3s;
-    z-index: 1000;
-    pointer-events: none;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-    border: 3px solid white;
-  }
+  .qr-code { width: 45px; height: 45px; border: 2px solid var(--wood-brown); border-radius: 4px; background: white; padding: 2px; }
+  .qr-label { font-size: 0.55em; color: var(--leaf-green); font-style: italic; line-height: 1.2; font-weight: bold; }
+  .qr-label strong { display: block; color: var(--forest-dark); font-style: normal; font-size: 1.15em; }
+  .qr-label .talk-label { display: block; color: #666; font-size: 0.95em; margin-top: 1px; }
+  .share-section { display: flex; gap: 3px; align-items: center; }
+  .share-btn { background: var(--cream); border: 2px solid var(--leaf-green); color: var(--forest-dark); width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 0.75em; display: flex; align-items: center; justify-content: center; transition: all 0.2s; text-decoration: none; }
+  .share-btn:hover { background: var(--wood-brown); color: white; border-color: var(--wood-brown); transform: translateY(-2px); }
+  .copyright { font-size: 0.5em; color: var(--leaf-green); font-style: italic; text-align: right; line-height: 1.2; font-weight: bold; }
+  .copyright strong { display: block; color: var(--forest-dark); font-style: normal; }
+  .empty-state { grid-column: 1 / -1; text-align: center; padding: 30px; color: var(--leaf-green); font-style: italic; font-size: 1em; }
+  .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--forest-dark); color: var(--cream); padding: 8px 18px; border-radius: 20px; font-size: 0.8em; font-weight: bold; opacity: 0; transition: all 0.3s; z-index: 1000; pointer-events: none; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  .popup-overlay {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0, 0, 0, 0.4);
-    z-index: 999;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s;
-  }
-  .popup-overlay.visible { opacity: 1; pointer-events: auto; }
 </style>
 </head>
 <body>
 
-<!-- Floating background icons -->
-<div class="floating-icons">
-  <div class="floating-icon">📚</div>
-  <div class="floating-icon">🎓</div>
-  <div class="floating-icon">✏️</div>
-  <div class="floating-icon">💡</div>
-  <div class="floating-icon">🌟</div>
-  <div class="floating-icon">📖</div>
-  <div class="floating-icon">🎯</div>
-  <div class="floating-icon">🏆</div>
-  <div class="floating-icon">📝</div>
-  <div class="floating-icon">🎨</div>
-</div>
-
 <div class="header">
-  <svg class="union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
-    <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
-    <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
-    <g clip-path="url(#s)">
-      <path d="M0,0 v30 h60 v-30 z" fill="#1a3409"/>
-      <path d="M0,0 L60,30 M60,0 L0,30" stroke="#faf8f3" stroke-width="6"/>
-      <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#c17817" stroke-width="4"/>
-      <path d="M30,0 v30 M0,15 h60" stroke="#faf8f3" stroke-width="10"/>
-      <path d="M30,0 v30 M0,15 h60" stroke="#c17817" stroke-width="6"/>
-    </g>
-  </svg>
-
+  <div class="header-left">
+    <svg class="header-union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+      <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+      <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+      <g clip-path="url(#s)">
+        <path d="M0,0 v30 h60 v-30 z" fill="#1a3409"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#faf8f3" stroke-width="6"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#c17817" stroke-width="4"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#faf8f3" stroke-width="10"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#c17817" stroke-width="6"/>
+      </g>
+    </svg>
+    <a href="../" class="back-btn" title="Back to Landing Page">← back</a>
+  </div>
   <div class="title-area">
     <h1>Teacher Bob D</h1>
     <div class="subtitle">English Learning Activities Hub</div>
   </div>
-
   <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob English" alt="Teacher Bob English" class="top-logo">
 </div>
 
-<div class="filter-container">
-  <div class="filter-bar" id="filterBar">
-    <button class="filter-btn" data-category="all">
-      <span class="icon">✨</span>
-      <span class="label">All</span>
-    </button>
-    <button class="filter-btn" data-category="ielts" data-has-subcategories="true">
-      <span class="icon">🎓</span>
-      <span class="label">IELTS</span>
-    </button>
-    <button class="filter-btn" data-category="children" data-has-subcategories="true">
-      <span class="icon">🧒</span>
-      <span class="label">Children</span>
-    </button>
-    <button class="filter-btn" data-category="games" data-has-subcategories="true">
-      <span class="icon">🎮</span>
-      <span class="label">Games</span>
-    </button>
-    <button class="filter-btn" data-category="general">
-      <span class="icon">🌍</span>
-      <span class="label">General</span>
-    </button>
-    <button class="filter-btn" data-category="business">
-      <span class="icon">💼</span>
-      <span class="label">Business</span>
-    </button>
-    <button class="filter-btn" data-category="testprep">
-      <span class="icon">📝</span>
-      <span class="label">Test Prep</span>
-    </button>
-    <button class="filter-btn" data-category="misc">
-      <span class="icon">🎁</span>
-      <span class="label">Misc</span>
-    </button>
-  </div>
+<div class="filter-bar" id="filterBar">
+  <button class="filter-btn active" data-category="all">All</button>
+  <button class="filter-btn" data-category="ielts">IELTS</button>
+  <button class="filter-btn" data-category="ielts-speaking">Speaking</button>
+  <button class="filter-btn" data-category="ielts-listening">Listening</button>
+  <button class="filter-btn" data-category="ielts-reading">Reading</button>
+  <button class="filter-btn" data-category="ielts-writing">Writing</button>
+  <button class="filter-btn" data-category="ielts-misc">IELTS Misc</button>
+  <button class="filter-btn" data-category="general">General English</button>
+  <button class="filter-btn" data-category="business">Business English</button>
+  <button class="filter-btn" data-category="testprep">Test Prep</button>
+  <button class="filter-btn" data-category="misc">Misc</button>
 </div>
 
 <div class="activity-grid" id="activityGrid"></div>
-
-<div class="popup-overlay" id="popupOverlay"></div>
-<div class="subcategory-popup" id="subcategoryPopup">
-  <button class="close-popup" onclick="closePopup()">×</button>
-  <h3 id="popupTitle">Sub-categories</h3>
-  <div class="subcategory-grid" id="subcategoryGrid"></div>
-</div>
 
 <div class="footer">
   <div class="qr-section" onclick="window.open('https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png', '_blank')" title="Talk to Bob on Line">
@@ -607,109 +106,39 @@
       <span class="talk-label">💬 Talk to Bob</span>
     </div>
   </div>
-
   <div class="share-section">
-    <a class="share-btn" onclick="copyLink()" title="Copy link">🔗</a>
-    <a class="share-btn" id="waShare" title="WhatsApp" target="_blank">💬</a>
-    <a class="share-btn" id="twShare" title="X / Twitter" target="_blank">𝕏</a>
-    <a class="share-btn" id="fbShare" title="Facebook" target="_blank">f</a>
-    <a class="share-btn" id="liShare" title="LinkedIn" target="_blank">in</a>
+    <a class="share-btn" onclick="event.preventDefault(); copyLink();" title="Copy link">🔗</a>
+    <a class="share-btn" id="waShare" title="WhatsApp" target="_blank" rel="noopener">💬</a>
+    <a class="share-btn" id="twShare" title="X / Twitter" target="_blank" rel="noopener">𝕏</a>
+    <a class="share-btn" id="fbShare" title="Facebook" target="_blank" rel="noopener">f</a>
+    <a class="share-btn" id="liShare" title="LinkedIn" target="_blank" rel="noopener">in</a>
   </div>
-
   <div class="copyright">
     <strong>Teacher Bob D</strong>
     For educational purposes only
   </div>
 </div>
 
-<div class="toast" id="toast">✓ Link copied!</div>
+<div class="toast" id="toast"></div>
 
 <script>
-  // ===== SOUND EFFECTS =====
-  const audioContext = new (window.AudioContext || window.webkitAudioContext)();
-
-  function playClickSound(frequency = 440, duration = 0.1) {
-    try {
-      const oscillator = audioContext.createOscillator();
-      const gainNode = audioContext.createGain();
-      oscillator.connect(gainNode);
-      gainNode.connect(audioContext.destination);
-      oscillator.frequency.value = frequency;
-      oscillator.type = 'sine';
-      gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-      gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration);
-      oscillator.start(audioContext.currentTime);
-      oscillator.stop(audioContext.currentTime + duration);
-    } catch(e) {}
-  }
-
-  const categorySounds = {
-    all: 523.25, ielts: 587.33, children: 659.25, games: 698.46,
-    general: 783.99, business: 880.00, testprep: 987.77, misc: 1046.50
-  };
-
-  // ===== SUB-CATEGORY DATA =====
-  const SUBCATEGORIES = {
-    ielts: [
-      { name: "Speaking", category: "ielts-speaking", icon: "🗣️", color: "#ff3b6b", glow: "#ff6b9b" },
-      { name: "Listening", category: "ielts-listening", icon: "👂", color: "#ff3b6b", glow: "#ff6b9b" },
-      { name: "Reading", category: "ielts-reading", icon: "📖", color: "#ff3b6b", glow: "#ff6b9b" },
-      { name: "Writing", category: "ielts-writing", icon: "✍️", color: "#ff3b6b", glow: "#ff6b9b" },
-      { name: "Misc", category: "ielts-misc", icon: "📋", color: "#ff3b6b", glow: "#ff6b9b" }
-    ],
-    children: [
-      { name: "Kids", category: "children-kids", icon: "👶", color: "#ff9500", glow: "#ffb84d" },
-      { name: "Teens", category: "children-teens", icon: "🧑", color: "#ff9500", glow: "#ffb84d" }
-    ],
-    games: [
-      { name: "Vocabulary", category: "games-vocabulary", icon: "🎯", color: "#af52de", glow: "#c77dff" },
-      { name: "Grammar", category: "games-grammar", icon: "🎲", color: "#af52de", glow: "#c77dff" },
-      { name: "Speaking", category: "games-speaking", icon: "🎤", color: "#af52de", glow: "#c77dff" }
-    ]
-  };
-
   const ACTIVITIES = [
-    {
-      name: "Paraphrasing 1: Synonyms",
-      category: "ielts-speaking",
-      folder: "activity-1-paraphrasing",
-      icon: "🎤"
-    },
-    {
-      name: "General Student Placement A",
-      category: "misc",
-      folder: "activity-2-placement-a",
-      icon: "📊"
-    },
-    {
-    name: "Word Hunter",
-    category: "games-vocabulary",
-    folder: "activity-3-word-hunter",
-    icon: "🏹"
-  },
+    { name: "Paraphrasing 1: Synonyms", category: "ielts-speaking", folder: "activity-1-paraphrasing", icon: "🎤" },
+    { name: "General Student Placement A", category: "misc", folder: "activity-2-placement-a", icon: "📊" },
+    { name: "Word Hunter", category: "games-vocabulary", folder: "activity-3-word-hunter", icon: "🏹" },
+    { name: "Word Processor", category: "misc", folder: "activity-4-word-processor", icon: "📝" }
   ];
 
   const CATEGORY_LABELS = {
-    "ielts-speaking": "IELTS Speaking",
-    "ielts-listening": "IELTS Listening",
-    "ielts-reading": "IELTS Reading",
-    "ielts-writing": "IELTS Writing",
-    "ielts-misc": "IELTS Misc",
-    "children-kids": "Kids",
-    "children-teens": "Teens",
-    "games-vocabulary": "Vocabulary",
-    "games-grammar": "Grammar",
-    "games-speaking": "Speaking",
-    general: "General",
-    business: "Business",
-    testprep: "Test Prep",
-    misc: "Misc"
+    "ielts-speaking": "Speaking", "ielts-listening": "Listening", "ielts-reading": "Reading",
+    "ielts-writing": "Writing", "ielts-misc": "IELTS Misc", general: "General",
+    business: "Business", testprep: "Test Prep", misc: "Misc"
   };
 
   function renderActivities() {
     const grid = document.getElementById('activityGrid');
     if (ACTIVITIES.length === 0) {
-      grid.innerHTML = '<div class="empty-state">No activities yet. Add one to the ACTIVITIES array above!</div>';
+      grid.innerHTML = '<div class="empty-state">No activities yet.</div>';
       return;
     }
     grid.innerHTML = ACTIVITIES.map(act => `
@@ -725,23 +154,13 @@
     const buttons = document.querySelectorAll('.filter-btn');
     buttons.forEach(btn => {
       btn.addEventListener('click', () => {
-        const category = btn.dataset.category;
-        const hasSubcategories = btn.dataset.hasSubcategories === 'true';
-        
-        playClickSound(categorySounds[category] || 440, 0.15);
-        
-        if (hasSubcategories) {
-          showSubcategoryPopup(category, btn);
-          return;
-        }
-        
         buttons.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-
+        const category = btn.dataset.category;
         const cards = document.querySelectorAll('.activity-card');
         cards.forEach(card => {
           const cardCategory = card.dataset.category;
-          if (category === 'all' || category === cardCategory) {
+          if (category === 'all' || (category === 'ielts' && cardCategory.startsWith('ielts-')) || category === cardCategory) {
             card.classList.remove('hidden');
           } else {
             card.classList.add('hidden');
@@ -750,113 +169,9 @@
       });
     });
   }
-
-  function showSubcategoryPopup(parentCategory, parentBtn) {
-    const popup = document.getElementById('subcategoryPopup');
-    const overlay = document.getElementById('popupOverlay');
-    const grid = document.getElementById('subcategoryGrid');
-    const title = document.getElementById('popupTitle');
-    
-    const subcategories = SUBCATEGORIES[parentCategory];
-    if (!subcategories) return;
-    
-    // Get parent button position
-    const rect = parentBtn.getBoundingClientRect();
-    const viewportWidth = window.innerWidth;
-    const viewportHeight = window.innerHeight;
-    
-    // Determine color for popup border
-    const parentColor = getComputedStyle(parentBtn).getPropertyValue('--btn-color').trim();
-    popup.style.setProperty('--popup-color', parentColor);
-    
-    // Title
-    const displayNames = { ielts: 'IELTS', children: 'Children', games: 'Games' };
-    title.textContent = displayNames[parentCategory] || parentCategory;
-    title.style.color = parentColor;
-    
-    // Grid columns based on member count
-    const count = subcategories.length;
-    grid.className = 'subcategory-grid';
-    if (count <= 2) grid.classList.add('cols-2');
-    else if (count <= 3) grid.classList.add('cols-3');
-    else if (count <= 4) grid.classList.add('cols-4');
-    else grid.classList.add('cols-5');
-    
-    grid.innerHTML = subcategories.map(sub => `
-      <button class="subcategory-btn" data-category="${sub.category}" style="--btn-color: ${sub.color}; --btn-glow: ${sub.glow};">
-        <span class="icon">${sub.icon}</span>
-        <span class="label">${sub.name}</span>
-      </button>
-    `).join('');
-    
-    // Calculate popup size (estimate)
-    const cols = Math.min(count, 5);
-    const rows = Math.ceil(count / cols);
-    const popupWidth = cols * 110 + 40;
-    const popupHeight = rows * 90 + 60;
-    
-    // Position: prefer below parent, fallback to above, then to sides
-    let top, left;
-    
-    // Try below
-    if (rect.bottom + popupHeight + 20 < viewportHeight) {
-      top = rect.bottom + 10;
-      left = rect.left + (rect.width / 2) - (popupWidth / 2);
-    }
-    // Try above
-    else if (rect.top - popupHeight - 20 > 0) {
-      top = rect.top - popupHeight - 10;
-      left = rect.left + (rect.width / 2) - (popupWidth / 2);
-    }
-    // Fallback: center of screen
-    else {
-      top = (viewportHeight - popupHeight) / 2;
-      left = (viewportWidth - popupWidth) / 2;
-    }
-    
-    // Clamp to viewport
-    left = Math.max(10, Math.min(left, viewportWidth - popupWidth - 10));
-    top = Math.max(10, Math.min(top, viewportHeight - popupHeight - 10));
-    
-    popup.style.top = top + 'px';
-    popup.style.left = left + 'px';
-    popup.style.width = popupWidth + 'px';
-    
-    // Setup subcategory button clicks
-    grid.querySelectorAll('.subcategory-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const category = btn.dataset.category;
-        playClickSound(600, 0.1);
-        
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-        document.querySelector(`.filter-btn[data-category="${parentCategory}"]`).classList.add('active');
-        
-        const cards = document.querySelectorAll('.activity-card');
-        cards.forEach(card => {
-          if (card.dataset.category === category) {
-            card.classList.remove('hidden');
-          } else {
-            card.classList.add('hidden');
-          }
-        });
-        
-        closePopup();
-      });
-    });
-    
-    popup.classList.add('visible');
-    overlay.classList.add('visible');
-  }
-
-  function closePopup() {
-    document.getElementById('subcategoryPopup').classList.remove('visible');
-    document.getElementById('popupOverlay').classList.remove('visible');
-  }
-
-  document.getElementById('popupOverlay').addEventListener('click', closePopup);
 
   function setupShareButtons() {
-    const url = window.location.href;
+    const url = window.location.href.split('?')[0].split('#')[0];
     const text = "Check out these English learning activities by Teacher Bob D!";
     document.getElementById('waShare').href = `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`;
     document.getElementById('twShare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
@@ -865,8 +180,10 @@
   }
 
   function copyLink() {
-    navigator.clipboard.writeText(window.location.href).then(() => {
+    const cleanUrl = window.location.href.split('?')[0].split('#')[0];
+    navigator.clipboard.writeText(cleanUrl).then(() => {
       const toast = document.getElementById('toast');
+      toast.textContent = '✓ Link copied!';
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2000);
     });
@@ -877,5 +194,7 @@
   setupShareButtons();
 </script>
 
+<!-- GoatCounter Tracking -->
+<script data-goatcounter="https://teacherbobd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
