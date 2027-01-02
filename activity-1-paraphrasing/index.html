@@ -106,13 +106,33 @@
   .homework-task ul { margin: 8px 0 0 0; padding-left: 22px; }
   .homework-task li { margin-bottom: 6px; }
   .hidden-section { display: none !important; }
+
+  /* ===== RESPONSIVE: TABLET ===== */
+  @media (max-width: 900px) {
+    body { zoom: 1.0 !important; }
+  }
+  /* ===== RESPONSIVE: PHONE ===== */
+  @media (max-width: 600px) {
+    body { zoom: 0.85 !important; }
+    .vocab-grid { grid-template-columns: 1fr; }
+    .role-container { grid-template-columns: 1fr; }
+    .syn-grid { grid-template-columns: 1fr; }
+    .qb-grid { grid-template-columns: 1fr 1fr; }
+    .student-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  /* ===== RESPONSIVE: VERY SMALL PHONE ===== */
+  @media (max-width: 400px) {
+    body { zoom: 0.75 !important; }
+    .qb-grid { grid-template-columns: 1fr; }
+    .student-grid { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
 </head>
 <body>
 
 <h1>
   <div class="header-left">
-    <svg class="union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+    <svg class="union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" title="The United Kingdom">
       <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
       <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
       <g clip-path="url(#s)">
@@ -351,21 +371,25 @@
   let clickTimers = {};
 
   function renderStudents() {
-    const grid = document.getElementById('studentGrid');
-    grid.innerHTML = '';
+    const studentGrid = document.getElementById('studentGrid');
+    if (!studentGrid) return;
+    studentGrid.innerHTML = '';
+    let columns = 4;
+    if (studentCount <= 2) columns = 2;
+    studentGrid.style.gridTemplateColumns = `repeat(${columns}, 1fr)`;
     for (let i = 0; i < studentCount; i++) {
-      const card = document.createElement('div');
-      card.className = 'student-card';
+      const div = document.createElement('div');
+      div.className = 'student-card';
       const nameInput = document.createElement('input');
-      nameInput.type = 'text'; nameInput.className = 'student-name-input'; nameInput.value = students[i].name; nameInput.setAttribute('data-index', i);
+      nameInput.type = 'text'; nameInput.className = 'student-name-input'; nameInput.value = students[i].name; nameInput.setAttribute('data-idx', i);
       nameInput.addEventListener('input', (e) => { students[i].name = e.target.value; if (studentCount >= 2) updateRoles(); });
       const score = document.createElement('div');
-      score.className = 'student-score'; score.textContent = students[i].score; score.setAttribute('data-index', i);
+      score.className = 'student-score'; score.textContent = students[i].score; score.setAttribute('data-idx', i);
       score.addEventListener('click', () => {
         if (clickTimers[i]) { clearTimeout(clickTimers[i]); clickTimers[i] = null; students[i].score = Math.max(0, students[i].score - 1); renderStudents(); }
         else { clickTimers[i] = setTimeout(() => { students[i].score += 1; clickTimers[i] = null; renderStudents(); }, 250); }
       });
-      card.appendChild(nameInput); card.appendChild(score); grid.appendChild(card);
+      div.appendChild(nameInput); div.appendChild(score); studentGrid.appendChild(div);
     }
   }
 
