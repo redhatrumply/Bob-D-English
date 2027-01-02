@@ -27,6 +27,7 @@ let timerInterval = null;
 let seconds = 0;
 let gameStarted = false;
 let audioCtx = null;
+let processing = false; // ← NEW: blocks clicks during the 2-second mismatch delay
 
 // ===== AUDIO =====
 function getAudio() {
@@ -69,7 +70,7 @@ function playUnflipSound() {
 function playMatchSound() {
   try {
     const ctx = getAudio();
-    const notes = [523, 659, 784, 1047]; // C E G C (ascending arpeggio)
+    const notes = [523, 659, 784, 1047];
     notes.forEach((freq, i) => {
       const o = ctx.createOscillator();
       const g = ctx.createGain();
@@ -85,10 +86,25 @@ function playMatchSound() {
   } catch (e) {}
 }
 
+function playMismatchSound() {
+  try {
+    const ctx = getAudio();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(300, ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.2);
+    g.gain.setValueAtTime(0.08, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(); o.stop(ctx.currentTime + 0.25);
+  } catch (e) {}
+}
+
 function playWinSound() {
   try {
     const ctx = getAudio();
-    const notes = [523, 659, 784, 1047, 1319, 1568]; // C major arpeggio up
+    const notes = [523, 659, 784, 1047, 1319, 1568];
     notes.forEach((freq, i) => {
       const o = ctx.createOscillator();
       const g = ctx.createGain();
@@ -118,7 +134,6 @@ function shuffle(array) {
 function buildCards() {
   cards = [];
   ANIMALS.forEach(animal => {
-    // Animal picture card
     cards.push({
       matchId: animal.name,
       type: 'image',
@@ -126,7 +141,6 @@ function buildCards() {
       flipped: false,
       locked: false
     });
-    // Animal word card
     cards.push({
       matchId: animal.name,
       type: 'text',
@@ -151,12 +165,10 @@ function renderGrid() {
     const inner = document.createElement('div');
     inner.className = 'card-inner';
 
-    // Front (number)
     const front = document.createElement('div');
     front.className = 'card-front';
     front.textContent = index + 1;
 
-    // Back (content)
     const back = document.createElement('div');
     back.className = 'card-back';
     const content = document.createElement('div');
@@ -179,6 +191,9 @@ function handleCardClick(index) {
   const card = cards[index];
   const cardEl = document.querySelectorAll('.card')[index];
 
+  // Block clicks while processing a mismatch delay
+  if (processing) return;
+
   // Ignore if matched/locked
   if (card.locked) return;
 
@@ -189,7 +204,7 @@ function handleCardClick(index) {
   }
 
   if (card.flipped) {
-    // UNFLIP
+    // UNFLIP (manual)
     card.flipped = false;
     cardEl.classList.remove('flipped');
     playUnflipSound();
@@ -212,8 +227,9 @@ function checkForMatch() {
 
   if (flippedIndices.length === 2) {
     const [i1, i2] = flippedIndices;
+
     if (cards[i1].matchId === cards[i2].matchId) {
-      // MATCH FOUND!
+      // ✅ MATCH FOUND — lock them immediately
       setTimeout(() => {
         cards[i1].locked = true;
         cards[i2].locked = true;
@@ -225,10 +241,8 @@ function checkForMatch() {
         cardEls[i1].classList.add('matched');
         cardEls[i2].classList.add('matched');
 
-        // Confetti burst
         confettiBurst();
 
-        // Check completion
         if (matchedPairs === TOTAL_PAIRS) {
           setTimeout(() => {
             stopTimer();
@@ -237,6 +251,20 @@ function checkForMatch() {
           }, 600);
         }
       }, 300);
+    } else {
+      // ❌ MISMATCH — wait 2 seconds, then auto-unflip both
+      processing = true;
+      playMismatchSound();
+
+      setTimeout(() => {
+        cards[i1].flipped = false;
+        cards[i2].flipped = false;
+        const cardEls = document.querySelectorAll('.card');
+        cardEls[i1].classList.remove('flipped');
+        cardEls[i2].classList.remove('flipped');
+        playUnflipSound();
+        processing = false;
+      }, 2000);
     }
   }
 }
@@ -284,6 +312,7 @@ function updateMatchCounter() {
 function resetGame() {
   matchedPairs = 0;
   gameStarted = false;
+  processing = false;
   resetTimer();
   updateMatchCounter();
   buildCards();
@@ -295,7 +324,6 @@ function resetGame() {
 function showCompletion() {
   document.getElementById('finalTime').textContent = getTimeString();
   document.getElementById('completionOverlay').classList.add('show');
-  // Big confetti celebration
   for (let i = 0; i < 5; i++) {
     setTimeout(confettiBurst, i * 200);
   }
@@ -359,6 +387,5 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('resetBtn').addEventListener('click', resetGame);
   document.getElementById('playAgainBtn').addEventListener('click', resetGame);
 
-  // Unlock audio on first interaction
   document.addEventListener('pointerdown', () => { getAudio(); }, { once: true });
 });
