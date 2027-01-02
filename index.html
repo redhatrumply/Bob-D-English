@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Teacher Bob D - English Learning Activities</title>
 <link id="favicon" rel="icon" type="image/png" href="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG">
 <style>
@@ -95,6 +96,73 @@
   .popup-overlay.visible { opacity: 1; pointer-events: auto; }
 
   body::after { content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.03) 2px, rgba(0, 0, 0, 0.03) 4px); pointer-events: none; z-index: 9999; }
+
+  /* ===== RESPONSIVE: TABLET (600px - 900px) ===== */
+  @media (max-width: 900px) {
+    body { zoom: 1.0; }
+    .filter-bar { gap: 4px; }
+    .filter-btn { padding: 5px 8px; font-size: 0.65em; min-height: 50px; min-width: 60px; }
+    .filter-btn .icon { font-size: 1.3em; }
+    .filter-btn .label { font-size: 0.85em; }
+    .header { padding: 5px 10px; }
+    .title-area h1 { font-size: 1em; }
+    .top-logo { width: 38px; height: 38px; }
+    .union-jack { width: 42px; height: 21px; }
+    .activity-grid { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 6px; }
+    .activity-card { min-height: 85px; padding: 8px 6px; }
+    .activity-icon { font-size: 1.6em; }
+    .activity-name { font-size: 0.7em; }
+    .footer { padding: 4px 10px; }
+    .qr-code { width: 36px; height: 36px; }
+    .subcategory-btn { min-height: 48px; font-size: 0.6em; }
+  }
+
+  /* ===== RESPONSIVE: PHONE (< 600px) ===== */
+  @media (max-width: 600px) {
+    body { zoom: 0.85; padding: 4px 6px; padding-bottom: 55px; }
+    .header { padding: 4px 8px; margin-bottom: 4px; }
+    .title-area h1 { font-size: 0.85em; letter-spacing: 1px; }
+    .title-area .subtitle { font-size: 0.55em; }
+    .top-logo { width: 32px; height: 32px; }
+    .union-jack { width: 36px; height: 18px; }
+    
+    .filter-container { padding: 6px; margin-bottom: 4px; }
+    .filter-bar { gap: 3px; }
+    .filter-btn { padding: 4px 6px; font-size: 0.6em; min-height: 44px; min-width: 52px; }
+    .filter-btn .icon { font-size: 1.2em; }
+    .filter-btn .label { font-size: 0.8em; }
+    
+    .activity-grid { grid-template-columns: repeat(auto-fill, minmax(95px, 1fr)); gap: 5px; padding: 3px 1px; }
+    .activity-card { min-height: 75px; padding: 6px 5px; }
+    .activity-icon { font-size: 1.4em; }
+    .activity-name { font-size: 0.65em; }
+    .activity-category { font-size: 0.55em; }
+    
+    .footer { padding: 3px 8px; gap: 6px; }
+    .qr-section { gap: 4px; }
+    .qr-code { width: 32px; height: 32px; }
+    .qr-label { font-size: 0.5em; }
+    .qr-label strong { font-size: 1.1em; }
+    .qr-label .talk-label { font-size: 0.9em; }
+    .share-btn { width: 22px; height: 22px; font-size: 0.7em; }
+    .copyright { font-size: 0.45em; }
+    
+    .subcategory-popup { padding: 8px; }
+    .subcategory-popup h3 { font-size: 0.75em; margin-bottom: 6px; padding-bottom: 4px; }
+    .subcategory-btn { min-height: 42px; font-size: 0.55em; padding: 4px 3px; }
+    .subcategory-btn .icon { font-size: 1.3em; }
+    .close-popup { width: 20px; height: 20px; font-size: 0.8em; top: -6px; right: -6px; }
+    
+    .toast { bottom: 65px; font-size: 0.75em; padding: 6px 14px; }
+  }
+
+  /* ===== RESPONSIVE: VERY SMALL PHONE (< 400px) ===== */
+  @media (max-width: 400px) {
+    body { zoom: 0.75; }
+    .activity-grid { grid-template-columns: repeat(auto-fill, minmax(85px, 1fr)); }
+    .activity-card { min-height: 70px; }
+    .filter-btn { min-width: 48px; }
+  }
 </style>
 </head>
 <body>
@@ -263,7 +331,6 @@
     const count = subcategories.length;
     grid.className = 'subcategory-grid';
     
-    // Smarter column calculation based on available space
     const maxCols = Math.min(count, 5);
     const cols = Math.min(maxCols, Math.floor((viewportWidth - 40) / 90));
     const rows = Math.ceil(count / cols);
@@ -282,26 +349,20 @@
     const popupWidth = cols * 90 + 30;
     const popupHeight = rows * 75 + 50;
     
-    // Position popup: try below button first, then above, then center
     let top, left;
     
-    // Try below
     if (rect.bottom + popupHeight + 20 < viewportHeight) {
       top = rect.bottom + 10;
     }
-    // Try above
     else if (rect.top - popupHeight - 20 > 0) {
       top = rect.top - popupHeight - 10;
     }
-    // Center on screen
     else {
       top = (viewportHeight - popupHeight) / 2;
     }
     
-    // Center horizontally on button
     left = rect.left + (rect.width / 2) - (popupWidth / 2);
     
-    // Clamp to viewport bounds
     const margin = 10;
     left = Math.max(margin, Math.min(left, viewportWidth - popupWidth - margin));
     top = Math.max(margin, Math.min(top, viewportHeight - popupHeight - margin));
