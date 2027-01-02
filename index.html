@@ -50,7 +50,7 @@
   .filter-btn[data-category="testprep"] { --btn-color: var(--testprep-color); }
   .filter-btn[data-category="misc"] { --btn-color: var(--misc-color); }
 
-  .subcategory-popup { position: fixed; background: var(--bg-panel); border: 2px solid var(--popup-color, var(--neon-cyan)); border-radius: 4px; padding: 10px; box-shadow: 0 0 30px var(--popup-color, var(--neon-cyan)), 0 10px 40px rgba(0, 0, 0, 0.8); z-index: 1000; opacity: 0; transform: scale(0); transition: all 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; }
+  .subcategory-popup { position: fixed; background: var(--bg-panel); border: 2px solid var(--popup-color, var(--neon-cyan)); border-radius: 4px; padding: 10px; box-shadow: 0 0 30px var(--popup-color, var(--neon-cyan)), 0 10px 40px rgba(0, 0, 0, 0.8); z-index: 1000; opacity: 0; transform: scale(0); transition: all 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55); pointer-events: none; max-width: 90vw; }
   .subcategory-popup.visible { opacity: 1; transform: scale(1); pointer-events: auto; }
   .subcategory-popup h3 { text-align: center; margin-bottom: 8px; font-size: 0.85em; color: var(--popup-color, var(--neon-cyan)); text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 6px var(--popup-color, var(--neon-cyan)); border-bottom: 1px solid var(--border-bright); padding-bottom: 6px; }
   .subcategory-grid { display: grid; gap: 5px; }
@@ -198,10 +198,10 @@
     { name: "Word Hunter", category: "games-vocabulary", folder: "activity-3-word-hunter", icon: "🏹" },
     { name: "Word Processor", category: "misc", folder: "activity-4-word-processor", icon: "📝" },
     { name: "The Development of Tennis", category: "general-reading", folder: "activity-5-tennis", icon: "🎾" },
-     { name: "Froggy's Phonics 1", category: "children-kids", folder: "activity-6-froggy-phonics", icon: "🐸" },
-     { name: "Froggy's Blend Adventure 1", category: "children-kids", folder: "activity-7-froggy-blend", icon: "🧩" },
+    { name: "Froggy's Phonics 1", category: "children-kids", folder: "activity-6-froggy-phonics", icon: "🐸" },
+    { name: "Froggy's Blend Adventure 1", category: "children-kids", folder: "activity-7-froggy-blend", icon: "🧩" },
     { name: "Flipoozie", category: "children-teens", folder: "activity-8-flipoozie", icon: "🎴" }
-   ];
+  ];
 
   const CATEGORY_LABELS = {
     "ielts-speaking": "Speaking", "ielts-listening": "Listening", "ielts-reading": "Reading",
@@ -251,6 +251,7 @@
     const title = document.getElementById('popupTitle');
     const subcategories = SUBCATEGORIES[parentCategory];
     if (!subcategories) return;
+    
     const rect = parentBtn.getBoundingClientRect();
     const viewportWidth = window.innerWidth;
     const viewportHeight = window.innerHeight;
@@ -258,28 +259,57 @@
     popup.style.setProperty('--popup-color', parentColor);
     title.textContent = '[ ' + (DISPLAY_NAMES[parentCategory] || parentCategory).toUpperCase() + ' ]';
     title.style.color = parentColor;
+    
     const count = subcategories.length;
     grid.className = 'subcategory-grid';
-    if (count <= 2) grid.classList.add('cols-2');
-    else if (count <= 3) grid.classList.add('cols-3');
-    else if (count <= 4) grid.classList.add('cols-4');
+    
+    // Smarter column calculation based on available space
+    const maxCols = Math.min(count, 5);
+    const cols = Math.min(maxCols, Math.floor((viewportWidth - 40) / 90));
+    const rows = Math.ceil(count / cols);
+    
+    if (cols <= 2) grid.classList.add('cols-2');
+    else if (cols <= 3) grid.classList.add('cols-3');
+    else if (cols <= 4) grid.classList.add('cols-4');
     else grid.classList.add('cols-5');
+    
     grid.innerHTML = subcategories.map(sub => `
       <button class="subcategory-btn" data-category="${sub.category}" style="--btn-color: ${sub.color};">
         <span class="icon">${sub.icon}</span><span class="label">${sub.name}</span>
       </button>
     `).join('');
-    const cols = Math.min(count, 5);
-    const rows = Math.ceil(count / cols);
+    
     const popupWidth = cols * 90 + 30;
     const popupHeight = rows * 75 + 50;
+    
+    // Position popup: try below button first, then above, then center
     let top, left;
-    if (rect.bottom + popupHeight + 20 < viewportHeight) { top = rect.bottom + 10; left = rect.left + (rect.width / 2) - (popupWidth / 2); }
-    else if (rect.top - popupHeight - 20 > 0) { top = rect.top - popupHeight - 10; left = rect.left + (rect.width / 2) - (popupWidth / 2); }
-    else { top = (viewportHeight - popupHeight) / 2; left = (viewportWidth - popupWidth) / 2; }
-    left = Math.max(10, Math.min(left, viewportWidth - popupWidth - 10));
-    top = Math.max(10, Math.min(top, viewportHeight - popupHeight - 10));
-    popup.style.top = top + 'px'; popup.style.left = left + 'px'; popup.style.width = popupWidth + 'px';
+    
+    // Try below
+    if (rect.bottom + popupHeight + 20 < viewportHeight) {
+      top = rect.bottom + 10;
+    }
+    // Try above
+    else if (rect.top - popupHeight - 20 > 0) {
+      top = rect.top - popupHeight - 10;
+    }
+    // Center on screen
+    else {
+      top = (viewportHeight - popupHeight) / 2;
+    }
+    
+    // Center horizontally on button
+    left = rect.left + (rect.width / 2) - (popupWidth / 2);
+    
+    // Clamp to viewport bounds
+    const margin = 10;
+    left = Math.max(margin, Math.min(left, viewportWidth - popupWidth - margin));
+    top = Math.max(margin, Math.min(top, viewportHeight - popupHeight - margin));
+    
+    popup.style.top = top + 'px';
+    popup.style.left = left + 'px';
+    popup.style.width = popupWidth + 'px';
+    
     grid.querySelectorAll('.subcategory-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const category = btn.dataset.category;
@@ -292,6 +322,7 @@
         closePopup();
       });
     });
+    
     popup.classList.add('visible');
     overlay.classList.add('visible');
   }
