@@ -97,6 +97,32 @@
     border-radius: 3px;
   }
 
+  /* ===== BACK BUTTON ===== */
+  .back-btn {
+    position: absolute;
+    top: 95px;
+    left: 70px;
+    z-index: 10;
+    background: transparent;
+    color: var(--accent);
+    border: none;
+    font-family: 'Baskerville', Georgia, serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    border-bottom: 1.5px dotted var(--accent);
+    line-height: 1;
+    padding: 4px 8px;
+    transition: color 0.2s, border-color 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .back-btn:hover {
+    color: var(--accent-soft);
+    border-bottom-color: var(--accent-soft);
+  }
+
   .logo-icon {
     position: absolute;
     top: 30px;
@@ -405,6 +431,11 @@
     opacity: 0.7; font-style: italic;
   }
 
+  @media (max-width: 700px) {
+    .vocab-grid { grid-template-columns: 1fr; }
+    body { zoom: 1; }
+  }
+
   /* ===== RESPONSIVE: TABLET ===== */
   @media (max-width: 900px) {
     body { zoom: 1.0 !important; }
@@ -417,11 +448,17 @@
     .word-list { gap: 6px; }
     .word-chip { padding: 5px 10px; font-size: 0.8em; }
     .gap { min-width: 90px; }
+    .union-jack { width: 60px; height: 40px; left: 20px; top: 25px; }
+    .back-btn { left: 20px; top: 72px; font-size: 0.75rem; }
+    .logo-icon { width: 55px; height: 55px; right: 20px; top: 20px; }
   }
   /* ===== RESPONSIVE: VERY SMALL PHONE ===== */
   @media (max-width: 400px) {
     body { zoom: 0.75 !important; }
     .word-chip { padding: 4px 8px; font-size: 0.75em; }
+    .union-jack { width: 50px; height: 33px; left: 15px; top: 20px; }
+    .back-btn { left: 15px; top: 60px; font-size: 0.7rem; }
+    .logo-icon { width: 45px; height: 45px; right: 15px; top: 15px; }
   }
 </style>
 </head>
@@ -438,6 +475,8 @@
   <rect x="28" y="0" width="4" height="40" fill="#0d2847"/>
   <rect x="0" y="18" width="60" height="4" fill="#0d2847"/>
 </svg>
+
+<a href="../" class="back-btn" title="Back to Activities">← back</a>
 
 <img class="logo-icon" src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" alt="Teacher Bob D" title="Teacher Bob English">
 
