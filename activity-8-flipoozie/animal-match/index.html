@@ -1,1 +1,98 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flipoozie 🎴 Animal Match</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <svg class="union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" title="The United Kingdom">
+      <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+      <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+      <g clip-path="url(#s)">
+        <path d="M0,0 v30 h60 v-30 z" fill="#0d0d0d"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#e0e0e0" stroke-width="6"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#00d4ff" stroke-width="4"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#e0e0e0" stroke-width="10"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#00d4ff" stroke-width="6"/>
+      </g>
+    </svg>
+    <a href="../" class="back-btn" title="Back to Flipoozie">← Back</a>
+  </div>
+  <div class="title-area">
+    <h1>FLIPOOZIE</h1>
+    <div class="subtitle">[ Animal Match — Find the Pairs! ]</div>
+  </div>
+  <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob English" alt="Teacher Bob English" class="top-logo">
+</div>
+
+<div class="controls">
+  <div class="timer-display">
+    <span class="timer-label">TIME:</span>
+    <span class="timer-value" id="timer">00:00</span>
+  </div>
+  <div class="match-display">
+    <span class="match-label">PAIRS:</span>
+    <span class="match-value" id="matchCount">0 / 12</span>
+  </div>
+  <button class="reset-btn" id="resetBtn">↻ NEW GAME</button>
+</div>
+
+<div class="grid-container">
+  <div class="card-grid" id="cardGrid"></div>
+</div>
+
+<!-- Completion Overlay -->
+<div class="completion-overlay" id="completionOverlay">
+  <div class="completion-box">
+    <div class="completion-emoji">🎉</div>
+    <h2>AMAZING!</h2>
+    <p>You matched all 12 pairs!</p>
+    <div class="completion-time">
+      <span class="time-label">Your time:</span>
+      <span class="time-value" id="finalTime">00:00</span>
+    </div>
+    <div class="name-input-section" id="nameInputSection">
+      <div class="name-label">Enter your name for the Hall of Fame:</div>
+      <input type="text" id="playerNameInput" class="name-input" maxlength="20" placeholder="Your name" autocomplete="off">
+      <button class="save-score-btn" id="saveScoreBtn">💾 SAVE SCORE</button>
+    </div>
+    <div class="hall-of-fame">
+      <h3>🏆 HALL OF FAME 🏆</h3>
+      <ul class="hof-list" id="hofList"></ul>
+    </div>
+    <button class="play-again-btn" id="playAgainBtn">🔄 PLAY AGAIN</button>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="qr-section" onclick="window.open('https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png', '_blank')" title="Talk to Bob on Line">
+    <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" alt="QR Code" class="qr-code">
+    <div class="qr-label">
+      <strong>Line: snow.duck</strong>
+      Scan to connect
+      <span class="talk-label">💬 Talk to Bob</span>
+    </div>
+  </div>
+  <div class="share-section">
+    <a class="share-btn" onclick="event.preventDefault(); copyLink();" title="Copy link">🔗</a>
+    <a class="share-btn" id="waShare" title="WhatsApp" target="_blank" rel="noopener">💬</a>
+    <a class="share-btn" id="twShare" title="X / Twitter" target="_blank" rel="noopener">𝕏</a>
+    <a class="share-btn" id="fbShare" title="Facebook" target="_blank" rel="noopener">f</a>
+    <a class="share-btn" id="liShare" title="LinkedIn" target="_blank" rel="noopener">in</a>
+  </div>
+  <div class="copyright">
+    <strong>Teacher Bob D</strong>
+    For educational purposes only
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
