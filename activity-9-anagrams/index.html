@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anagram Blast 🧩</title>
+<link rel="icon" type="image/png" href="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG">
+<style>
+  :root {
+    --bg-deep: #0d0d0d; --bg-panel: #1a1a1a; --bg-raised: #252525; --bg-hover: #2d2d2d;
+    --border-dim: #3a3a3a; --border-bright: #4a4a4a;
+    --text-primary: #e0e0e0; --text-dim: #888;
+    --neon-cyan: #00d4ff; --neon-green: #00ff88; --neon-magenta: #ff00ff;
+    --neon-yellow: #ffff00; --neon-orange: #ff8800; --neon-purple: #aa00ff;
+    --neon-red: #ff3355; --neon-pink: #f472b6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100vh; overflow: hidden; font-family: 'Consolas', 'Courier New', monospace; background: var(--bg-deep); color: var(--text-primary); }
+  body { display: flex; flex-direction: column; padding: 8px 12px; padding-bottom: 70px; position: relative; }
+
+  body::before {
+    content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 0, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+    animation: bgPulse 8s ease-in-out infinite; pointer-events: none; z-index: 0;
+  }
+  @keyframes bgPulse { 0%, 100% { opacity: 0.6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1); } }
+
+  body::after {
+    content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    pointer-events: none; z-index: 9999;
+  }
+
+  .header { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%); border: 1px solid var(--border-bright); border-bottom: 2px solid var(--neon-cyan); padding: 6px 12px; margin-bottom: 8px; flex-shrink: 0; box-shadow: 0 0 10px rgba(0, 212, 255, 0.15); position: relative; z-index: 10; }
+  .header-left { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .union-jack { width: 50px; height: 25px; border: 1px solid var(--neon-cyan); border-radius: 2px; box-shadow: 0 0 6px rgba(0, 212, 255, 0.4); }
+  .back-btn { background: transparent; color: var(--neon-cyan); border: none; font-family: 'Arial', sans-serif; font-size: 0.55em; cursor: pointer; text-decoration: none; border-bottom: 1px dotted var(--neon-cyan); line-height: 1; }
+  .back-btn:hover { color: var(--neon-green); border-bottom-color: var(--neon-green); }
+  .title-area { flex: 1; text-align: center; padding: 0 10px; }
+  .title-area h1 { font-size: 1.2em; line-height: 1.1; color: var(--neon-cyan); letter-spacing: 2px; text-shadow: 0 0 8px rgba(0, 212, 255, 0.6); text-transform: uppercase; }
+  .title-area .subtitle { color: var(--neon-green); font-style: normal; font-size: 0.65em; margin-top: 2px; letter-spacing: 1px; text-shadow: 0 0 4px rgba(0, 255, 136, 0.4); }
+  .top-logo { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--neon-cyan); background: var(--bg-panel); box-shadow: 0 0 10px rgba(0, 212, 255, 0.5); object-fit: cover; }
+
+  .content-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; position: relative; z-index: 10; overflow-y: auto; padding: 10px; }
+
+  .hub-title { font-size: 1.3em; color: var(--neon-magenta); text-shadow: 0 0 15px rgba(255, 0, 255, 0.6); letter-spacing: 3px; margin-bottom: 6px; text-align: center; text-transform: uppercase; animation: titleGlow 2s ease-in-out infinite; }
+  @keyframes titleGlow { 0%, 100% { text-shadow: 0 0 15px rgba(255, 0, 255, 0.6); } 50% { text-shadow: 0 0 25px rgba(255, 0, 255, 0.9), 0 0 40px rgba(255, 0, 255, 0.4); } }
+  .hub-subtitle { color: var(--text-dim); font-size: 0.75em; letter-spacing: 1px; margin-bottom: 16px; text-align: center; }
+
+  .pack-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; max-width: 900px; width: 100%; }
+
+  .pack-card { background: linear-gradient(135deg, var(--bg-panel) 0%, var(--bg-raised) 100%); border: 2px solid var(--border-bright); border-radius: 8px; padding: 16px; text-decoration: none; color: var(--text-primary); text-align: center; transition: all 0.25s; position: relative; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .pack-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--pack-color, var(--neon-cyan)), var(--pack-glow, var(--neon-green))); box-shadow: 0 0 10px var(--pack-color, var(--neon-cyan)); }
+  .pack-card:hover { transform: translateY(-4px); border-color: var(--pack-color, var(--neon-cyan)); box-shadow: 0 0 25px rgba(0, 212, 255, 0.4); }
+  .pack-emoji { font-size: 2.5em; filter: drop-shadow(0 0 10px var(--pack-color, var(--neon-cyan))); animation: packFloat 3s ease-in-out infinite; }
+  @keyframes packFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .pack-name { font-size: 1em; font-weight: bold; color: var(--pack-color, var(--neon-cyan)); text-shadow: 0 0 8px var(--pack-color, var(--neon-cyan)); letter-spacing: 1px; text-transform: uppercase; }
+  .pack-desc { font-size: 0.7em; color: var(--text-dim); line-height: 1.4; letter-spacing: 0.5px; }
+  .pack-badge { position: absolute; top: 8px; right: 8px; background: var(--pack-color, var(--neon-cyan)); color: var(--bg-deep); font-size: 0.55em; font-weight: bold; padding: 2px 8px; border-radius: 10px; letter-spacing: 1px; box-shadow: 0 0 8px var(--pack-color, var(--neon-cyan)); }
+  .pack-card.coming-soon { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+  .pack-card.coming-soon .pack-badge { background: var(--text-dim); box-shadow: none; }
+
+  .footer { position: fixed; bottom: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(180deg, #1a1a1a 0%, #0d0d0d 100%); border-top: 2px solid var(--neon-cyan); padding: 5px 12px; gap: 8px; z-index: 100; box-shadow: 0 0 15px rgba(0, 212, 255, 0.3); }
+  .qr-section { display: flex; align-items: center; gap: 6px; cursor: pointer; transition: all 0.2s; }
+  .qr-section:hover { transform: scale(1.05); }
+  .qr-code { width: 42px; height: 42px; border: 1px solid var(--neon-cyan); border-radius: 3px; background: white; padding: 2px; box-shadow: 0 0 6px rgba(0, 212, 255, 0.4); }
+  .qr-label { font-size: 0.55em; color: var(--neon-green); font-style: normal; line-height: 1.2; font-weight: bold; letter-spacing: 0.5px; text-shadow: 0 0 3px rgba(0, 255, 136, 0.4); }
+  .qr-label strong { display: block; color: var(--neon-cyan); font-style: normal; font-size: 1.15em; text-shadow: 0 0 4px rgba(0, 212, 255, 0.5); }
+  .qr-label .talk-label { display: block; color: var(--neon-yellow); font-size: 0.95em; margin-top: 1px; }
+  .share-section { display: flex; gap: 4px; align-items: center; }
+  .share-btn { background: var(--bg-raised); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); width: 24px; height: 24px; border-radius: 3px; cursor: pointer; font-size: 0.75em; display: flex; align-items: center; justify-content: center; transition: all 0.15s; text-decoration: none; box-shadow: 0 0 4px rgba(0, 212, 255, 0.3); }
+  .share-btn:hover { background: var(--neon-cyan); color: var(--bg-deep); box-shadow: 0 0 12px var(--neon-cyan); transform: translateY(-2px); }
+  .copyright { font-size: 0.5em; color: var(--text-dim); font-style: normal; text-align: right; line-height: 1.2; font-weight: bold; letter-spacing: 0.5px; }
+  .copyright strong { display: block; color: var(--neon-cyan); font-style: normal; text-shadow: 0 0 3px rgba(0, 212, 255, 0.4); }
+
+  @media (max-width: 600px) {
+    .pack-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+    .pack-card { padding: 12px; }
+    .pack-emoji { font-size: 2em; }
+    .pack-name { font-size: 0.85em; }
+    .pack-desc { font-size: 0.65em; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-left">
+    <svg class="union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" title="The United Kingdom">
+      <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+      <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+      <g clip-path="url(#s)">
+        <path d="M0,0 v30 h60 v-30 z" fill="#0d0d0d"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" stroke="#e0e0e0" stroke-width="6"/>
+        <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#t)" stroke="#00d4ff" stroke-width="4"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#e0e0e0" stroke-width="10"/>
+        <path d="M30,0 v30 M0,15 h60" stroke="#00d4ff" stroke-width="6"/>
+      </g>
+    </svg>
+    <a href="../" class="back-btn" title="Back to Activities">← Back</a>
+  </div>
+  <div class="title-area">
+    <h1>🧩 ANAGRAM BLAST 🧩</h1>
+    <div class="subtitle">[ Choose Your Word Pack ]</div>
+  </div>
+  <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" title="Teacher Bob English" alt="Teacher Bob English" class="top-logo">
+</div>
+
+<div class="content-area">
+  <div class="hub-title">Select a Pack</div>
+  <div class="hub-subtitle">Unscramble the letters. Beat the clock.</div>
+
+  <div class="pack-grid">
+    <a class="pack-card" href="common-words/" style="--pack-color: #00ff88; --pack-glow: #00d4ff;">
+      <span class="pack-badge">PLAY</span>
+      <div class="pack-emoji">📚</div>
+      <div class="pack-name">Common Words</div>
+      <div class="pack-desc">Everyday vocabulary. Great for beginners!</div>
+    </a>
+
+    <a class="pack-card coming-soon" style="--pack-color: #ff00ff; --pack-glow: #aa00ff;">
+      <span class="pack-badge">SOON</span>
+      <div class="pack-emoji">🐾</div>
+      <div class="pack-name">Animals</div>
+      <div class="pack-desc">Animal names from cat to elephant.</div>
+    </a>
+
+    <a class="pack-card coming-soon" style="--pack-color: #ffff00; --pack-glow: #ff8800;">
+      <span class="pack-badge">SOON</span>
+      <div class="pack-emoji">🍕</div>
+      <div class="pack-name">Food & Drink</div>
+      <div class="pack-desc">Meals, ingredients & dishes.</div>
+    </a>
+
+    <a class="pack-card coming-soon" style="--pack-color: #ff3355; --pack-glow: #ff8800;">
+      <span class="pack-badge">SOON</span>
+      <div class="pack-emoji">✈️</div>
+      <div class="pack-name">Travel</div>
+      <div class="pack-desc">Places, transport & tourism.</div>
+    </a>
+
+    <a class="pack-card coming-soon" style="--pack-color: #aa00ff; --pack-glow: #ff00ff;">
+      <span class="pack-badge">SOON</span>
+      <div class="pack-emoji">🎓</div>
+      <div class="pack-name">School</div>
+      <div class="pack-desc">Subjects & classroom items.</div>
+    </a>
+
+    <a class="pack-card coming-soon" style="--pack-color: #00d4ff; --pack-glow: #00ff88;">
+      <span class="pack-badge">SOON</span>
+      <div class="pack-emoji">🎮</div>
+      <div class="pack-name">Video Games</div>
+      <div class="pack-desc">Gaming terms for teens.</div>
+    </a>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="qr-section" onclick="window.open('https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png', '_blank')" title="Talk to Bob on Line">
+    <img src="https://raw.githubusercontent.com/redhatrumply/pics27/main/qrcode.png" alt="QR Code" class="qr-code">
+    <div class="qr-label">
+      <strong>Line: snow.duck</strong>
+      Scan to connect
+      <span class="talk-label">💬 Talk to Bob</span>
+    </div>
+  </div>
+  <div class="share-section">
+    <a class="share-btn" onclick="event.preventDefault(); copyLink();" title="Copy link">🔗</a>
+    <a class="share-btn" id="waShare" title="WhatsApp" target="_blank" rel="noopener">💬</a>
+    <a class="share-btn" id="twShare" title="X / Twitter" target="_blank" rel="noopener">𝕏</a>
+    <a class="share-btn" id="fbShare" title="Facebook" target="_blank" rel="noopener">f</a>
+    <a class="share-btn" id="liShare" title="LinkedIn" target="_blank" rel="noopener">in</a>
+  </div>
+  <div class="copyright">
+    <strong>Teacher Bob D</strong>
+    For educational purposes only
+  </div>
+</div>
+
+<script>
+function setupShareButtons() {
+  const url = window.location.href.split('?')[0].split('#')[0];
+  const text = "Play Anagram Blast — the word scramble game! 🧩";
+  document.getElementById('waShare').href = `https://wa.me/?text=${encodeURIComponent(text + ' ' + url)}`;
+  document.getElementById('twShare').href = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
+  document.getElementById('fbShare').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
+  document.getElementById('liShare').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+}
+function copyLink() {
+  const cleanUrl = window.location.href.split('?')[0].split('#')[0];
+  navigator.clipboard.writeText(cleanUrl).then(() => {
+    const toast = document.createElement('div');
+    toast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#0d0d0d;color:#00ff88;padding:8px 18px;border-radius:3px;font-size:0.8em;font-weight:bold;z-index:10000;border:1px solid #00ff88;box-shadow:0 0 15px rgba(0,255,136,0.5);';
+    toast.textContent = '> LINK COPIED';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2000);
+  });
+}
+setupShareButtons();
+</script>
+
+<!-- GoatCounter Tracking -->
+<script data-goatcounter="https://teacherbobd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
