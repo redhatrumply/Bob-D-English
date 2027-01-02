@@ -44,14 +44,20 @@
   .score-name { color: var(--forest-dark); font-weight: bold; }
   .score-value { color: var(--wood-mid); }
   .no-scores { text-align: center; font-size: 0.9em; color: var(--wood-mid); font-style: italic; padding: 8px; }
-  .game-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 10px 16px; gap: 6px; min-height: 0; }
+  .game-area { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 6px 16px; gap: 6px; min-height: 0; }
   .game-area.hidden { display: none; }
   .top-bar { display: flex; gap: 10px; align-items: center; width: 100%; max-width: 600px; flex-shrink: 0; }
-  .player-info { background: var(--parchment); border: 3px solid var(--wood-mid); border-radius: 8px; padding: 8px 16px; font-size: 0.9em; color: var(--forest-dark); display: flex; gap: 16px; align-items: center; flex: 1; }
+  .player-info { background: var(--parchment); border: 3px solid var(--wood-mid); border-radius: 8px; padding: 6px 14px; font-size: 0.85em; color: var(--forest-dark); display: flex; gap: 14px; align-items: center; flex: 1; }
   .player-info strong { color: var(--wood-light); }
-  .help-btn { background: var(--wood-light); color: var(--cream); border: 3px solid var(--wood-mid); border-radius: 50%; width: 40px; height: 40px; font-size: 1.2em; font-weight: 900; cursor: pointer; flex-shrink: 0; transition: all 0.2s; font-family: 'Arial Black', 'Arial', sans-serif; }
+  .help-btn { background: var(--wood-light); color: var(--cream); border: 3px solid var(--wood-mid); border-radius: 50%; width: 36px; height: 36px; font-size: 1.1em; font-weight: 900; cursor: pointer; flex-shrink: 0; transition: all 0.2s; font-family: 'Arial Black', 'Arial', sans-serif; }
   .help-btn:hover { background: var(--wood-mid); transform: scale(1.1); }
-  .status { background: var(--parchment); border: 3px solid var(--wood-mid); border-radius: 8px; padding: 8px 20px; font-size: 1em; text-align: center; color: var(--forest-dark); flex-shrink: 0; width: 100%; max-width: 600px; }
+  .status { background: var(--parchment); border: 3px solid var(--wood-mid); border-radius: 8px; padding: 6px 16px; font-size: 0.95em; text-align: center; color: var(--forest-dark); flex-shrink: 0; width: 100%; max-width: 600px; display: none; }
+  .status.visible { display: block; animation: statusPop 0.4s ease-out; }
+  @keyframes statusPop {
+    0% { transform: scale(0.8); opacity: 0; }
+    60% { transform: scale(1.05); }
+    100% { transform: scale(1); opacity: 1; }
+  }
   .status.win { border-color: var(--correct); color: var(--correct); font-weight: bold; }
   .status.lose { border-color: var(--present); color: var(--present); font-weight: bold; }
   .grid { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
@@ -178,7 +184,7 @@
       </div>
       <button class="help-btn" onclick="toggleHelp()" title="How to play">?</button>
     </div>
-    <div class="status" id="status">Attempt 1 of 5 — Type a letter</div>
+    <div class="status" id="status"></div>
     <div class="grid" id="grid"></div>
     <div class="keyboard" id="keyboard"></div>
     <div class="controls">
@@ -264,8 +270,7 @@
     targetWord = WORDS[Math.floor(Math.random() * WORDS.length)];
     currentRow = 0; currentCol = 0; gameOver = false; keyStatus = {};
     buildGrid(); buildKeyboard();
-    updateStatus(`Attempt 1 of ${MAX_ATTEMPTS} — Type a letter`);
-    document.getElementById('status').className = 'status';
+    hideStatus();
     document.getElementById('enterBtn').disabled = true;
     document.getElementById('playAgainBtn').style.display = 'none';
     document.getElementById('menuBtn').style.display = 'none';
@@ -358,18 +363,18 @@
     setTimeout(() => {
       updateKeyboard(guess, result);
       if (guess === targetWord) {
-        gameOver = true; updateStatus('🎉 YOU WIN! 🎉', 'win'); recordWin(playerName);
+        gameOver = true; showStatus('🎉 YOU WIN! 🎉', 'win'); recordWin(playerName);
         document.getElementById('playAgainBtn').style.display = 'block';
         document.getElementById('menuBtn').style.display = 'block';
         return;
       }
       currentRow++; currentCol = 0;
       if (currentRow >= MAX_ATTEMPTS) {
-        gameOver = true; updateStatus(`The word was: ${targetWord}`, 'lose'); recordGame(playerName);
+        gameOver = true; showStatus(`The word was: ${targetWord}`, 'lose'); recordGame(playerName);
         document.getElementById('playAgainBtn').style.display = 'block';
         document.getElementById('menuBtn').style.display = 'block';
       } else {
-        highlightCurrentRow(); updateStatus(`Attempt ${currentRow + 1} of ${MAX_ATTEMPTS} — Type a letter`);
+        hideStatus();
       }
     }, WORD_LENGTH * 150 + 100);
     document.getElementById('enterBtn').disabled = true;
@@ -400,8 +405,16 @@
     });
   }
 
-  function updateStatus(text, className = '') {
-    const status = document.getElementById('status'); status.textContent = text; status.className = 'status ' + className;
+  function showStatus(text, className) {
+    const status = document.getElementById('status');
+    status.textContent = text;
+    status.className = 'status visible ' + (className || '');
+  }
+
+  function hideStatus() {
+    const status = document.getElementById('status');
+    status.textContent = '';
+    status.className = 'status';
   }
 
   function showToast(msg) {
