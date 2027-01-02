@@ -27,7 +27,7 @@ let timerInterval = null;
 let seconds = 0;
 let gameStarted = false;
 let audioCtx = null;
-let processing = false; // ← NEW: blocks clicks during the 2-second mismatch delay
+let processing = false;
 
 // ===== AUDIO =====
 function getAudio() {
@@ -191,30 +191,22 @@ function handleCardClick(index) {
   const card = cards[index];
   const cardEl = document.querySelectorAll('.card')[index];
 
-  // Block clicks while processing a mismatch delay
   if (processing) return;
-
-  // Ignore if matched/locked
   if (card.locked) return;
 
-  // Start timer on first flip
   if (!gameStarted) {
     gameStarted = true;
     startTimer();
   }
 
   if (card.flipped) {
-    // UNFLIP (manual)
     card.flipped = false;
     cardEl.classList.remove('flipped');
     playUnflipSound();
   } else {
-    // FLIP
     card.flipped = true;
     cardEl.classList.add('flipped');
     playFlipSound();
-
-    // Check for match
     checkForMatch();
   }
 }
@@ -229,7 +221,6 @@ function checkForMatch() {
     const [i1, i2] = flippedIndices;
 
     if (cards[i1].matchId === cards[i2].matchId) {
-      // ✅ MATCH FOUND — lock them immediately
       setTimeout(() => {
         cards[i1].locked = true;
         cards[i2].locked = true;
@@ -252,7 +243,6 @@ function checkForMatch() {
         }
       }, 300);
     } else {
-      // ❌ MISMATCH — wait 2 seconds, then auto-unflip both
       processing = true;
       playMismatchSound();
 
@@ -356,6 +346,57 @@ function confettiBurst() {
   }
 }
 
+// ===== BACKGROUND ANIMATIONS =====
+function spawnBackgroundElements() {
+  // Remove existing background elements
+  document.querySelectorAll('.bg-element').forEach(el => el.remove());
+
+  // Spawn twinkling stars
+  for (let i = 0; i < 40; i++) {
+    const star = document.createElement('div');
+    star.className = 'bg-element bg-star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.animationDelay = Math.random() * 3 + 's';
+    star.style.animationDuration = (2 + Math.random() * 2) + 's';
+    document.body.appendChild(star);
+  }
+
+  // Spawn floating animals
+  ANIMALS.forEach((animal, idx) => {
+    const el = document.createElement('div');
+    el.className = 'bg-element bg-animal';
+    el.textContent = animal.emoji;
+    el.style.top = (10 + Math.random() * 80) + '%';
+    el.style.animationDuration = (20 + Math.random() * 15) + 's';
+    el.style.animationDelay = -(Math.random() * 20) + 's';
+    
+    if (Math.random() > 0.5) {
+      el.style.animationName = 'floatAcrossReverse';
+    }
+    
+    document.body.appendChild(el);
+  });
+
+  // Spawn floating words
+  ANIMALS.forEach((animal, idx) => {
+    if (idx % 2 === 0) { // Only half the words to avoid clutter
+      const el = document.createElement('div');
+      el.className = 'bg-element bg-word';
+      el.textContent = animal.name;
+      el.style.top = (15 + Math.random() * 70) + '%';
+      el.style.animationDuration = (25 + Math.random() * 15) + 's';
+      el.style.animationDelay = -(Math.random() * 25) + 's';
+      
+      if (Math.random() > 0.5) {
+        el.style.animationName = 'floatAcrossReverse';
+      }
+      
+      document.body.appendChild(el);
+    }
+  });
+}
+
 // ===== SHARE =====
 function setupShareButtons() {
   const url = window.location.href.split('?')[0].split('#')[0];
@@ -383,6 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderGrid();
   updateMatchCounter();
   setupShareButtons();
+  spawnBackgroundElements();
 
   document.getElementById('resetBtn').addEventListener('click', resetGame);
   document.getElementById('playAgainBtn').addEventListener('click', resetGame);
