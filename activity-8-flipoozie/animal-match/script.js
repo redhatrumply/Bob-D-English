@@ -3,7 +3,6 @@
 // Match each animal to its name with sound effects!
 // ============================================================
 
-// ===== ANIMAL DATA (improved emojis) =====
 const ANIMALS = [
   { emoji: '🐱', name: 'cat',      sound: 'meow' },
   { emoji: '🐶', name: 'dog',      sound: 'woof' },
@@ -19,7 +18,6 @@ const ANIMALS = [
   { emoji: '🐷', name: 'pig',      sound: 'oink' }
 ];
 
-// ===== GAME STATE =====
 let cards = [];
 let matchedPairs = 0;
 const TOTAL_PAIRS = 12;
@@ -29,7 +27,6 @@ let gameStarted = false;
 let audioCtx = null;
 let processing = false;
 
-// ===== HIGH SCORES =====
 const HOF_KEY = 'flipoozie_hall_of_fame_v1';
 const LAST_NAME_KEY = 'flipoozie_last_name_v1';
 
@@ -108,17 +105,13 @@ function playUnflipSound() {
   } catch (e) {}
 }
 
-// ===== ANIMAL SOUNDS (synthesized) =====
 function playAnimalSound(animalName) {
   try {
     const ctx = getAudio();
     const t = ctx.currentTime;
-
     switch (animalName) {
       case 'cat': {
-        // Meow: rising then falling tone
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
+        const o = ctx.createOscillator(); const g = ctx.createGain();
         o.type = 'sine';
         o.frequency.setValueAtTime(500, t);
         o.frequency.linearRampToValueAtTime(800, t + 0.15);
@@ -132,10 +125,8 @@ function playAnimalSound(animalName) {
         break;
       }
       case 'dog': {
-        // Woof: two short barks
         for (let i = 0; i < 2; i++) {
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
+          const o = ctx.createOscillator(); const g = ctx.createGain();
           o.type = 'sawtooth';
           const start = t + i * 0.18;
           o.frequency.setValueAtTime(250, start);
@@ -149,10 +140,8 @@ function playAnimalSound(animalName) {
         break;
       }
       case 'fish': {
-        // Bubble: quick ascending pops
         for (let i = 0; i < 3; i++) {
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
+          const o = ctx.createOscillator(); const g = ctx.createGain();
           o.type = 'sine';
           const start = t + i * 0.08;
           o.frequency.setValueAtTime(400 + i * 200, start);
@@ -165,10 +154,8 @@ function playAnimalSound(animalName) {
         break;
       }
       case 'bird': {
-        // Chirp: high trill
         for (let i = 0; i < 4; i++) {
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
+          const o = ctx.createOscillator(); const g = ctx.createGain();
           o.type = 'sine';
           const start = t + i * 0.07;
           o.frequency.setValueAtTime(1200 + (i % 2) * 400, start);
@@ -180,131 +167,79 @@ function playAnimalSound(animalName) {
         break;
       }
       case 'lion': {
-        // Roar: deep rumble with harmonics
-        const o = ctx.createOscillator();
-        const o2 = ctx.createOscillator();
-        const g = ctx.createGain();
-        o.type = 'sawtooth';
-        o2.type = 'sine';
-        o.frequency.setValueAtTime(80, t);
-        o.frequency.linearRampToValueAtTime(120, t + 0.3);
-        o.frequency.linearRampToValueAtTime(60, t + 0.7);
-        o2.frequency.setValueAtTime(160, t);
-        o2.frequency.linearRampToValueAtTime(240, t + 0.3);
-        o2.frequency.linearRampToValueAtTime(120, t + 0.7);
-        g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(0.2, t + 0.1);
-        g.gain.linearRampToValueAtTime(0.15, t + 0.4);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
+        const o = ctx.createOscillator(); const o2 = ctx.createOscillator(); const g = ctx.createGain();
+        o.type = 'sawtooth'; o2.type = 'sine';
+        o.frequency.setValueAtTime(80, t); o.frequency.linearRampToValueAtTime(120, t + 0.3); o.frequency.linearRampToValueAtTime(60, t + 0.7);
+        o2.frequency.setValueAtTime(160, t); o2.frequency.linearRampToValueAtTime(240, t + 0.3); o2.frequency.linearRampToValueAtTime(120, t + 0.7);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.2, t + 0.1); g.gain.linearRampToValueAtTime(0.15, t + 0.4); g.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
         o.connect(g); o2.connect(g); g.connect(ctx.destination);
-        o.start(t); o.stop(t + 0.75);
-        o2.start(t); o2.stop(t + 0.75);
+        o.start(t); o.stop(t + 0.75); o2.start(t); o2.stop(t + 0.75);
         break;
       }
       case 'tiger': {
-        // Growl: low rumbling
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
+        const o = ctx.createOscillator(); const g = ctx.createGain();
         o.type = 'sawtooth';
-        o.frequency.setValueAtTime(100, t);
-        o.frequency.linearRampToValueAtTime(80, t + 0.5);
-        g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(0.18, t + 0.08);
-        g.gain.linearRampToValueAtTime(0.12, t + 0.3);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+        o.frequency.setValueAtTime(100, t); o.frequency.linearRampToValueAtTime(80, t + 0.5);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.18, t + 0.08); g.gain.linearRampToValueAtTime(0.12, t + 0.3); g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
         o.connect(g); g.connect(ctx.destination);
         o.start(t); o.stop(t + 0.55);
         break;
       }
       case 'elephant': {
-        // Trumpet: rising bright tone
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
+        const o = ctx.createOscillator(); const g = ctx.createGain();
         o.type = 'square';
-        o.frequency.setValueAtTime(200, t);
-        o.frequency.linearRampToValueAtTime(600, t + 0.2);
-        o.frequency.linearRampToValueAtTime(500, t + 0.5);
-        g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(0.12, t + 0.05);
-        g.gain.linearRampToValueAtTime(0.1, t + 0.3);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+        o.frequency.setValueAtTime(200, t); o.frequency.linearRampToValueAtTime(600, t + 0.2); o.frequency.linearRampToValueAtTime(500, t + 0.5);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.05); g.gain.linearRampToValueAtTime(0.1, t + 0.3); g.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
         o.connect(g); g.connect(ctx.destination);
         o.start(t); o.stop(t + 0.55);
         break;
       }
       case 'monkey': {
-        // Chatter: rapid high notes
         for (let i = 0; i < 5; i++) {
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
+          const o = ctx.createOscillator(); const g = ctx.createGain();
           o.type = 'triangle';
           const start = t + i * 0.06;
           o.frequency.setValueAtTime(800 + Math.random() * 400, start);
-          g.gain.setValueAtTime(0.12, start);
-          g.gain.exponentialRampToValueAtTime(0.001, start + 0.05);
+          g.gain.setValueAtTime(0.12, start); g.gain.exponentialRampToValueAtTime(0.001, start + 0.05);
           o.connect(g); g.connect(ctx.destination);
           o.start(start); o.stop(start + 0.05);
         }
         break;
       }
       case 'rabbit': {
-        // Thump: short low thud
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
+        const o = ctx.createOscillator(); const g = ctx.createGain();
         o.type = 'sine';
-        o.frequency.setValueAtTime(150, t);
-        o.frequency.exponentialRampToValueAtTime(60, t + 0.15);
-        g.gain.setValueAtTime(0.25, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+        o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(60, t + 0.15);
+        g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
         o.connect(g); g.connect(ctx.destination);
         o.start(t); o.stop(t + 0.2);
         break;
       }
       case 'horse': {
-        // Neigh: rising whinny
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
+        const o = ctx.createOscillator(); const g = ctx.createGain();
         o.type = 'sawtooth';
-        o.frequency.setValueAtTime(300, t);
-        o.frequency.linearRampToValueAtTime(700, t + 0.2);
-        o.frequency.linearRampToValueAtTime(500, t + 0.5);
-        o.frequency.linearRampToValueAtTime(300, t + 0.7);
-        g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(0.12, t + 0.05);
-        g.gain.linearRampToValueAtTime(0.1, t + 0.4);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
+        o.frequency.setValueAtTime(300, t); o.frequency.linearRampToValueAtTime(700, t + 0.2); o.frequency.linearRampToValueAtTime(500, t + 0.5); o.frequency.linearRampToValueAtTime(300, t + 0.7);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.12, t + 0.05); g.gain.linearRampToValueAtTime(0.1, t + 0.4); g.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
         o.connect(g); g.connect(ctx.destination);
         o.start(t); o.stop(t + 0.75);
         break;
       }
       case 'cow': {
-        // Moo: long low sustained tone
-        const o = ctx.createOscillator();
-        const g = ctx.createGain();
+        const o = ctx.createOscillator(); const g = ctx.createGain();
         o.type = 'sine';
-        o.frequency.setValueAtTime(180, t);
-        o.frequency.linearRampToValueAtTime(200, t + 0.3);
-        o.frequency.linearRampToValueAtTime(160, t + 0.7);
-        g.gain.setValueAtTime(0, t);
-        g.gain.linearRampToValueAtTime(0.18, t + 0.1);
-        g.gain.linearRampToValueAtTime(0.15, t + 0.5);
-        g.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
+        o.frequency.setValueAtTime(180, t); o.frequency.linearRampToValueAtTime(200, t + 0.3); o.frequency.linearRampToValueAtTime(160, t + 0.7);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.18, t + 0.1); g.gain.linearRampToValueAtTime(0.15, t + 0.5); g.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
         o.connect(g); g.connect(ctx.destination);
         o.start(t); o.stop(t + 0.75);
         break;
       }
       case 'pig': {
-        // Oink: two short grunts
         for (let i = 0; i < 2; i++) {
-          const o = ctx.createOscillator();
-          const g = ctx.createGain();
+          const o = ctx.createOscillator(); const g = ctx.createGain();
           o.type = 'sawtooth';
           const start = t + i * 0.2;
-          o.frequency.setValueAtTime(280, start);
-          o.frequency.linearRampToValueAtTime(200, start + 0.12);
-          g.gain.setValueAtTime(0, start);
-          g.gain.linearRampToValueAtTime(0.15, start + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.001, start + 0.15);
+          o.frequency.setValueAtTime(280, start); o.frequency.linearRampToValueAtTime(200, start + 0.12);
+          g.gain.setValueAtTime(0, start); g.gain.linearRampToValueAtTime(0.15, start + 0.02); g.gain.exponentialRampToValueAtTime(0.001, start + 0.15);
           o.connect(g); g.connect(ctx.destination);
           o.start(start); o.stop(start + 0.15);
         }
@@ -317,18 +252,14 @@ function playAnimalSound(animalName) {
 function playMatchSound() {
   try {
     const ctx = getAudio();
-    const notes = [523, 659, 784, 1047];
-    notes.forEach((freq, i) => {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = 'triangle';
-      o.frequency.value = freq;
+    [523, 659, 784, 1047].forEach((freq, i) => {
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = freq;
       g.gain.setValueAtTime(0, ctx.currentTime + i * 0.08);
       g.gain.linearRampToValueAtTime(0.18, ctx.currentTime + i * 0.08 + 0.02);
       g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.3);
       o.connect(g); g.connect(ctx.destination);
-      o.start(ctx.currentTime + i * 0.08);
-      o.stop(ctx.currentTime + i * 0.08 + 0.3);
+      o.start(ctx.currentTime + i * 0.08); o.stop(ctx.currentTime + i * 0.08 + 0.3);
     });
   } catch (e) {}
 }
@@ -336,8 +267,7 @@ function playMatchSound() {
 function playMismatchSound() {
   try {
     const ctx = getAudio();
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
+    const o = ctx.createOscillator(); const g = ctx.createGain();
     o.type = 'sawtooth';
     o.frequency.setValueAtTime(300, ctx.currentTime);
     o.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.2);
@@ -351,18 +281,14 @@ function playMismatchSound() {
 function playWinSound() {
   try {
     const ctx = getAudio();
-    const notes = [523, 659, 784, 1047, 1319, 1568];
-    notes.forEach((freq, i) => {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = 'triangle';
-      o.frequency.value = freq;
+    [523, 659, 784, 1047, 1319, 1568].forEach((freq, i) => {
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = freq;
       g.gain.setValueAtTime(0, ctx.currentTime + i * 0.1);
       g.gain.linearRampToValueAtTime(0.2, ctx.currentTime + i * 0.1 + 0.03);
       g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.1 + 0.5);
       o.connect(g); g.connect(ctx.destination);
-      o.start(ctx.currentTime + i * 0.1);
-      o.stop(ctx.currentTime + i * 0.1 + 0.5);
+      o.start(ctx.currentTime + i * 0.1); o.stop(ctx.currentTime + i * 0.1 + 0.5);
     });
   } catch (e) {}
 }
@@ -370,23 +296,18 @@ function playWinSound() {
 function playSaveSound() {
   try {
     const ctx = getAudio();
-    const notes = [784, 1047, 1319];
-    notes.forEach((freq, i) => {
-      const o = ctx.createOscillator();
-      const g = ctx.createGain();
-      o.type = 'triangle';
-      o.frequency.value = freq;
+    [784, 1047, 1319].forEach((freq, i) => {
+      const o = ctx.createOscillator(); const g = ctx.createGain();
+      o.type = 'triangle'; o.frequency.value = freq;
       g.gain.setValueAtTime(0, ctx.currentTime + i * 0.08);
       g.gain.linearRampToValueAtTime(0.15, ctx.currentTime + i * 0.08 + 0.02);
       g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.4);
       o.connect(g); g.connect(ctx.destination);
-      o.start(ctx.currentTime + i * 0.08);
-      o.stop(ctx.currentTime + i * 0.08 + 0.4);
+      o.start(ctx.currentTime + i * 0.08); o.stop(ctx.currentTime + i * 0.08 + 0.4);
     });
   } catch (e) {}
 }
 
-// ===== SHUFFLE =====
 function shuffle(array) {
   const arr = [...array];
   for (let i = arr.length - 1; i > 0; i--) {
@@ -396,77 +317,47 @@ function shuffle(array) {
   return arr;
 }
 
-// ===== BUILD CARDS =====
 function buildCards() {
   cards = [];
   ANIMALS.forEach(animal => {
-    cards.push({
-      matchId: animal.name,
-      animalName: animal.name,
-      type: 'image',
-      content: animal.emoji,
-      flipped: false,
-      locked: false
-    });
-    cards.push({
-      matchId: animal.name,
-      animalName: animal.name,
-      type: 'text',
-      content: animal.name,
-      flipped: false,
-      locked: false
-    });
+    cards.push({ matchId: animal.name, animalName: animal.name, type: 'image', content: animal.emoji, flipped: false, locked: false });
+    cards.push({ matchId: animal.name, animalName: animal.name, type: 'text', content: animal.name, flipped: false, locked: false });
   });
   cards = shuffle(cards);
 }
 
-// ===== RENDER GRID =====
 function renderGrid() {
   const grid = document.getElementById('cardGrid');
   grid.innerHTML = '';
-
   cards.forEach((card, index) => {
     const cardEl = document.createElement('div');
     cardEl.className = 'card';
     cardEl.dataset.index = index;
-
     const inner = document.createElement('div');
     inner.className = 'card-inner';
-
     const front = document.createElement('div');
     front.className = 'card-front';
     front.textContent = index + 1;
-
     const back = document.createElement('div');
     back.className = 'card-back';
     const content = document.createElement('div');
     content.className = 'card-content ' + (card.type === 'image' ? 'animal-emoji' : 'animal-word');
     content.textContent = card.content;
     back.appendChild(content);
-
     inner.appendChild(front);
     inner.appendChild(back);
     cardEl.appendChild(inner);
-
     cardEl.addEventListener('click', () => handleCardClick(index));
-
     grid.appendChild(cardEl);
   });
 }
 
-// ===== CLICK HANDLER =====
 function handleCardClick(index) {
   const card = cards[index];
   const cardEl = document.querySelectorAll('.card')[index];
-
   if (processing) return;
   if (card.locked) return;
-
-  if (!gameStarted) {
-    gameStarted = true;
-    startTimer();
-  }
-
+  if (!gameStarted) { gameStarted = true; startTimer(); }
   if (card.flipped) {
     card.flipped = false;
     cardEl.classList.remove('flipped');
@@ -475,21 +366,15 @@ function handleCardClick(index) {
     card.flipped = true;
     cardEl.classList.add('flipped');
     playFlipSound();
-    // Play the animal sound for this card
     playAnimalSound(card.animalName);
     checkForMatch();
   }
 }
 
-// ===== MATCH CHECK =====
 function checkForMatch() {
-  const flippedIndices = cards
-    .map((c, i) => (c.flipped && !c.locked) ? i : -1)
-    .filter(i => i !== -1);
-
+  const flippedIndices = cards.map((c, i) => (c.flipped && !c.locked) ? i : -1).filter(i => i !== -1);
   if (flippedIndices.length === 2) {
     const [i1, i2] = flippedIndices;
-
     if (cards[i1].matchId === cards[i2].matchId) {
       setTimeout(() => {
         cards[i1].locked = true;
@@ -497,25 +382,17 @@ function checkForMatch() {
         matchedPairs++;
         updateMatchCounter();
         playMatchSound();
-
         const cardEls = document.querySelectorAll('.card');
         cardEls[i1].classList.add('matched');
         cardEls[i2].classList.add('matched');
-
         confettiBurst();
-
         if (matchedPairs === TOTAL_PAIRS) {
-          setTimeout(() => {
-            stopTimer();
-            playWinSound();
-            showCompletion();
-          }, 600);
+          setTimeout(() => { stopTimer(); playWinSound(); showCompletion(); }, 600);
         }
       }, 300);
     } else {
       processing = true;
       playMismatchSound();
-
       setTimeout(() => {
         cards[i1].flipped = false;
         cards[i2].flipped = false;
@@ -529,7 +406,6 @@ function checkForMatch() {
   }
 }
 
-// ===== TIMER =====
 function startTimer() {
   if (timerInterval) return;
   timerInterval = setInterval(() => { seconds++; updateTimerDisplay(); }, 1000);
@@ -537,12 +413,8 @@ function startTimer() {
 function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
 function resetTimer() { stopTimer(); seconds = 0; updateTimerDisplay(); }
 function updateTimerDisplay() { document.getElementById('timer').textContent = formatTime(seconds); }
+function updateMatchCounter() { document.getElementById('matchCount').textContent = `${matchedPairs} / ${TOTAL_PAIRS}`; }
 
-function updateMatchCounter() {
-  document.getElementById('matchCount').textContent = `${matchedPairs} / ${TOTAL_PAIRS}`;
-}
-
-// ===== RESET =====
 function resetGame() {
   matchedPairs = 0;
   gameStarted = false;
@@ -566,7 +438,6 @@ function resetNameInput() {
   saveBtn.textContent = '💾 SAVE SCORE';
 }
 
-// ===== COMPLETION =====
 function showCompletion() {
   document.getElementById('finalTime').textContent = formatTime(seconds);
   document.getElementById('completionOverlay').classList.add('show');
@@ -581,33 +452,25 @@ function handleSaveScore() {
   const saveBtn = document.getElementById('saveScoreBtn');
   const nameSection = document.getElementById('nameInputSection');
   const name = nameInput.value.trim();
-
   if (!name) {
     nameInput.style.borderColor = 'var(--neon-red)';
     nameInput.style.boxShadow = '0 0 12px rgba(255, 51, 85, 0.6)';
     nameInput.focus();
     playMismatchSound();
-    setTimeout(() => {
-      nameInput.style.borderColor = 'var(--neon-cyan)';
-      nameInput.style.boxShadow = '0 0 6px rgba(0, 212, 255, 0.3)';
-    }, 800);
+    setTimeout(() => { nameInput.style.borderColor = 'var(--neon-cyan)'; nameInput.style.boxShadow = '0 0 6px rgba(0, 212, 255, 0.3)'; }, 800);
     return;
   }
-
   saveLastName(name);
   addToHallOfFame(name, seconds);
   playSaveSound();
-
   saveBtn.textContent = '✅ SAVED!';
   saveBtn.disabled = true;
   nameInput.disabled = true;
   nameSection.classList.add('saved');
-
   renderHallOfFame(name, seconds);
   confettiBurst();
 }
 
-// ===== CONFETTI =====
 function confettiBurst() {
   const colors = ['#00d4ff', '#00ff88', '#ff00ff', '#ffff00', '#ff3355', '#ff8800'];
   for (let i = 0; i < 20; i++) {
@@ -625,7 +488,6 @@ function confettiBurst() {
   }
 }
 
-// ===== BACKGROUND ANIMATIONS =====
 function spawnBackgroundElements() {
   document.querySelectorAll('.bg-element').forEach(el => el.remove());
   for (let i = 0; i < 40; i++) {
@@ -661,7 +523,6 @@ function spawnBackgroundElements() {
   });
 }
 
-// ===== SHARE =====
 function setupShareButtons() {
   const url = window.location.href.split('?')[0].split('#')[0];
   const text = "Can you match all the animals in Flipoozie? 🎴";
@@ -682,20 +543,17 @@ function copyLink() {
   });
 }
 
-// ===== INIT =====
 document.addEventListener('DOMContentLoaded', () => {
   buildCards();
   renderGrid();
   updateMatchCounter();
   setupShareButtons();
   spawnBackgroundElements();
-
   document.getElementById('resetBtn').addEventListener('click', resetGame);
   document.getElementById('playAgainBtn').addEventListener('click', resetGame);
   document.getElementById('saveScoreBtn').addEventListener('click', handleSaveScore);
   document.getElementById('playerNameInput').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') { e.preventDefault(); handleSaveScore(); }
   });
-
   document.addEventListener('pointerdown', () => { getAudio(); }, { once: true });
 });
