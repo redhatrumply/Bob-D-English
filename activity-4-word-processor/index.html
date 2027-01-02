@@ -8,7 +8,7 @@
   :root { --forest-dark: #1a3409; --forest-mid: #2d5a14; --wood-mid: #8b5a2b; --wood-light: #c17817; --cream: #faf8f3; --parchment: #f4e8d0; --ink-dark: #2c1810; --editor-bg: #e8e8e8; --toolbar-bg: #d4d4d4; --toolbar-border: #a0a0a0; --button-bg: #e0e0e0; --button-hover: #c8c8c8; --button-active: #b0b0b0; --blue: #1e40af; --blue-light: #3b82f6; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100vh; overflow: hidden; font-family: 'Arial', sans-serif; background: var(--editor-bg); color: var(--ink-dark); }
-  body { display: flex; flex-direction: column; }
+  body { zoom: 1.75; display: flex; flex-direction: column; }
   .header { display: flex; align-items: center; justify-content: space-between; background: var(--parchment); border-bottom: 2px solid var(--wood-mid); padding: 2px 8px; flex-shrink: 0; }
   .header-left { display: flex; flex-direction: column; align-items: center; gap: 0; }
   .header-union-jack { width: 30px; height: 15px; border: 1px solid var(--wood-mid); border-radius: 2px; }
@@ -66,13 +66,38 @@
   .toast { position: fixed; top: 60px; left: 50%; transform: translateX(-50%) translateY(-100px); background: var(--forest-dark); color: white; padding: 8px 20px; border-radius: 4px; font-size: 0.9em; font-weight: bold; opacity: 0; transition: opacity 0.2s; z-index: 3000; pointer-events: none; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   @media print { body * { visibility: hidden; } .editor, .editor * { visibility: visible; } .editor { position: absolute; left: 0; top: 0; width: 100%; box-shadow: none; padding: 20px; min-height: auto; } }
+
+  /* ===== RESPONSIVE: TABLET ===== */
+  @media (max-width: 900px) {
+    body { zoom: 1.0 !important; }
+    .toolbar { gap: 3px; padding: 3px 5px; }
+    .tool-btn { width: 26px; height: 26px; font-size: 0.8em; }
+    .color-swatch { width: 18px; height: 18px; }
+  }
+  /* ===== RESPONSIVE: PHONE ===== */
+  @media (max-width: 600px) {
+    body { zoom: 0.85 !important; }
+    .toolbar { gap: 2px; padding: 2px 4px; }
+    .tool-btn { width: 24px; height: 24px; font-size: 0.75em; }
+    .tool-select { height: 24px; font-size: 0.7em; padding: 2px 4px; }
+    .color-swatch { width: 16px; height: 16px; }
+    .tool-group { padding: 0 2px; gap: 1px; }
+    .editor { padding: 30px 40px; }
+    .menu-bar { font-size: 0.7em; }
+  }
+  /* ===== RESPONSIVE: VERY SMALL PHONE ===== */
+  @media (max-width: 400px) {
+    body { zoom: 0.75 !important; }
+    .tool-btn { width: 22px; height: 22px; }
+    .editor { padding: 20px 30px; }
+  }
 </style>
 </head>
 <body>
 
 <div class="header">
   <div class="header-left">
-    <svg class="header-union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg">
+    <svg class="header-union-jack" viewBox="0 0 60 30" xmlns="http://www.w3.org/2000/svg" title="The United Kingdom">
       <clipPath id="s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
       <clipPath id="t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
       <g clip-path="url(#s)">
@@ -188,7 +213,6 @@
     <div class="color-swatch" style="background:#eab308" onclick="applyTextColor('#eab308')" title="Yellow"></div>
   </div>
 
-  <!-- NEW DEFAULT BUTTON -->
   <div class="tool-group">
     <button class="tool-btn" onclick="clearColors()" title="Reset text and highlight to default" style="width: auto; padding: 0 6px; font-size: 0.65em; font-weight: 900;">Default</button>
   </div>
@@ -343,7 +367,6 @@
     scheduleStatsUpdate();
   }
 
-  // ===== NEW: CLEAR COLORS FUNCTION =====
   function clearColors() {
     editor.focus();
     restoreSelection();
