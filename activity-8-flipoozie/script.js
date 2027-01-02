@@ -29,6 +29,94 @@ let gameStarted = false;
 let audioCtx = null;
 let processing = false;
 
+// ===== HIGH SCORES =====
+const HOF_KEY = 'flipoozie_hall_of_fame_v1';
+const LAST_NAME_KEY = 'flipoozie_last_name_v1';
+
+function loadHallOfFame() {
+  try {
+    const data = JSON.parse(localStorage.getItem(HOF_KEY));
+    return Array.isArray(data) ? data : [];
+  } catch { return []; }
+}
+
+function saveHallOfFame(hof) {
+  try { localStorage.setItem(HOF_KEY, JSON.stringify(hof)); } catch {}
+}
+
+function loadLastName() {
+  try { return localStorage.getItem(LAST_NAME_KEY) || ''; } catch { return ''; }
+}
+
+function saveLastName(name) {
+  try { localStorage.setItem(LAST_NAME_KEY, name); } catch {}
+}
+
+function addToHallOfFame(name, timeInSeconds) {
+  const hof = loadHallOfFame();
+  hof.push({
+    name: name || 'Anonymous',
+    time: timeInSeconds,
+    date: new Date().toLocaleDateString()
+  });
+  // Sort by time ascending (fastest first)
+  hof.sort((a, b) => a.time - b.time);
+  const top10 = hof.slice(0, 10);
+  saveHallOfFame(top10);
+  return top10;
+}
+
+function renderHallOfFame(currentPlayerName, currentTime) {
+  const hof = loadHallOfFame();
+  const list = document.getElementById('hofList');
+  list.innerHTML = '';
+
+  if (hof.length === 0) {
+    list.innerHTML = '<li class="hof-empty">No scores yet — be the first!</li>';
+    return;
+  }
+
+  const medals = ['🥇', '🥈', '🥉'];
+  let meMarked = false;
+
+  hof.forEach((entry, i) => {
+    const li = document.createElement('li');
+    // Highlight current player's entry
+    if (!meMarked && entry.name === currentPlayerName && entry.time === currentTime) {
+      li.classList.add('me');
+      meMarked = true;
+    }
+
+    const rank = document.createElement('span');
+    rank.className = 'hof-rank';
+    rank.textContent = medals[i] || (i + 1) + '.';
+
+    const name = document.createElement('span');
+    name.className = 'hof-name';
+    name.textContent = entry.name;
+
+    const time = document.createElement('span');
+    time.className = 'hof-time';
+    time.textContent = formatTime(entry.time);
+
+    const date = document.createElement('span');
+    date.className = 'hof-date';
+    date.textContent = entry.date || '';
+
+    li.appendChild(rank);
+    li.appendChild(name);
+    li.appendChild(time);
+    li.appendChild(date);
+    list.appendChild(li);
+  });
+}
+
+function formatTime(totalSeconds) {
+  const mins = Math.floor(totalSeconds / 60).toString().padStart(2, '0');
+  const secs = (totalSeconds % 60).toString().padStart(2, '0');
+  return `${mins}:${secs}`;
+}
+
 // ===== AUDIO =====
 function getAudio() {
   if (!audioCtx) {
@@ -116,6 +204,25 @@ function playWinSound() {
       o.connect(g); g.connect(ctx.destination);
       o.start(ctx.currentTime + i * 0.1);
       o.stop(ctx.currentTime + i * 0.1 + 0.5);
+    });
+  } catch (e) {}
+}
+
+function playSaveSound() {
+  try {
+    const ctx = getAudio();
+    const notes = [784, 1047, 1319]; // G C E (happy chord)
+    notes.forEach((freq, i) => {
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.value = freq;
+      g.gain.setValueAtTime(0, ctx.currentTime + i * 0.08);
+      g.gain.linearRampToValueAtTime(0.15, ctx.currentTime + i * 0.08 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.08 + 0.4);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(ctx.currentTime + i * 0.08);
+      o.stop(ctx.currentTime + i * 0.08 + 0.4);
     });
   } catch (e) {}
 }
@@ -282,15 +389,7 @@ function resetTimer() {
 }
 
 function updateTimerDisplay() {
-  const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
-  const secs = (seconds % 60).toString().padStart(2, '0');
-  document.getElementById('timer').textContent = `${mins}:${secs}`;
-}
-
-function getTimeString() {
-  const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
-  const secs = (seconds % 60).toString().padStart(2, '0');
-  return `${mins}:${secs}`;
+  document.getElementById('timer').textContent = formatTime(seconds);
 }
 
 // ===== MATCH COUNTER =====
@@ -308,15 +407,81 @@ function resetGame() {
   buildCards();
   renderGrid();
   document.getElementById('completionOverlay').classList.remove('show');
+  resetNameInput();
+}
+
+function resetNameInput() {
+  const nameSection = document.getElementById('nameInputSection');
+  const nameInput = document.getElementById('playerNameInput');
+  const saveBtn = document.getElementById('saveScoreBtn');
+  
+  nameSection.classList.remove('saved');
+  nameInput.value = loadLastName();
+  nameInput.disabled = false;
+  saveBtn.disabled = false;
+  saveBtn.textContent = '💾 SAVE SCORE';
 }
 
 // ===== COMPLETION =====
 function showCompletion() {
-  document.getElementById('finalTime').textContent = getTimeString();
+  document.getElementById('finalTime').textContent = formatTime(seconds);
   document.getElementById('completionOverlay').classList.add('show');
+  
+  // Reset name input and pre-fill with last used name
+  resetNameInput();
+  
+  // Show existing hall of fame
+  renderHallOfFame(null, null);
+  
+  // Focus the name input
+  setTimeout(() => {
+    document.getElementById('playerNameInput').focus();
+  }, 700);
+  
   for (let i = 0; i < 5; i++) {
     setTimeout(confettiBurst, i * 200);
   }
+}
+
+// ===== SAVE SCORE HANDLER =====
+function handleSaveScore() {
+  const nameInput = document.getElementById('playerNameInput');
+  const saveBtn = document.getElementById('saveScoreBtn');
+  const nameSection = document.getElementById('nameInputSection');
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    nameInput.style.borderColor = 'var(--neon-red)';
+    nameInput.style.boxShadow = '0 0 12px rgba(255, 51, 85, 0.6)';
+    nameInput.focus();
+    playMismatchSound();
+    setTimeout(() => {
+      nameInput.style.borderColor = 'var(--neon-cyan)';
+      nameInput.style.boxShadow = '0 0 6px rgba(0, 212, 255, 0.3)';
+    }, 800);
+    return;
+  }
+
+  // Save the name for next time
+  saveLastName(name);
+  
+  // Add to hall of fame
+  addToHallOfFame(name, seconds);
+  
+  // Play save sound
+  playSaveSound();
+  
+  // Update UI
+  saveBtn.textContent = '✅ SAVED!';
+  saveBtn.disabled = true;
+  nameInput.disabled = true;
+  nameSection.classList.add('saved');
+  
+  // Re-render hall of fame with current player highlighted
+  renderHallOfFame(name, seconds);
+  
+  // Confetti celebration
+  confettiBurst();
 }
 
 // ===== CONFETTI =====
@@ -348,10 +513,9 @@ function confettiBurst() {
 
 // ===== BACKGROUND ANIMATIONS =====
 function spawnBackgroundElements() {
-  // Remove existing background elements
   document.querySelectorAll('.bg-element').forEach(el => el.remove());
 
-  // Spawn twinkling stars
+  // Twinkling stars
   for (let i = 0; i < 40; i++) {
     const star = document.createElement('div');
     star.className = 'bg-element bg-star';
@@ -362,36 +526,32 @@ function spawnBackgroundElements() {
     document.body.appendChild(star);
   }
 
-  // Spawn floating animals
-  ANIMALS.forEach((animal, idx) => {
+  // Floating animals
+  ANIMALS.forEach((animal) => {
     const el = document.createElement('div');
     el.className = 'bg-element bg-animal';
     el.textContent = animal.emoji;
     el.style.top = (10 + Math.random() * 80) + '%';
     el.style.animationDuration = (20 + Math.random() * 15) + 's';
     el.style.animationDelay = -(Math.random() * 20) + 's';
-    
     if (Math.random() > 0.5) {
       el.style.animationName = 'floatAcrossReverse';
     }
-    
     document.body.appendChild(el);
   });
 
-  // Spawn floating words
+  // Floating words
   ANIMALS.forEach((animal, idx) => {
-    if (idx % 2 === 0) { // Only half the words to avoid clutter
+    if (idx % 2 === 0) {
       const el = document.createElement('div');
       el.className = 'bg-element bg-word';
       el.textContent = animal.name;
       el.style.top = (15 + Math.random() * 70) + '%';
       el.style.animationDuration = (25 + Math.random() * 15) + 's';
       el.style.animationDelay = -(Math.random() * 25) + 's';
-      
       if (Math.random() > 0.5) {
         el.style.animationName = 'floatAcrossReverse';
       }
-      
       document.body.appendChild(el);
     }
   });
@@ -428,6 +588,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.getElementById('resetBtn').addEventListener('click', resetGame);
   document.getElementById('playAgainBtn').addEventListener('click', resetGame);
+  document.getElementById('saveScoreBtn').addEventListener('click', handleSaveScore);
+  
+  // Allow Enter key to submit name
+  document.getElementById('playerNameInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleSaveScore();
+    }
+  });
 
   document.addEventListener('pointerdown', () => { getAudio(); }, { once: true });
 });
