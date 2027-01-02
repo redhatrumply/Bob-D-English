@@ -405,9 +405,23 @@
     opacity: 0.7; font-style: italic;
   }
 
-  @media (max-width: 700px) {
+  /* ===== RESPONSIVE: TABLET ===== */
+  @media (max-width: 900px) {
+    body { zoom: 1.0 !important; }
+    .vocab-grid { grid-template-columns: 1fr 1fr; }
+  }
+  /* ===== RESPONSIVE: PHONE ===== */
+  @media (max-width: 600px) {
+    body { zoom: 0.85 !important; }
     .vocab-grid { grid-template-columns: 1fr; }
-    body { zoom: 1; }
+    .word-list { gap: 6px; }
+    .word-chip { padding: 5px 10px; font-size: 0.8em; }
+    .gap { min-width: 90px; }
+  }
+  /* ===== RESPONSIVE: VERY SMALL PHONE ===== */
+  @media (max-width: 400px) {
+    body { zoom: 0.75 !important; }
+    .word-chip { padding: 4px 8px; font-size: 0.75em; }
   }
 </style>
 </head>
@@ -425,7 +439,7 @@
   <rect x="0" y="18" width="60" height="4" fill="#0d2847"/>
 </svg>
 
-<img class="logo-icon" src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" alt="Teacher Bob English" title="Teacher Bob English">
+<img class="logo-icon" src="https://raw.githubusercontent.com/redhatrumply/pics27/main/logo.PNG" alt="Teacher Bob D" title="Teacher Bob English">
 
 <div class="container">
   <h1>The Development of Tennis</h1>
@@ -672,9 +686,7 @@
 </div>
 
 <script>
-  // =====================================================================
   // VOCABULARY DATA
-  // =====================================================================
   const vocabulary = [
     { word: "originated", pos: "verb" }, { word: "court", pos: "noun" },
     { word: "racket", pos: "noun" }, { word: "lawn", pos: "noun" },
@@ -712,9 +724,7 @@
     furtherVocabContainer.appendChild(div);
   });
 
-  // =====================================================================
   // DRAG & DROP EXERCISE LOGIC
-  // =====================================================================
   let draggedWord = null;
   let draggedChip = null;
 
@@ -817,7 +827,6 @@
     const wordList = document.getElementById('wordList');
     wordList.innerHTML = '';
 
-    // Scrambled order
     const words = [
       { id: 'w-court', word: 'court' },
       { id: 'w-emerge', word: 'emerge' },
